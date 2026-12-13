@@ -1,0 +1,44 @@
+services:
+  # Option 1 (Default): Single-container WordPress with zero-config SQLite (ideal for Coolify, Railway, Render, Fly.io)
+  domag-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_OWNER:-hazemabouseafa}/domag:latest
+    container_name: domag-wordpress
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8085}:80"
+    environment:
+      DOMAG_DB_MODE: "${DOMAG_DB_MODE:-sqlite}"
+      DOMAG_SITE_TITLE: "${DOMAG_SITE_TITLE:-DOMAG Holland B.V.}"
+      DOMAG_ADMIN_USER: "${DOMAG_ADMIN_USER:-admin}"
+      DOMAG_ADMIN_PASSWORD: "${DOMAG_ADMIN_PASSWORD:-Domag@2026!}"
+      DOMAG_ADMIN_EMAIL: "${DOMAG_ADMIN_EMAIL:-info@domag.org}"
+      # To switch to MySQL, set DOMAG_DB_MODE=mysql and uncomment DB env vars below:
+      # WORDPRESS_DB_HOST: domag-db:3306
+      # WORDPRESS_DB_USER: domag
+      # WORDPRESS_DB_PASSWORD: change_me_strong_password
+      # WORDPRESS_DB_NAME: domag_wordpress
+    volumes:
+      - domag_wp_data:/var/www/html/wp-content/database
+      - domag_wp_uploads:/var/www/html/wp-content/uploads
+
+  # Option 2 (Optional MySQL Profile): Run with `docker compose --profile mysql up -d`
+  domag-db:
+    profiles: ["mysql"]
+    image: mysql:8.4
+    container_name: domag-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: "${WORDPRESS_DB_NAME:-domag_wordpress}"
+      MYSQL_USER: "${WORDPRESS_DB_USER:-domag}"
+      MYSQL_PASSWORD: "${WORDPRESS_DB_PASSWORD:-change_me_strong_password}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-change_me_root_password}"
+    volumes:
+      - domag_mysql_data:/var/lib/mysql
+
+volumes:
+  domag_wp_data:
+  domag_wp_uploads:
+  domag_mysql_data:

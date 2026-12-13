@@ -1,0 +1,43 @@
+# WordPress Core (provided by official wordpress:php8.3-apache image in Docker)
+/wp-admin/
+/wp-includes/
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-config.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+/index.php
+/license.txt
+/readme.html
+
+# Default bundled themes/plugins (provided by base image)
+/wp-content/themes/twentytwenty*
+/wp-content/plugins/akismet/
+/wp-content/plugins/hello.php
+/wp-content/index.php
+
+# Local runtime & database files (never commit secrets or local SQLite state)
+/wp-content/db.php
+/wp-content/database/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+*.sqlite*
+*.log
+_install*.php
+_seed*.php
+_clean*.php
+_crop*.php
+start-domag-wordpress.bat
+router.php
+.DS_Store
+Thumbs.db
