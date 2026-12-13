@@ -40,7 +40,14 @@ DOMAG_DB_MODE=mysql WORDPRESS_DB_HOST=domag-db:3306 docker compose --profile mys
 ---
 
 ## 3. GitHub Actions Auto-Build & Deploy (`ghcr.io`)
-`.github/workflows/docker-deploy.yml` builds and publishes the Docker image to `ghcr.io/<owner>/domag:latest` on every push to `main`.
+A ready-to-use GitHub Actions workflow is included at **`deploy/docker-deploy.yml`**.
+To enable automatic Docker builds & pushes to `ghcr.io/<owner>/domag:latest` on every push to `main`:
+1. Copy `deploy/docker-deploy.yml` to `.github/workflows/docker-deploy.yml` via the GitHub Web UI (**Add file -> Create new file**), **or** run locally:
+   ```bash
+   gh auth refresh -h github.com -s workflow
+   mkdir -p .github/workflows && mv deploy/docker-deploy.yml .github/workflows/docker-deploy.yml
+   git add -A && git commit -m "Enable GitHub Actions Docker workflow" && git push
+   ```
 
 Optional GitHub Repository Secrets for auto-deploying after build:
 - **Webhook deploy (Coolify / Dokploy / Portainer):** `DEPLOY_WEBHOOK_URL`
