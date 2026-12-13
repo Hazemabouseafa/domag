@@ -21,8 +21,11 @@
 
 # Default bundled themes/plugins (provided by base image)
 /wp-content/themes/twentytwenty*
+/wp-content/themes/ipsum/
+/wp-content/themes/index.php
 /wp-content/plugins/akismet/
 /wp-content/plugins/hello.php
+/wp-content/plugins/index.php
 /wp-content/index.php
 
 # Local runtime & database files (never commit secrets or local SQLite state)

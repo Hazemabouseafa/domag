@@ -14,6 +14,7 @@ wp-content/db.php
 wp-content/database
 wp-content/uploads
 wp-content/themes/twentytwenty*
+wp-content/themes/ipsum
 wp-content/plugins/akismet
 wp-content/plugins/hello.php
 *.sqlite*
