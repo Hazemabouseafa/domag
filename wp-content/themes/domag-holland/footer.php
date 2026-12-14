@@ -31,14 +31,16 @@ $categories = domag_get_ordered_categories();
 			<!-- Left Company + Categories + 3 Contact Columns -->
 			<div>
 				<div class="footer-brand-row">
-					<img
-						src="<?php echo esc_url( domag_get_option( 'site_logo_white_url' ) ); ?>"
-						alt="DOMAG Holland B.V."
-						class="footer-logo-white"
-						width="292"
-						height="70"
-						loading="lazy"
-					>
+					<span class="footer-logo-badge">
+						<img
+							src="<?php echo esc_url( domag_get_option( 'site_logo_url' ) ); ?>"
+							alt="DOMAG Holland B.V."
+							class="footer-logo-white"
+							width="292"
+							height="70"
+							loading="lazy"
+						>
+					</span>
 				</div>
 
 				<h2 id="footer-heading" class="footer-company-heading"><?php echo esc_html( $company ); ?></h2>

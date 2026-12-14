@@ -35,7 +35,7 @@ $is_contact = is_page( 'contact' );
 	<div class="ids-container header-inner">
 		<a class="site-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="DOMAG Holland B.V. Home">
 			<img
-				src="<?php echo esc_url( domag_get_option( 'site_logo_white_url' ) ); ?>"
+				src="<?php echo esc_url( domag_get_option( 'site_logo_url' ) ); ?>"
 				alt="DOMAG Holland"
 				class="domag-logo-img"
 				width="292"

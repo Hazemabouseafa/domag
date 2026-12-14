@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOMAG_THEME_VERSION', '2.0.1' );
+define( 'DOMAG_THEME_VERSION', '2.0.2' );
 
 require_once get_template_directory() . '/inc/svg-icons.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
