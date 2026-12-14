@@ -315,9 +315,11 @@ function domag_seed_initial_content() {
 	// 4. Create Primary Navigation Menu matching header
 	$menu_name = 'DOMAG Primary Menu';
 	$menu_obj  = wp_get_nav_menu_object( $menu_name );
-	if ( ! $menu_obj ) {
-		$menu_id = wp_create_nav_menu( $menu_name );
-		if ( ! is_wp_error( $menu_id ) ) {
+	$menu_id   = $menu_obj ? (int) $menu_obj->term_id : 0;
+	if ( ! $menu_id ) {
+		$created_id = wp_create_nav_menu( $menu_name );
+		if ( ! is_wp_error( $created_id ) ) {
+			$menu_id = (int) $created_id;
 			wp_update_nav_menu_item(
 				$menu_id,
 				0,
@@ -342,7 +344,12 @@ function domag_seed_initial_content() {
 					);
 				}
 			}
-			$locations            = get_theme_mod( 'nav_menu_locations', array() );
+		}
+	}
+
+	if ( $menu_id ) {
+		$locations = get_theme_mod( 'nav_menu_locations', array() );
+		if ( empty( $locations['primary'] ) ) {
 			$locations['primary'] = $menu_id;
 			set_theme_mod( 'nav_menu_locations', $locations );
 		}

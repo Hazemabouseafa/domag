@@ -10,7 +10,7 @@ services:
     ports:
       - "${PORT:-8085}:80"
     environment:
-      DOMAG_DB_MODE: "${DOMAG_DB_MODE:-sqlite}"
+      DOMAG_DB_MODE: "${DOMAG_DB_MODE:-}"
       DOMAG_SITE_TITLE: "${DOMAG_SITE_TITLE:-DOMAG Holland B.V.}"
       DOMAG_ADMIN_USER: "${DOMAG_ADMIN_USER:-admin}"
       DOMAG_ADMIN_PASSWORD: "${DOMAG_ADMIN_PASSWORD:-Domag@2026!}"
