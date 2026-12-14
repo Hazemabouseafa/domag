@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage Template — Exact Visual Match for DOMAG Holland B.V.
+ * Homepage Template — DOMAG Holland B.V. (IDESEN-inspired Industrial Veterinary Layout)
  *
  * @package DomagHolland
  */
@@ -11,218 +11,268 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$strings    = domag_ui_strings();
-$categories = domag_get_ordered_categories();
-
-// Stats computation (respecting admin Customizer/Settings auto or manual override)
-$records_num = domag_get_option( 'stat_records_num' );
-if ( '1' === domag_get_option( 'stat_records_auto' ) ) {
-	$counts      = wp_count_posts( 'domag_product' );
-	$records_num = isset( $counts->publish ) ? (string) $counts->publish : $records_num;
-}
-
-$categories_num = domag_get_option( 'stat_categories_num' );
-if ( '1' === domag_get_option( 'stat_categories_auto' ) && ! empty( $categories ) ) {
-	$categories_num = (string) count( $categories );
-}
-
-// Initial 3 featured products for homepage showcase (fallback to latest 3 if none flagged featured)
-$featured_items = domag_query_products(
+$hot_products = domag_query_products(
 	array(
 		'featured' => true,
-		'per_page' => 3,
+		'per_page' => 8,
 	)
 );
-if ( empty( $featured_items ) ) {
-	$featured_items = domag_query_products( array( 'per_page' => 3 ) );
+if ( empty( $hot_products ) ) {
+	$hot_products = domag_query_products( array( 'per_page' => 8 ) );
 }
 
-// Two-line visual breaks matching the screenshot layout cleanly
-$multiline_labels = array(
-	'injectable-antibiotics' => "Injectable\nantibiotics",
-	'anti-inflammatory'      => "Anti-\ninflammatory",
-	'antiparasitics'         => 'Antiparasitics',
-	'oral-solutions'         => "Oral\nsolutions",
-	'water-soluble-powders'  => "Water-soluble\npowders",
-	'vitamins-supplements'   => "Vitamins &\nsupplements",
+$certs = get_posts(
+	array(
+		'post_type'      => 'domag_certificate',
+		'post_status'    => 'publish',
+		'posts_per_page' => 10,
+		'orderby'        => 'date',
+		'order'          => 'ASC',
+	)
+);
+
+$blog_posts = get_posts(
+	array(
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'posts_per_page' => 6,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	)
 );
 ?>
 
 <main id="main-content" tabindex="-1">
-	<!-- 1. Hero Section -->
-	<section class="hero-section" aria-labelledby="hero-heading">
-		<div class="hero-media">
-			<img
-				src="<?php echo esc_url( domag_get_option( 'hero_image_url' ) ); ?>"
-				alt="<?php esc_attr_e( 'DOMAG veterinarian inspecting dairy cows in a modern Dutch barn', 'domag-holland' ); ?>"
-				width="1408"
-				height="768"
-				fetchpriority="high"
-			>
+	<!-- 1. Hero Carousel -->
+	<section class="domag-carousel hero-carousel" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Featured DOMAG Highlights', 'domag-holland' ); ?>">
+		<div class="carousel-controls">
+			<button type="button" class="carousel-btn" data-direction="previous" aria-label="<?php esc_attr_e( 'Previous slide', 'domag-holland' ); ?>">
+				<?php echo domag_get_icon_svg( 'chevron-left' ); ?>
+			</button>
+			<button type="button" class="carousel-btn" data-direction="next" aria-label="<?php esc_attr_e( 'Next slide', 'domag-holland' ); ?>">
+				<?php echo domag_get_icon_svg( 'chevron-right' ); ?>
+			</button>
 		</div>
 
-		<div class="domag-container hero-content-wrap">
-			<div class="hero-copy">
-				<div class="hero-eyebrow">
-					<span class="hero-eyebrow-dash" aria-hidden="true"></span>
-					<span><?php echo esc_html( domag_get_option( 'hero_eyebrow' ) ); ?></span>
+		<div class="carousel-track" tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Hero slides', 'domag-holland' ); ?>">
+			<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 2" data-marker-name="<?php esc_attr_e( 'Go to slide 1', 'domag-holland' ); ?>">
+				<img src="<?php echo esc_url( domag_get_option( 'hero_image_url' ) ); ?>" alt="<?php esc_attr_e( 'Veterinary laboratory quality control scientist', 'domag-holland' ); ?>" class="hero-slide-img" width="1408" height="768" fetchpriority="high">
+				<div class="hero-slide-scrim" aria-hidden="true"></div>
+				<div class="ids-container hero-slide-content">
+					<p class="hero-eyebrow"><?php echo esc_html( domag_get_option( 'hero_eyebrow' ) ); ?></p>
+					<h1 class="hero-headline"><?php echo esc_html( domag_get_option( 'hero_title' ) ); ?></h1>
+					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'Explore Products', 'domag-holland' ); ?></a>
+				</div>
+			</div>
+
+			<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" data-marker-name="<?php esc_attr_e( 'Go to slide 2', 'domag-holland' ); ?>">
+				<img src="<?php echo esc_url( domag_get_option( 'hero_slide2_image_url' ) ); ?>" alt="<?php esc_attr_e( 'DOMAG veterinarian in dairy barn', 'domag-holland' ); ?>" class="hero-slide-img" width="1408" height="768">
+				<div class="hero-slide-scrim" aria-hidden="true"></div>
+				<div class="ids-container hero-slide-content">
+					<p class="hero-eyebrow"><?php echo esc_html( domag_get_option( 'hero_slide2_eyebrow' ) ); ?></p>
+					<h2 class="hero-headline"><?php echo esc_html( domag_get_option( 'hero_slide2_title' ) ); ?></h2>
+					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>"><?php esc_html_e( 'Saudi Distribution', 'domag-holland' ); ?></a>
+				</div>
+			</div>
+		</div>
+
+		<p class="visually-hidden" role="status" aria-live="polite"></p>
+		<nav class="carousel-markers" aria-label="<?php esc_attr_e( 'Choose a hero slide', 'domag-holland' ); ?>"></nav>
+	</section>
+
+	<!-- 2. Overlapping Rounded-Top About Us & 4 Stat Counters -->
+	<section class="about-overlap-section" aria-labelledby="about-home-heading">
+		<div class="ids-container">
+			<div class="about-top-bars" aria-hidden="true"><span></span><span></span></div>
+
+			<div class="about-grid">
+				<div>
+					<h2 id="about-home-heading" class="section-heading">ABOUT US - <span class="text-blue">DOMAG</span></h2>
+					<div class="stats-2x2">
+						<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+							<div class="stat-card">
+								<div class="stat-big-num">
+									<span><?php echo esc_html( domag_get_option( "stat_{$i}_num" ) ); ?></span>
+									<?php if ( domag_get_option( "stat_{$i}_plus" ) ) : ?>
+										<span class="stat-plus"><?php echo esc_html( domag_get_option( "stat_{$i}_plus" ) ); ?></span>
+									<?php endif; ?>
+								</div>
+								<p class="stat-desc"><?php echo esc_html( domag_get_option( "stat_{$i}_label" ) ); ?></p>
+							</div>
+						<?php endfor; ?>
+					</div>
 				</div>
 
-				<h1 id="hero-heading" class="hero-title">
-					<?php echo nl2br( esc_html( domag_get_option( 'hero_title' ) ) ); ?>
-				</h1>
-
-				<p class="hero-subtitle">
-					<?php echo esc_html( domag_get_option( 'hero_subtitle' ) ); ?>
-				</p>
-
-				<div class="hero-actions">
-					<a href="#catalogue" id="explore-catalogue-btn" class="btn-primary">
-						<span><?php echo esc_html( domag_get_option( 'hero_cta_primary' ) ); ?></span>
-						<?php echo domag_get_icon_svg( 'arrow-right' ); ?>
-					</a>
-
-					<button type="button" class="btn-link-arrow" data-open-request data-request-type="Ingredient enquiry">
-						<span><?php echo esc_html( domag_get_option( 'hero_cta_secondary' ) ); ?></span>
-						<?php echo domag_get_icon_svg( 'arrow-right' ); ?>
-					</button>
+				<div class="about-copy">
+					<p><?php echo esc_html( domag_get_option( 'about_p1' ) ); ?></p>
+					<p><?php echo esc_html( domag_get_option( 'about_p2' ) ); ?></p>
+					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'Learn More', 'domag-holland' ); ?></a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- 2. Stats & 6 Product Categories Strip -->
-	<section class="stats-categories-band" aria-label="<?php esc_attr_e( 'Catalogue overview and product categories', 'domag-holland' ); ?>">
-		<div class="domag-container stats-categories-grid">
-			<div class="stats-block">
-				<div class="stats-numbers-row">
-					<div class="stat-item">
-						<span class="stat-value"><?php echo esc_html( $records_num ); ?></span>
-						<span class="stat-label"><?php echo nl2br( esc_html( domag_get_option( 'stat_records_label' ) ) ); ?></span>
-					</div>
-					<div class="stat-item">
-						<span class="stat-value"><?php echo esc_html( $categories_num ); ?></span>
-						<span class="stat-label"><?php echo nl2br( esc_html( domag_get_option( 'stat_categories_label' ) ) ); ?></span>
-					</div>
-				</div>
-				<p class="stats-footnote"><?php echo esc_html( domag_get_option( 'stats_footnote' ) ); ?></p>
-			</div>
+	<!-- 3. 3-Pillar Campus Banner -->
+	<section class="campus-banner-section" aria-labelledby="campus-banner-heading">
+		<div class="ids-container">
+			<div class="campus-banner-box">
+				<img src="<?php echo esc_url( domag_get_option( 'facility_image_url' ) ); ?>" alt="" class="campus-banner-bg" loading="lazy">
+				<div class="campus-banner-overlay" aria-hidden="true"></div>
 
-			<div class="category-strip">
-				<?php foreach ( $categories as $cat ) :
-					$icon_key = get_term_meta( $cat->term_id, 'domag_icon_key', true ) ?: $cat->slug;
-					$label    = $multiline_labels[ $cat->slug ] ?? $cat->name;
-					?>
-					<button
-						type="button"
-						class="category-tile"
-						data-category-slug="<?php echo esc_attr( $cat->slug ); ?>"
-						aria-pressed="false"
-					>
-						<span class="category-tile-icon">
-							<?php echo domag_get_icon_svg( $icon_key ); ?>
-						</span>
-						<span class="category-tile-name"><?php echo nl2br( esc_html( $label ) ); ?></span>
-					</button>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
-
-	<!-- 3. Find a Product Search Bar & 3-Card Product Grid -->
-	<section id="catalogue" class="catalogue-section">
-		<div class="domag-container">
-			<search>
-				<form id="domag-search-form" class="search-bar-row" action="<?php echo esc_url( home_url( '/products/' ) ); ?>" method="GET">
-					<h2 class="search-heading"><?php echo esc_html( $strings['find_product'] ); ?></h2>
-
-					<div class="search-input-wrap">
-						<label for="domag-search-input" class="visually-hidden"><?php echo esc_html( $strings['search_placeholder'] ); ?></label>
-						<span class="search-input-icon" aria-hidden="true">
-							<?php echo domag_get_icon_svg( 'search' ); ?>
-						</span>
-						<input
-							type="search"
-							id="domag-search-input"
-							name="q"
-							class="search-input"
-							placeholder="<?php echo esc_attr( $strings['search_placeholder'] ); ?>"
-							autocorrect="off"
-							autocapitalize="none"
-							spellcheck="false"
-						>
-					</div>
-
-					<div class="category-select-wrap">
-						<label for="domag-category-select" class="visually-hidden"><?php echo esc_html( $strings['all_categories'] ); ?></label>
-						<select id="domag-category-select" name="cat" class="category-select">
-							<option value=""><?php echo esc_html( $strings['all_categories'] ); ?></option>
-							<?php foreach ( $categories as $cat ) : ?>
-								<option value="<?php echo esc_attr( $cat->slug ); ?>"><?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?></option>
-							<?php endforeach; ?>
-						</select>
-					</div>
-
-					<button type="submit" class="btn-primary btn-search">
-						<?php echo esc_html( $strings['search_btn'] ); ?>
-					</button>
-				</form>
-			</search>
-
-			<div id="catalogue-status-bar" class="catalogue-status-bar" hidden>
-				<span id="catalogue-status-text"></span>
-				<div style="display:flex;gap:10px;align-items:center;">
-					<button type="button" id="catalogue-reset-btn" class="btn-reset-filter"><?php echo esc_html( $strings['reset_filter'] ); ?></button>
-					<a href="<?php echo esc_url( home_url( '/products/' ) ); ?>" style="font-weight:600;color:var(--domag-cobalt);"><?php echo esc_html( $strings['view_all_catalogue'] ); ?> →</a>
-				</div>
-			</div>
-
-			<div id="domag-products-grid" class="products-grid" data-home-live="1">
-				<?php foreach ( $featured_items as $item ) : ?>
-					<article class="product-card" data-product-json="<?php echo esc_attr( wp_json_encode( $item ) ); ?>">
-						<div class="product-card-body">
-							<h3 class="product-card-title">
-								<a href="<?php echo esc_url( $item['permalink'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
-							</h3>
-							<?php if ( ! empty( $item['category_name'] ) ) : ?>
-								<span class="product-category-pill"><?php echo esc_html( $item['category_name'] ); ?></span>
-							<?php endif; ?>
-							<?php if ( ! empty( $item['active_ingredients'] ) ) : ?>
-								<p class="product-ingredients"><?php echo esc_html( $item['active_ingredients'] ); ?></p>
-							<?php endif; ?>
+				<div class="campus-banner-inner">
+					<h2 id="campus-banner-heading" class="campus-banner-title"><?php echo esc_html( domag_get_option( 'pillar_banner_title' ) ); ?></h2>
+					<div class="pillars-3col">
+						<div class="pillar-item">
+							<div class="pillar-icon-badge" aria-hidden="true"><?php echo domag_get_icon_svg( 'trophy' ); ?></div>
+							<h3><?php echo esc_html( domag_get_option( 'pillar_1_title' ) ); ?></h3>
+							<p><?php echo esc_html( domag_get_option( 'pillar_1_desc' ) ); ?></p>
 						</div>
-						<span class="product-card-arrow" aria-hidden="true">
-							<?php echo domag_get_icon_svg( 'arrow-right' ); ?>
-						</span>
-					</article>
-				<?php endforeach; ?>
+						<div class="pillar-item">
+							<div class="pillar-icon-badge" aria-hidden="true"><?php echo domag_get_icon_svg( 'flask' ); ?></div>
+							<h3><?php echo esc_html( domag_get_option( 'pillar_2_title' ) ); ?></h3>
+							<p><?php echo esc_html( domag_get_option( 'pillar_2_desc' ) ); ?></p>
+						</div>
+						<div class="pillar-item">
+							<div class="pillar-icon-badge" aria-hidden="true"><?php echo domag_get_icon_svg( 'shield-check' ); ?></div>
+							<h3><?php echo esc_html( domag_get_option( 'pillar_3_title' ) ); ?></h3>
+							<p><?php echo esc_html( domag_get_option( 'pillar_3_desc' ) ); ?></p>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- 4. Bottom 2 Feature Banner Cards -->
-	<section class="feature-banners-section" aria-label="<?php esc_attr_e( 'Enquiries and regional distribution', 'domag-holland' ); ?>">
-		<div class="domag-container feature-banners-grid">
-			<a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>" class="feature-banner-card" data-open-request data-request-type="Ingredient enquiry">
-				<div class="feature-icon-box" aria-hidden="true">
-					<?php echo domag_get_icon_svg( 'flask' ); ?>
-				</div>
+	<!-- 4. DOMAG Health Business Zone - Hot Products Carousel -->
+	<section class="hot-products-section" aria-labelledby="hot-products-heading">
+		<div class="ids-container">
+			<div class="section-header-split">
 				<div>
-					<h2 class="feature-banner-title"><?php echo esc_html( domag_get_option( 'ingredient_title' ) ); ?></h2>
-					<p class="feature-banner-text"><?php echo esc_html( domag_get_option( 'ingredient_list' ) ); ?></p>
+					<h2 id="hot-products-heading" class="section-heading"><span class="text-blue">DOMAG</span> Health Business Zone - Hot Products</h2>
+					<p class="section-sub-copy"><?php echo esc_html( domag_get_option( 'hero_subtitle' ) ); ?></p>
 				</div>
-			</a>
+				<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'ALL PRODUCTS', 'domag-holland' ); ?></a>
+			</div>
 
-			<a href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>" class="feature-banner-card">
-				<div class="feature-icon-box" aria-hidden="true">
-					<?php echo domag_get_icon_svg( 'handshake' ); ?>
+			<div class="domag-carousel products-carousel" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Hot Products', 'domag-holland' ); ?>">
+				<div class="carousel-controls">
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="previous" aria-label="<?php esc_attr_e( 'Previous products', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-left' ); ?>
+					</button>
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="next" aria-label="<?php esc_attr_e( 'Next products', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-right' ); ?>
+					</button>
 				</div>
-				<div>
-					<h2 class="feature-banner-title"><?php echo esc_html( domag_get_option( 'sa_title' ) ); ?></h2>
-					<p class="feature-banner-text"><?php echo esc_html( domag_get_option( 'sa_partner' ) ); ?></p>
-					<p class="feature-banner-sub"><?php echo esc_html( domag_get_option( 'sa_period' ) ); ?></p>
+
+				<div class="carousel-track" tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Featured veterinary formulations', 'domag-holland' ); ?>">
+					<?php $total_hot = count( $hot_products ); foreach ( $hot_products as $idx => $item ) : ?>
+						<div class="carousel-slide-item" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d of %d', $idx + 1, $total_hot ) ); ?>" data-marker-name="<?php echo esc_attr( $item['title'] ); ?>">
+							<?php domag_render_product_card( $item ); ?>
+						</div>
+					<?php endforeach; ?>
 				</div>
+
+				<p class="visually-hidden" role="status" aria-live="polite"></p>
+				<nav class="carousel-markers" aria-label="<?php esc_attr_e( 'Choose featured product', 'domag-holland' ); ?>"></nav>
+			</div>
+		</div>
+	</section>
+
+	<!-- 5. Strong Production & R&D Strength (3-Panel Gallery) -->
+	<section class="rd-strength-section" aria-labelledby="rd-strength-heading">
+		<div class="ids-container" style="margin-bottom:26px;">
+			<h2 id="rd-strength-heading" class="section-heading">Strong Production and R&amp;D Strength</h2>
+			<p class="section-sub-copy"><?php esc_html_e( 'Multiple GMP veterinary dosage lines, pharmaceutical active ingredients, and regulatory coordination across European and Middle East markets.', 'domag-holland' ); ?></p>
+		</div>
+
+		<div class="rd-3panels">
+			<img src="<?php echo esc_url( domag_get_option( 'hero_image_url' ) ); ?>" alt="" class="rd-bg-photo" loading="lazy">
+			<a class="rd-panel" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>">
+				<span class="rd-panel-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'microscope' ); ?></span>
+				<h3><?php esc_html_e( 'Laboratory & APIs', 'domag-holland' ); ?></h3>
+				<p><?php echo esc_html( domag_get_option( 'ingredient_list' ) ); ?></p>
 			</a>
+			<a class="rd-panel" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">
+				<span class="rd-panel-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'factory' ); ?></span>
+				<h3><?php esc_html_e( 'Production Lines', 'domag-holland' ); ?></h3>
+				<p><?php esc_html_e( 'Injectables, oral concentrates, water-soluble powders & nutrition.', 'domag-holland' ); ?></p>
+			</a>
+			<a class="rd-panel" href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>">
+				<span class="rd-panel-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'globe' ); ?></span>
+				<h3><?php esc_html_e( 'Global Distribution', 'domag-holland' ); ?></h3>
+				<p><?php echo esc_html( domag_get_option( 'sa_partner' ) ); ?></p>
+			</a>
+		</div>
+	</section>
+
+	<!-- 6. Certification Carousel -->
+	<section class="certification-section" aria-labelledby="cert-heading">
+		<div class="ids-container">
+			<h2 id="cert-heading" class="section-heading"><?php esc_html_e( 'Certification', 'domag-holland' ); ?></h2>
+
+			<div class="domag-carousel cert-carousel" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Quality and Agency Certificates', 'domag-holland' ); ?>">
+				<div class="carousel-controls">
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="previous" aria-label="<?php esc_attr_e( 'Previous certificate', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-left' ); ?>
+					</button>
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="next" aria-label="<?php esc_attr_e( 'Next certificate', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-right' ); ?>
+					</button>
+				</div>
+
+				<div class="carousel-track" tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Certificates list', 'domag-holland' ); ?>">
+					<?php $total_certs = count( $certs ); foreach ( $certs as $idx => $cert_post ) : ?>
+						<div class="cert-slide" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d of %d', $idx + 1, $total_certs ) ); ?>" data-marker-name="<?php echo esc_attr( get_the_title( $cert_post ) ); ?>">
+							<?php domag_render_certificate_card( $cert_post, 'cert' ); ?>
+						</div>
+					<?php endforeach; ?>
+				</div>
+
+				<p class="visually-hidden" role="status" aria-live="polite"></p>
+				<nav class="carousel-markers" aria-label="<?php esc_attr_e( 'Choose certificate', 'domag-holland' ); ?>"></nav>
+			</div>
+		</div>
+	</section>
+
+	<!-- 7. Latest From The Blog -->
+	<section class="blog-section" aria-labelledby="blog-home-heading">
+		<div class="ids-container">
+			<div class="section-header-split">
+				<div>
+					<h2 id="blog-home-heading" class="section-heading">LATEST FROM THE BLOG</h2>
+					<p class="section-sub-copy"><?php esc_html_e( 'Technical briefs, veterinary product announcements, and regional distribution updates from DOMAG Amsterdam.', 'domag-holland' ); ?></p>
+				</div>
+				<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/news/' ) ); ?>"><?php esc_html_e( 'LEARN MORE', 'domag-holland' ); ?></a>
+			</div>
+
+			<div class="domag-carousel blog-carousel" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Latest News Articles', 'domag-holland' ); ?>">
+				<div class="carousel-controls">
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="previous" aria-label="<?php esc_attr_e( 'Previous articles', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-left' ); ?>
+					</button>
+					<button type="button" class="carousel-btn carousel-btn-light" data-direction="next" aria-label="<?php esc_attr_e( 'Next articles', 'domag-holland' ); ?>">
+						<?php echo domag_get_icon_svg( 'chevron-right' ); ?>
+					</button>
+				</div>
+
+				<div class="carousel-track" tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Recent articles', 'domag-holland' ); ?>">
+					<?php $total_blog = count( $blog_posts ); foreach ( $blog_posts as $idx => $post_obj ) : ?>
+						<article class="blog-card" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d of %d', $idx + 1, $total_blog ) ); ?>" data-marker-name="<?php echo esc_attr( get_the_title( $post_obj ) ); ?>">
+							<a class="blog-arrow-badge" href="<?php echo esc_url( get_permalink( $post_obj ) ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Read: %s', get_the_title( $post_obj ) ) ); ?>">
+								<?php echo domag_get_icon_svg( 'chevron-right' ); ?>
+							</a>
+							<h3 class="blog-card-title">
+								<a href="<?php echo esc_url( get_permalink( $post_obj ) ); ?>"><?php echo esc_html( get_the_title( $post_obj ) ); ?></a>
+							</h3>
+							<div class="blog-card-divider" aria-hidden="true"></div>
+							<p class="blog-card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt( $post_obj ), 24 ) ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+
+				<p class="visually-hidden" role="status" aria-live="polite"></p>
+				<nav class="carousel-markers" aria-label="<?php esc_attr_e( 'Choose article', 'domag-holland' ); ?>"></nav>
+			</div>
 		</div>
 	</section>
 </main>

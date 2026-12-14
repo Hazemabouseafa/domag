@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register DOMAG Products CPT, Product Categories taxonomy, and Enquiries CPT.
+ * Register DOMAG Products, Videos, Certificates, Enquiries CPTs and Product Categories taxonomy.
  */
 function domag_register_post_types_and_taxonomies() {
 	// 1. Veterinary Products CPT
@@ -41,7 +41,7 @@ function domag_register_post_types_and_taxonomies() {
 		)
 	);
 
-	// 2. Product Categories Taxonomy (6 DOMAG Categories)
+	// 2. Product Categories Taxonomy
 	register_taxonomy(
 		'domag_category',
 		'domag_product',
@@ -61,7 +61,47 @@ function domag_register_post_types_and_taxonomies() {
 		)
 	);
 
-	// 3. Product Sheet / Ingredient Enquiries CPT (Admin Inbox)
+	// 3. Videos CPT
+	register_post_type(
+		'domag_video',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Videos', 'domag-holland' ),
+				'singular_name' => __( 'Video', 'domag-holland' ),
+				'menu_name'     => __( 'DOMAG Videos', 'domag-holland' ),
+				'add_new'       => __( 'Add New Video', 'domag-holland' ),
+				'all_items'     => __( 'All Videos', 'domag-holland' ),
+			),
+			'public'       => true,
+			'has_archive'  => 'video',
+			'rewrite'      => array( 'slug' => 'video-item', 'with_front' => false ),
+			'menu_icon'    => 'dashicons-video-alt3',
+			'menu_position'=> 6,
+			'show_in_rest' => true,
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+		)
+	);
+
+	// 4. Certificates & Honors CPT
+	register_post_type(
+		'domag_certificate',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Certificates', 'domag-holland' ),
+				'singular_name' => __( 'Certificate', 'domag-holland' ),
+				'menu_name'     => __( 'Certificates', 'domag-holland' ),
+				'add_new'       => __( 'Add Certificate', 'domag-holland' ),
+				'all_items'     => __( 'All Certificates', 'domag-holland' ),
+			),
+			'public'       => false,
+			'show_ui'      => true,
+			'menu_icon'    => 'dashicons-awards',
+			'menu_position'=> 7,
+			'supports'     => array( 'title', 'thumbnail', 'excerpt' ),
+		)
+	);
+
+	// 5. Enquiries / Sheet Requests CPT (Admin Inbox)
 	register_post_type(
 		'domag_enquiry',
 		array(
@@ -75,7 +115,7 @@ function domag_register_post_types_and_taxonomies() {
 			'public'       => false,
 			'show_ui'      => true,
 			'menu_icon'    => 'dashicons-email-alt',
-			'menu_position'=> 6,
+			'menu_position'=> 8,
 			'capabilities' => array(
 				'create_posts' => 'do_not_allow',
 			),
@@ -87,7 +127,7 @@ function domag_register_post_types_and_taxonomies() {
 add_action( 'init', 'domag_register_post_types_and_taxonomies' );
 
 /**
- * Add custom meta boxes for Product details and Enquiry details.
+ * Add custom meta boxes.
  */
 function domag_add_meta_boxes() {
 	add_meta_box(
@@ -95,6 +135,24 @@ function domag_add_meta_boxes() {
 		__( 'DOMAG Product Specifications & Datasheet', 'domag-holland' ),
 		'domag_render_product_meta_box',
 		'domag_product',
+		'normal',
+		'high'
+	);
+
+	add_meta_box(
+		'domag_video_details',
+		__( 'Video Media Details', 'domag-holland' ),
+		'domag_render_video_meta_box',
+		'domag_video',
+		'normal',
+		'high'
+	);
+
+	add_meta_box(
+		'domag_cert_details',
+		__( 'Certificate / Honor Details', 'domag-holland' ),
+		'domag_render_cert_meta_box',
+		'domag_certificate',
 		'normal',
 		'high'
 	);
@@ -122,6 +180,8 @@ function domag_render_product_meta_box( $post ) {
 		'target_species'     => get_post_meta( $post->ID, '_domag_target_species', true ),
 		'pack_sizes'         => get_post_meta( $post->ID, '_domag_pack_sizes', true ),
 		'ref_code'           => get_post_meta( $post->ID, '_domag_ref_code', true ),
+		'indications'        => get_post_meta( $post->ID, '_domag_indications', true ),
+		'composition_rows'   => get_post_meta( $post->ID, '_domag_composition_rows', true ),
 		'withdrawal_storage' => get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
 		'sheet_pdf_url'      => get_post_meta( $post->ID, '_domag_sheet_pdf_url', true ),
 		'featured_home'      => get_post_meta( $post->ID, '_domag_featured_home', true ),
@@ -135,7 +195,7 @@ function domag_render_product_meta_box( $post ) {
 		.domag-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 6px; }
 		.domag-meta-field { display: flex; flex-direction: column; gap: 5px; }
 		.domag-meta-field.full { grid-column: 1 / -1; }
-		.domag-meta-field label { font-weight: 600; color: #0B2265; }
+		.domag-meta-field label { font-weight: 600; color: #005CAC; }
 		.domag-meta-field input[type="text"],
 		.domag-meta-field input[type="url"],
 		.domag-meta-field input[type="number"],
@@ -145,9 +205,8 @@ function domag_render_product_meta_box( $post ) {
 	</style>
 	<div class="domag-meta-grid">
 		<div class="domag-meta-field full">
-			<label for="domag_active_ingredients"><?php esc_html_e( 'Active Ingredients (shown on product card & searchable)', 'domag-holland' ); ?></label>
+			<label for="domag_active_ingredients"><?php esc_html_e( 'Active Ingredients (shown on cards & searchable)', 'domag-holland' ); ?></label>
 			<input type="text" id="domag_active_ingredients" name="domag_active_ingredients" value="<?php echo esc_attr( $fields['active_ingredients'] ); ?>" placeholder="e.g. Amoxicillin · Colistin · Flunixin">
-			<p class="domag-meta-help"><?php esc_html_e( 'Separate ingredients with " · " for clean presentation on the homepage cards.', 'domag-holland' ); ?></p>
 		</div>
 
 		<div class="domag-meta-field">
@@ -167,12 +226,22 @@ function domag_render_product_meta_box( $post ) {
 
 		<div class="domag-meta-field">
 			<label for="domag_ref_code"><?php esc_html_e( 'Catalogue / Reference Code', 'domag-holland' ); ?></label>
-			<input type="text" id="domag_ref_code" name="domag_ref_code" value="<?php echo esc_attr( $fields['ref_code'] ); ?>" placeholder="e.g. DMG-INJ-01">
+			<input type="text" id="domag_ref_code" name="domag_ref_code" value="<?php echo esc_attr( $fields['ref_code'] ); ?>" placeholder="e.g. DMG-INJ-001">
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_indications"><?php esc_html_e( 'Clinical Indications & Administration', 'domag-holland' ); ?></label>
+			<textarea id="domag_indications" name="domag_indications" rows="2" placeholder="Indicated for respiratory, enteric, and post-partum bacterial infections..."><?php echo esc_textarea( $fields['indications'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_composition_rows"><?php esc_html_e( 'Composition Table Rows (one per line: Ingredient | Quantity)', 'domag-holland' ); ?></label>
+			<textarea id="domag_composition_rows" name="domag_composition_rows" rows="3" placeholder="Amoxicillin trihydrate | 150 mg/ml&#10;Colistin sulfate | 500,000 IU/ml"><?php echo esc_textarea( $fields['composition_rows'] ); ?></textarea>
 		</div>
 
 		<div class="domag-meta-field full">
 			<label for="domag_withdrawal_storage"><?php esc_html_e( 'Withdrawal Period & Storage Conditions', 'domag-holland' ); ?></label>
-			<textarea id="domag_withdrawal_storage" name="domag_withdrawal_storage" rows="2" placeholder="e.g. Meat: 14 days. Milk: 3 days. Store below 25°C away from light."><?php echo esc_textarea( $fields['withdrawal_storage'] ); ?></textarea>
+			<textarea id="domag_withdrawal_storage" name="domag_withdrawal_storage" rows="2" placeholder="Meat: 14 days. Milk: 3 days. Store below 25°C away from light."><?php echo esc_textarea( $fields['withdrawal_storage'] ); ?></textarea>
 		</div>
 
 		<div class="domag-meta-field full">
@@ -186,7 +255,7 @@ function domag_render_product_meta_box( $post ) {
 		<div class="domag-meta-field">
 			<label>
 				<input type="checkbox" name="domag_featured_home" value="1" <?php checked( $fields['featured_home'], '1' ); ?>>
-				<?php esc_html_e( 'Feature on Homepage (3-card showcase)', 'domag-holland' ); ?>
+				<?php esc_html_e( 'Hot Product (shown in Homepage Carousel & Hot Products tab)', 'domag-holland' ); ?>
 			</label>
 		</div>
 
@@ -198,9 +267,6 @@ function domag_render_product_meta_box( $post ) {
 	<?php
 }
 
-/**
- * Save Product specification meta box.
- */
 function domag_save_product_meta( $post_id ) {
 	if ( ! isset( $_POST['domag_product_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['domag_product_meta_nonce'] ) ), 'domag_save_product_meta' ) ) {
 		return;
@@ -225,9 +291,12 @@ function domag_save_product_meta( $post_id ) {
 		}
 	}
 
-	if ( isset( $_POST['domag_withdrawal_storage'] ) ) {
-		update_post_meta( $post_id, '_domag_withdrawal_storage', sanitize_textarea_field( wp_unslash( $_POST['domag_withdrawal_storage'] ) ) );
+	foreach ( array( 'domag_indications' => '_domag_indications', 'domag_composition_rows' => '_domag_composition_rows', 'domag_withdrawal_storage' => '_domag_withdrawal_storage' ) as $input => $meta_key ) {
+		if ( isset( $_POST[ $input ] ) ) {
+			update_post_meta( $post_id, $meta_key, sanitize_textarea_field( wp_unslash( $_POST[ $input ] ) ) );
+		}
 	}
+
 	if ( isset( $_POST['domag_sheet_pdf_url'] ) ) {
 		update_post_meta( $post_id, '_domag_sheet_pdf_url', esc_url_raw( wp_unslash( $_POST['domag_sheet_pdf_url'] ) ) );
 	}
@@ -239,17 +308,118 @@ function domag_save_product_meta( $post_id ) {
 add_action( 'save_post_domag_product', 'domag_save_product_meta' );
 
 /**
+ * Video Meta Box.
+ */
+function domag_render_video_meta_box( $post ) {
+	wp_nonce_field( 'domag_save_video_meta', 'domag_video_meta_nonce' );
+	$url      = get_post_meta( $post->ID, '_domag_video_url', true );
+	$duration = get_post_meta( $post->ID, '_domag_video_duration', true );
+	$topic    = get_post_meta( $post->ID, '_domag_video_topic', true );
+	?>
+	<table class="form-table">
+		<tr>
+			<th><label for="domag_video_url"><?php esc_html_e( 'Video URL (YouTube / Vimeo / MP4)', 'domag-holland' ); ?></label></th>
+			<td>
+				<input type="url" id="domag_video_url" name="domag_video_url" value="<?php echo esc_attr( $url ); ?>" class="large-text" placeholder="https://...">
+				<button type="button" class="button domag-media-upload" data-target="#domag_video_url" data-title="<?php esc_attr_e( 'Select Video File', 'domag-holland' ); ?>" style="margin-top:6px;"><?php esc_html_e( 'Upload / Select MP4', 'domag-holland' ); ?></button>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="domag_video_duration"><?php esc_html_e( 'Duration Label', 'domag-holland' ); ?></label></th>
+			<td><input type="text" id="domag_video_duration" name="domag_video_duration" value="<?php echo esc_attr( $duration ); ?>" class="regular-text" placeholder="e.g. 02:45"></td>
+		</tr>
+		<tr>
+			<th><label for="domag_video_topic"><?php esc_html_e( 'Topic / Tag', 'domag-holland' ); ?></label></th>
+			<td><input type="text" id="domag_video_topic" name="domag_video_topic" value="<?php echo esc_attr( $topic ); ?>" class="regular-text" placeholder="e.g. GMP Laboratory, Export Logistics"></td>
+		</tr>
+	</table>
+	<?php
+}
+
+function domag_save_video_meta( $post_id ) {
+	if ( ! isset( $_POST['domag_video_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['domag_video_meta_nonce'] ) ), 'domag_save_video_meta' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( isset( $_POST['domag_video_url'] ) ) {
+		update_post_meta( $post_id, '_domag_video_url', esc_url_raw( wp_unslash( $_POST['domag_video_url'] ) ) );
+	}
+	if ( isset( $_POST['domag_video_duration'] ) ) {
+		update_post_meta( $post_id, '_domag_video_duration', sanitize_text_field( wp_unslash( $_POST['domag_video_duration'] ) ) );
+	}
+	if ( isset( $_POST['domag_video_topic'] ) ) {
+		update_post_meta( $post_id, '_domag_video_topic', sanitize_text_field( wp_unslash( $_POST['domag_video_topic'] ) ) );
+	}
+}
+add_action( 'save_post_domag_video', 'domag_save_video_meta' );
+
+/**
+ * Certificate Meta Box.
+ */
+function domag_render_cert_meta_box( $post ) {
+	wp_nonce_field( 'domag_save_cert_meta', 'domag_cert_meta_nonce' );
+	$group  = get_post_meta( $post->ID, '_domag_cert_group', true ) ?: 'gmp';
+	$code   = get_post_meta( $post->ID, '_domag_cert_code', true );
+	$issuer = get_post_meta( $post->ID, '_domag_cert_issuer', true );
+	$period = get_post_meta( $post->ID, '_domag_cert_period', true );
+	?>
+	<table class="form-table">
+		<tr>
+			<th><label for="domag_cert_group"><?php esc_html_e( 'Certificate Category', 'domag-holland' ); ?></label></th>
+			<td>
+				<select id="domag_cert_group" name="domag_cert_group">
+					<option value="gmp" <?php selected( $group, 'gmp' ); ?>><?php esc_html_e( 'GMP & Quality Standards', 'domag-holland' ); ?></option>
+					<option value="agency" <?php selected( $group, 'agency' ); ?>><?php esc_html_e( 'Distribution & Agency Registration', 'domag-holland' ); ?></option>
+					<option value="honor" <?php selected( $group, 'honor' ); ?>><?php esc_html_e( 'Company Honors & Accreditations', 'domag-holland' ); ?></option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="domag_cert_code"><?php esc_html_e( 'Certificate Reference No.', 'domag-holland' ); ?></label></th>
+			<td><input type="text" id="domag_cert_code" name="domag_cert_code" value="<?php echo esc_attr( $code ); ?>" class="regular-text"></td>
+		</tr>
+		<tr>
+			<th><label for="domag_cert_issuer"><?php esc_html_e( 'Issuing Authority / Partner', 'domag-holland' ); ?></label></th>
+			<td><input type="text" id="domag_cert_issuer" name="domag_cert_issuer" value="<?php echo esc_attr( $issuer ); ?>" class="regular-text"></td>
+		</tr>
+		<tr>
+			<th><label for="domag_cert_period"><?php esc_html_e( 'Validity Period', 'domag-holland' ); ?></label></th>
+			<td><input type="text" id="domag_cert_period" name="domag_cert_period" value="<?php echo esc_attr( $period ); ?>" class="regular-text" placeholder="e.g. 2024–2034"></td>
+		</tr>
+	</table>
+	<?php
+}
+
+function domag_save_cert_meta( $post_id ) {
+	if ( ! isset( $_POST['domag_cert_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['domag_cert_meta_nonce'] ) ), 'domag_save_cert_meta' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	foreach ( array( 'domag_cert_group' => '_domag_cert_group', 'domag_cert_code' => '_domag_cert_code', 'domag_cert_issuer' => '_domag_cert_issuer', 'domag_cert_period' => '_domag_cert_period' ) as $in => $meta ) {
+		if ( isset( $_POST[ $in ] ) ) {
+			update_post_meta( $post_id, $meta, sanitize_text_field( wp_unslash( $_POST[ $in ] ) ) );
+		}
+	}
+}
+add_action( 'save_post_domag_certificate', 'domag_save_cert_meta' );
+
+/**
  * Render Enquiry meta box (read-only inbox view).
  */
 function domag_render_enquiry_meta_box( $post ) {
 	$rows = array(
-		__( 'Requester Name', 'domag-holland' )   => get_post_meta( $post->ID, '_domag_req_name', true ),
-		__( 'Company / Est.', 'domag-holland' )   => get_post_meta( $post->ID, '_domag_req_company', true ),
-		__( 'Email Address', 'domag-holland' )    => get_post_meta( $post->ID, '_domag_req_email', true ),
-		__( 'Country / Market', 'domag-holland' ) => get_post_meta( $post->ID, '_domag_req_country', true ),
-		__( 'Enquiry Type', 'domag-holland' )     => get_post_meta( $post->ID, '_domag_req_type', true ),
+		__( 'Requester Name', 'domag-holland' )         => get_post_meta( $post->ID, '_domag_req_name', true ),
+		__( 'Phone / WhatsApp', 'domag-holland' )       => get_post_meta( $post->ID, '_domag_req_phone', true ),
+		__( 'Company / Est.', 'domag-holland' )         => get_post_meta( $post->ID, '_domag_req_company', true ),
+		__( 'Email Address', 'domag-holland' )          => get_post_meta( $post->ID, '_domag_req_email', true ),
+		__( 'Country / Market', 'domag-holland' )       => get_post_meta( $post->ID, '_domag_req_country', true ),
+		__( 'Enquiry Type', 'domag-holland' )           => get_post_meta( $post->ID, '_domag_req_type', true ),
 		__( 'Products / Ingredients', 'domag-holland' ) => get_post_meta( $post->ID, '_domag_req_product', true ),
-		__( 'Message', 'domag-holland' )          => get_post_meta( $post->ID, '_domag_req_message', true ),
+		__( 'Message', 'domag-holland' )                => get_post_meta( $post->ID, '_domag_req_message', true ),
 	);
 	echo '<table class="widefat striped"><tbody>';
 	foreach ( $rows as $label => $val ) {
@@ -259,7 +429,7 @@ function domag_render_enquiry_meta_box( $post ) {
 }
 
 /**
- * Taxonomy term icon selector (Add & Edit forms).
+ * Taxonomy term icon selector.
  */
 function domag_category_icon_options() {
 	return array(
@@ -275,7 +445,7 @@ function domag_category_icon_options() {
 function domag_category_add_icon_field() {
 	?>
 	<div class="form-field">
-		<label for="domag_icon_key"><?php esc_html_e( 'Category Strip Icon', 'domag-holland' ); ?></label>
+		<label for="domag_icon_key"><?php esc_html_e( 'Category Icon', 'domag-holland' ); ?></label>
 		<select name="domag_icon_key" id="domag_icon_key">
 			<?php foreach ( domag_category_icon_options() as $key => $label ) : ?>
 				<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></option>
@@ -291,7 +461,7 @@ function domag_category_edit_icon_field( $term ) {
 	$order   = get_term_meta( $term->term_id, 'domag_cat_order', true );
 	?>
 	<tr class="form-field">
-		<th scope="row"><label for="domag_icon_key"><?php esc_html_e( 'Category Strip Icon', 'domag-holland' ); ?></label></th>
+		<th scope="row"><label for="domag_icon_key"><?php esc_html_e( 'Category Icon', 'domag-holland' ); ?></label></th>
 		<td>
 			<select name="domag_icon_key" id="domag_icon_key">
 				<?php foreach ( domag_category_icon_options() as $key => $label ) : ?>
@@ -325,16 +495,15 @@ add_action( 'edited_domag_category', 'domag_save_category_meta' );
  * Admin List Columns for Products.
  */
 function domag_product_columns( $columns ) {
-	$new = array(
-		'cb'                  => $columns['cb'],
-		'title'               => __( 'Trade Name', 'domag-holland' ),
+	return array(
+		'cb'                      => $columns['cb'],
+		'title'                   => __( 'Trade Name', 'domag-holland' ),
 		'taxonomy-domag_category' => __( 'Category', 'domag-holland' ),
-		'active_ingredients'  => __( 'Active Ingredients', 'domag-holland' ),
-		'dosage_form'         => __( 'Dosage Form', 'domag-holland' ),
-		'featured_home'       => __( 'Homepage', 'domag-holland' ),
-		'date'                => $columns['date'],
+		'active_ingredients'      => __( 'Active Ingredients', 'domag-holland' ),
+		'dosage_form'             => __( 'Dosage Form', 'domag-holland' ),
+		'featured_home'           => __( 'Hot Product', 'domag-holland' ),
+		'date'                    => $columns['date'],
 	);
-	return $new;
 }
 add_filter( 'manage_domag_product_posts_columns', 'domag_product_columns' );
 
@@ -348,7 +517,7 @@ function domag_product_column_content( $column, $post_id ) {
 			break;
 		case 'featured_home':
 			if ( '1' === get_post_meta( $post_id, '_domag_featured_home', true ) ) {
-				echo '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#DBE9FC;color:#0B2265;font-weight:600;">Featured</span>';
+				echo '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#E2F2C8;color:#005CAC;font-weight:700;">Hot Product</span>';
 			} else {
 				echo '—';
 			}

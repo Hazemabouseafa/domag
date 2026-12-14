@@ -1,6 +1,6 @@
 <?php
 /**
- * DOMAG Holland B.V. Theme Setup & Helpers
+ * DOMAG Holland B.V. Theme Setup, Helpers & Shared UI Components
  *
  * @package DomagHolland
  */
@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOMAG_THEME_VERSION', '1.0.2' );
+define( 'DOMAG_THEME_VERSION', '2.0.1' );
 
 require_once get_template_directory() . '/inc/svg-icons.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
@@ -17,9 +17,6 @@ require_once get_template_directory() . '/inc/settings.php';
 require_once get_template_directory() . '/inc/rest-api.php';
 require_once get_template_directory() . '/inc/seeder.php';
 
-/**
- * Theme supports & navigation menus.
- */
 function domag_theme_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -27,7 +24,6 @@ function domag_theme_setup() {
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
 	);
-
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary Header Navigation', 'domag-holland' ),
@@ -36,11 +32,8 @@ function domag_theme_setup() {
 }
 add_action( 'after_setup_theme', 'domag_theme_setup' );
 
-/**
- * Determine active UI language (en / nl / ar) via query param or cookie.
- */
 function domag_get_current_lang() {
-	$allowed = array( 'en', 'nl', 'ar' );
+	$allowed = array( 'en', 'ar' );
 	if ( isset( $_GET['lang'] ) ) {
 		$q = strtolower( sanitize_key( wp_unslash( $_GET['lang'] ) ) );
 		if ( in_array( $q, $allowed, true ) ) {
@@ -56,89 +49,10 @@ function domag_get_current_lang() {
 	return 'en';
 }
 
-/**
- * Lightweight UI dictionary for instant EN / NL / AR switching.
- */
-function domag_ui_strings( $lang = null ) {
-	$lang = $lang ?: domag_get_current_lang();
-	$dict = array(
-		'en' => array(
-			'nav_products'          => 'Products',
-			'nav_ingredients'       => 'Ingredients',
-			'nav_saudi'             => 'Saudi Arabia',
-			'nav_contact'           => 'Contact',
-			'request_sheets'        => 'Request product sheets',
-			'find_product'          => 'Find a product',
-			'search_placeholder'    => 'Search by trade name or active ingredient',
-			'all_categories'        => 'All categories',
-			'search_btn'            => 'Search',
-			'reset_filter'          => 'Show featured',
-			'view_all_catalogue'    => 'View full catalogue',
-			'no_products_found'     => 'No products match your search criteria.',
-			'request_this_sheet'    => 'Request product sheet',
-			'full_spec_page'        => 'Open full product page',
-			'dosage_form'           => 'Dosage form',
-			'active_ingredients'    => 'Active ingredients',
-			'target_species'        => 'Target species',
-			'pack_sizes'            => 'Pack sizes',
-			'ref_code'              => 'Reference code',
-			'withdrawal_storage'    => 'Withdrawal & storage',
-		),
-		'nl' => array(
-			'nav_products'          => 'Producten',
-			'nav_ingredients'       => 'Werkzame stoffen',
-			'nav_saudi'             => 'Saoedi-Arabië',
-			'nav_contact'           => 'Contact',
-			'request_sheets'        => 'Productbladen aanvragen',
-			'find_product'          => 'Zoek een product',
-			'search_placeholder'    => 'Zoek op merknaam of werkzame stof',
-			'all_categories'        => 'Alle categorieën',
-			'search_btn'            => 'Zoeken',
-			'reset_filter'          => 'Toon uitgelicht',
-			'view_all_catalogue'    => 'Bekijk volledige catalogus',
-			'no_products_found'     => 'Geen producten gevonden voor uw zoekopdracht.',
-			'request_this_sheet'    => 'Productblad aanvragen',
-			'full_spec_page'        => 'Open volledige productpagina',
-			'dosage_form'           => 'Toedieningsvorm',
-			'active_ingredients'    => 'Werkzame stoffen',
-			'target_species'        => 'Doeldieren',
-			'pack_sizes'            => 'Verpakkingen',
-			'ref_code'              => 'Referentiecode',
-			'withdrawal_storage'    => 'Wachttijd & bewaring',
-		),
-		'ar' => array(
-			'nav_products'          => 'المنتجات',
-			'nav_ingredients'       => 'المواد الفعالة',
-			'nav_saudi'             => 'السعودية',
-			'nav_contact'           => 'اتصل بنا',
-			'request_sheets'        => 'طلب نشرات المنتجات',
-			'find_product'          => 'ابحث عن منتج',
-			'search_placeholder'    => 'ابحث بالاسم التجاري أو المادة الفعالة',
-			'all_categories'        => 'جميع الفئات',
-			'search_btn'            => 'بحث',
-			'reset_filter'          => 'عرض المنتجات المميزة',
-			'view_all_catalogue'    => 'عرض الكتالوج بالكامل',
-			'no_products_found'     => 'لا توجد منتجات مطابقة لبحثك.',
-			'request_this_sheet'    => 'طلب النشرة الفنية للمنتج',
-			'full_spec_page'        => 'فتح صفحة المنتج الكاملة',
-			'dosage_form'           => 'الشكل الصيدلاني',
-			'active_ingredients'    => 'المواد الفعالة',
-			'target_species'        => 'الحيوانات المستهدفة',
-			'pack_sizes'            => 'أحجام العبوات',
-			'ref_code'              => 'كود المرجع',
-			'withdrawal_storage'    => 'فترة السحب والتخزين',
-		),
-	);
-	return $dict[ $lang ] ?? $dict['en'];
-}
-
-/**
- * Enqueue frontend fonts, styles, and scripts.
- */
 function domag_enqueue_frontend_assets() {
 	wp_enqueue_style(
 		'domag-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+		'https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap',
 		array(),
 		null
 	);
@@ -166,16 +80,11 @@ function domag_enqueue_frontend_assets() {
 			'restEnquiriesUrl' => esc_url_raw( rest_url( 'domag/v1/enquiries' ) ),
 			'nonce'            => wp_create_nonce( 'wp_rest' ),
 			'archiveUrl'       => esc_url_raw( home_url( '/products/' ) ),
-			'lang'             => domag_get_current_lang(),
-			'strings'          => domag_ui_strings(),
 		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'domag_enqueue_frontend_assets' );
 
-/**
- * Enqueue WP Admin media uploader script for product PDFs & hero photo.
- */
 function domag_enqueue_admin_assets( $hook ) {
 	if ( in_array( $hook, array( 'post.php', 'post-new.php', 'toplevel_page_domag-settings' ), true ) ) {
 		wp_enqueue_media();
@@ -190,9 +99,6 @@ function domag_enqueue_admin_assets( $hook ) {
 }
 add_action( 'admin_enqueue_scripts', 'domag_enqueue_admin_assets' );
 
-/**
- * Return ordered product categories.
- */
 function domag_get_ordered_categories() {
 	$terms = get_terms(
 		array(
@@ -212,4 +118,127 @@ function domag_get_ordered_categories() {
 		}
 	);
 	return $terms;
+}
+
+/**
+ * Shared IDESEN-style Product Card (used in homepage carousel, /products/, category filter, search).
+ */
+function domag_render_product_card( $item, $show_more = true ) {
+	$logo_url = domag_get_option( 'site_logo_url' );
+	?>
+	<article class="ids-product-card">
+		<a class="ids-product-thumb" href="<?php echo esc_url( $item['permalink'] ); ?>">
+			<img class="ids-card-brand-mark" src="<?php echo esc_url( $logo_url ); ?>" alt="" width="110" height="26" loading="lazy">
+			<img class="ids-card-packshot" src="<?php echo esc_url( $item['thumb_url'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" width="320" height="320" loading="lazy">
+			<span class="ids-card-bottle-label" aria-hidden="true">
+				<strong><?php echo esc_html( $item['title'] ); ?></strong>
+				<span><?php echo esc_html( $item['ref_code'] ?: 'DOMAG HOLLAND' ); ?></span>
+			</span>
+		</a>
+		<div class="ids-product-info">
+			<?php if ( ! empty( $item['category_name'] ) ) : ?>
+				<span class="ids-cat-chip"><?php echo esc_html( $item['category_name'] ); ?></span>
+			<?php endif; ?>
+			<h3 class="ids-product-title">
+				<a href="<?php echo esc_url( $item['permalink'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
+			</h3>
+			<?php if ( ! empty( $item['active_ingredients'] ) ) : ?>
+				<p class="ids-product-ing">[<?php echo esc_html( $item['active_ingredients'] ); ?>]</p>
+			<?php endif; ?>
+			<?php if ( $show_more ) : ?>
+				<a class="ids-more-pill" href="<?php echo esc_url( $item['permalink'] ); ?>">
+					<?php esc_html_e( 'MORE +', 'domag-holland' ); ?>
+				</a>
+			<?php endif; ?>
+		</div>
+	</article>
+	<?php
+}
+
+/**
+ * Render an official DOMAG Certificate frame (for Homepage 3D coverflow & /certificates/ & /saudi-arabia/).
+ */
+function domag_render_certificate_card( $cert_post, $variant = 'cert' ) {
+	$code   = get_post_meta( $cert_post->ID, '_domag_cert_code', true ) ?: 'DOMAG-QA';
+	$issuer = get_post_meta( $cert_post->ID, '_domag_cert_issuer', true ) ?: 'DOMAG Holland B.V.';
+	$period = get_post_meta( $cert_post->ID, '_domag_cert_period', true ) ?: '2024–2034';
+	$thumb  = get_the_post_thumbnail_url( $cert_post->ID, 'medium_large' );
+	if ( $thumb ) {
+		?>
+		<div class="cert-frame cert-frame-<?php echo esc_attr( $variant ); ?>">
+			<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $cert_post ) ); ?>" loading="lazy">
+		</div>
+		<?php
+		return;
+	}
+	?>
+	<div class="cert-frame cert-frame-<?php echo esc_attr( $variant ); ?>">
+		<div class="cert-inner-border">
+			<div class="cert-top-seal">
+				<img src="<?php echo esc_url( domag_get_option( 'site_logo_url' ) ); ?>" alt="" width="118" height="28">
+				<span class="cert-code"><?php echo esc_html( $code ); ?></span>
+			</div>
+			<div class="cert-emblem" aria-hidden="true"><?php echo domag_get_icon_svg( 'shield-check' ); ?></div>
+			<h3 class="cert-title"><?php echo esc_html( get_the_title( $cert_post ) ); ?></h3>
+			<p class="cert-issuer"><?php echo esc_html( $issuer ); ?></p>
+			<div class="cert-footer-stamp">
+				<span><?php esc_html_e( 'VALIDITY:', 'domag-holland' ); ?> <?php echo esc_html( $period ); ?></span>
+				<span class="cert-stamp-ring"><?php esc_html_e( 'VERIFIED', 'domag-holland' ); ?></span>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Shared Right Sidebar matching IDESEN News & Video pages ("Leave a Message" + "Product Classification").
+ */
+function domag_render_sidebar() {
+	$categories = domag_get_ordered_categories();
+	?>
+	<aside class="ids-sidebar" aria-label="<?php esc_attr_e( 'Product classification and inquiry sidebar', 'domag-holland' ); ?>">
+		<div class="ids-sidebar-card">
+			<h2 class="ids-sidebar-heading"><?php esc_html_e( "Can't find what you're looking for?", 'domag-holland' ); ?></h2>
+			<p class="ids-sidebar-sub"><?php esc_html_e( 'Leave a Message', 'domag-holland' ); ?></p>
+			<form class="domag-form ids-sidebar-form" novalidate>
+				<div class="form-feedback" role="status" aria-live="polite" hidden></div>
+				<input type="hidden" name="type" value="Sidebar Inquiry">
+				<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="visually-hidden">
+
+				<div class="form-field">
+					<label for="sb-name" class="visually-hidden"><?php esc_html_e( 'Name', 'domag-holland' ); ?></label>
+					<input type="text" id="sb-name" name="name" placeholder="<?php esc_attr_e( 'Please enter your name', 'domag-holland' ); ?>" autocomplete="name">
+				</div>
+				<div class="form-field">
+					<label for="sb-phone" class="visually-hidden"><?php esc_html_e( 'Tel', 'domag-holland' ); ?></label>
+					<input type="tel" id="sb-phone" name="phone" required placeholder="<?php esc_attr_e( 'Tel *', 'domag-holland' ); ?>" autocomplete="tel" data-error="sb-phone-err">
+					<span id="sb-phone-err" class="error-msg"><?php esc_html_e( 'Please enter your phone number.', 'domag-holland' ); ?></span>
+				</div>
+				<div class="form-field">
+					<label for="sb-email" class="visually-hidden"><?php esc_html_e( 'Email', 'domag-holland' ); ?></label>
+					<input type="email" id="sb-email" name="email" required placeholder="<?php esc_attr_e( 'Email *', 'domag-holland' ); ?>" autocomplete="email" data-error="sb-email-err">
+					<span id="sb-email-err" class="error-msg"><?php esc_html_e( 'Please enter a valid email address.', 'domag-holland' ); ?></span>
+				</div>
+				<div class="form-field">
+					<label for="sb-msg" class="visually-hidden"><?php esc_html_e( 'Message', 'domag-holland' ); ?></label>
+					<textarea id="sb-msg" name="message" rows="3" required placeholder="<?php esc_attr_e( 'Message *', 'domag-holland' ); ?>" data-error="sb-msg-err"></textarea>
+					<span id="sb-msg-err" class="error-msg"><?php esc_html_e( 'Please enter your message.', 'domag-holland' ); ?></span>
+				</div>
+				<button type="submit" class="ids-btn-solid-blue"><?php esc_html_e( 'SUBMIT', 'domag-holland' ); ?></button>
+			</form>
+		</div>
+
+		<div class="ids-sidebar-card">
+			<h2 class="ids-sidebar-heading"><?php esc_html_e( 'Product Classification', 'domag-holland' ); ?></h2>
+			<div class="ids-classification-list">
+				<a class="ids-class-pill" href="<?php echo esc_url( home_url( '/products/?hot=1' ) ); ?>"><?php esc_html_e( 'Hot Products', 'domag-holland' ); ?></a>
+				<?php foreach ( $categories as $cat ) : ?>
+					<a class="ids-class-pill" href="<?php echo esc_url( home_url( '/products/?cat=' . $cat->slug ) ); ?>">
+						<?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</aside>
+	<?php
 }

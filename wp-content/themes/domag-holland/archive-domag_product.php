@@ -1,6 +1,6 @@
 <?php
 /**
- * Full Product Catalogue Archive Template (/products/)
+ * Product Catalog & Category Filter Archive (/products/) — Matching IDESEN PRODUCTS page
  *
  * @package DomagHolland
  */
@@ -11,79 +11,118 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$strings    = domag_ui_strings();
-$categories = domag_get_ordered_categories();
-$q          = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
-$cat_slug   = isset( $_GET['cat'] ) ? sanitize_title( wp_unslash( $_GET['cat'] ) ) : '';
-$items      = domag_query_products(
+$categories  = domag_get_ordered_categories();
+$q           = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
+$cat_slug    = isset( $_GET['cat'] ) ? sanitize_title( wp_unslash( $_GET['cat'] ) ) : '';
+$hot_only    = ! empty( $_GET['hot'] );
+if ( is_tax( 'domag_category' ) ) {
+	$queried = get_queried_object();
+	if ( $queried && ! empty( $queried->slug ) ) {
+		$cat_slug = $queried->slug;
+	}
+}
+
+$all_items = domag_query_products(
 	array(
 		'q'        => $q,
 		'category' => $cat_slug,
-		'per_page' => 100,
+		'featured' => $hot_only,
+		'per_page' => 200,
 	)
 );
+
+$per_page    = 12;
+$paged       = max( 1, get_query_var( 'paged' ) ? (int) get_query_var( 'paged' ) : ( isset( $_GET['pg'] ) ? (int) $_GET['pg'] : 1 ) );
+$total_items = count( $all_items );
+$total_pages = max( 1, (int) ceil( $total_items / $per_page ) );
+$paged       = min( $paged, $total_pages );
+$items       = array_slice( $all_items, ( $paged - 1 ) * $per_page, $per_page );
+
+$active_cat_name = '';
+if ( $cat_slug ) {
+	foreach ( $categories as $c ) {
+		if ( $c->slug === $cat_slug ) {
+			$active_cat_name = wp_specialchars_decode( $c->name, ENT_QUOTES );
+			break;
+		}
+	}
+}
 ?>
 
 <main id="main-content" tabindex="-1">
-	<section class="inner-page-header">
-		<div class="domag-container">
-			<div class="hero-eyebrow">
-				<span class="hero-eyebrow-dash" aria-hidden="true"></span>
-				<span><?php echo esc_html( domag_get_option( 'hero_eyebrow' ) ); ?></span>
-			</div>
-			<h1 class="inner-page-title"><?php esc_html_e( 'DOMAG Product Catalogue', 'domag-holland' ); ?></h1>
-			<p style="margin:0;color:var(--domag-text-muted);"><?php esc_html_e( 'Browse veterinary medicines and animal nutrition formulations by category, trade name, or active ingredient.', 'domag-holland' ); ?></p>
+	<section class="subpage-hero">
+		<img src="<?php echo esc_url( domag_get_option( 'pasture_image_url' ) ); ?>" alt="" class="subpage-hero-bg">
+		<div class="subpage-hero-scrim" aria-hidden="true"></div>
+		<div class="subpage-hero-content">
+			<h1 class="subpage-hero-title">
+				<?php
+				if ( '' !== $q ) {
+					echo esc_html( sprintf( __( 'SEARCH: %s', 'domag-holland' ), $q ) );
+				} elseif ( $hot_only ) {
+					esc_html_e( 'HOT PRODUCTS', 'domag-holland' );
+				} elseif ( $active_cat_name ) {
+					echo esc_html( $active_cat_name );
+				} else {
+					esc_html_e( 'PRODUCTS', 'domag-holland' );
+				}
+				?>
+			</h1>
+			<p class="subpage-hero-sub"><?php echo esc_html( domag_get_option( 'hero_subtitle' ) ); ?></p>
 		</div>
 	</section>
 
-	<section class="inner-page-main">
-		<div class="domag-container">
-			<search>
-				<form class="search-bar-row" action="<?php echo esc_url( home_url( '/products/' ) ); ?>" method="GET">
-					<h2 class="search-heading"><?php echo esc_html( $strings['find_product'] ); ?></h2>
-					<div class="search-input-wrap">
-						<label for="archive-search-input" class="visually-hidden"><?php echo esc_html( $strings['search_placeholder'] ); ?></label>
-						<span class="search-input-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'search' ); ?></span>
-						<input type="search" id="archive-search-input" name="q" class="search-input" value="<?php echo esc_attr( $q ); ?>" placeholder="<?php echo esc_attr( $strings['search_placeholder'] ); ?>">
-					</div>
-					<div class="category-select-wrap">
-						<label for="archive-cat-select" class="visually-hidden"><?php echo esc_html( $strings['all_categories'] ); ?></label>
-						<select id="archive-cat-select" name="cat" class="category-select">
-							<option value=""><?php echo esc_html( $strings['all_categories'] ); ?></option>
-							<?php foreach ( $categories as $cat ) : ?>
-								<option value="<?php echo esc_attr( $cat->slug ); ?>" <?php selected( $cat_slug, $cat->slug ); ?>><?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?></option>
-							<?php endforeach; ?>
-						</select>
-					</div>
-					<button type="submit" class="btn-primary btn-search"><?php echo esc_html( $strings['search_btn'] ); ?></button>
-				</form>
-			</search>
+	<nav class="breadcrumb-bar" aria-label="<?php esc_attr_e( 'Breadcrumb', 'domag-holland' ); ?>">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo domag_get_icon_svg( 'home' ); ?> <span>HOME</span></a>
+		<span aria-hidden="true">&gt;</span>
+		<a href="<?php echo esc_url( home_url( '/products/' ) ); ?>">PRODUCTS</a>
+		<?php if ( $hot_only ) : ?>
+			<span aria-hidden="true">&gt;</span><span>Hot Products</span>
+		<?php elseif ( $active_cat_name ) : ?>
+			<span aria-hidden="true">&gt;</span><span><?php echo esc_html( $active_cat_name ); ?></span>
+		<?php endif; ?>
+	</nav>
 
-			<div id="domag-products-grid" class="products-grid">
-				<?php if ( empty( $items ) ) : ?>
-					<div class="catalogue-empty">
-						<p><?php echo esc_html( $strings['no_products_found'] ); ?></p>
-						<a href="<?php echo esc_url( home_url( '/products/' ) ); ?>" class="btn-secondary"><?php esc_html_e( 'Reset filters', 'domag-holland' ); ?></a>
-					</div>
-				<?php else : ?>
-					<?php foreach ( $items as $item ) : ?>
-						<article class="product-card" data-product-json="<?php echo esc_attr( wp_json_encode( $item ) ); ?>">
-							<div class="product-card-body">
-								<h3 class="product-card-title">
-									<a href="<?php echo esc_url( $item['permalink'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
-								</h3>
-								<?php if ( ! empty( $item['category_name'] ) ) : ?>
-									<span class="product-category-pill"><?php echo esc_html( $item['category_name'] ); ?></span>
-								<?php endif; ?>
-								<?php if ( ! empty( $item['active_ingredients'] ) ) : ?>
-									<p class="product-ingredients"><?php echo esc_html( $item['active_ingredients'] ); ?></p>
-								<?php endif; ?>
-							</div>
-							<span class="product-card-arrow" aria-hidden="true"><?php echo domag_get_icon_svg( 'arrow-right' ); ?></span>
-						</article>
-					<?php endforeach; ?>
-				<?php endif; ?>
+	<section class="subpage-main">
+		<div class="ids-container">
+			<!-- 7 Horizontal Filter Tabs (matching IDESEN) -->
+			<div class="cat-filter-tabs" role="navigation" aria-label="<?php esc_attr_e( 'Product Categories', 'domag-holland' ); ?>">
+				<a class="cat-tab-link <?php echo ( '' === $cat_slug && ! $hot_only && '' === $q ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">
+					<?php esc_html_e( 'All Products', 'domag-holland' ); ?>
+				</a>
+				<a class="cat-tab-link <?php echo $hot_only ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/products/?hot=1' ) ); ?>">
+					<?php esc_html_e( 'Hot Products', 'domag-holland' ); ?>
+				</a>
+				<?php foreach ( $categories as $cat ) : ?>
+					<a class="cat-tab-link <?php echo ( $cat_slug === $cat->slug ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/products/?cat=' . $cat->slug ) ); ?>">
+						<?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?>
+					</a>
+				<?php endforeach; ?>
 			</div>
+
+			<?php if ( empty( $items ) ) : ?>
+				<div style="text-align:center;padding:48px 20px;border:1px dashed var(--ids-border);border-radius:10px;">
+					<p style="margin:0 0 16px;font-size:16px;"><?php esc_html_e( 'No veterinary products matched your selection.', 'domag-holland' ); ?></p>
+					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'View All Products', 'domag-holland' ); ?></a>
+				</div>
+			<?php else : ?>
+				<div class="products-4col-grid">
+					<?php foreach ( $items as $item ) : ?>
+						<?php domag_render_product_card( $item ); ?>
+					<?php endforeach; ?>
+				</div>
+
+				<?php if ( $total_pages > 1 ) : ?>
+					<nav class="ids-pagination" aria-label="<?php esc_attr_e( 'Pagination', 'domag-holland' ); ?>">
+						<?php for ( $i = 1; $i <= $total_pages; $i++ ) : ?>
+							<?php if ( $i === $paged ) : ?>
+								<span class="current" aria-current="page"><?php echo esc_html( $i ); ?></span>
+							<?php else : ?>
+								<a href="<?php echo esc_url( add_query_arg( 'pg', $i ) ); ?>"><?php echo esc_html( $i ); ?></a>
+							<?php endif; ?>
+						<?php endfor; ?>
+					</nav>
+				<?php endif; ?>
+			<?php endif; ?>
 		</div>
 	</section>
 </main>

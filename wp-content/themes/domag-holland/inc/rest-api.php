@@ -1,6 +1,6 @@
 <?php
 /**
- * REST API Endpoints for Live Product Filtering & Sheet Requests
+ * REST API Endpoints for Live Product Filtering & Sheet Requests / Enquiries
  *
  * @package DomagHolland
  */
@@ -9,14 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Format a product post into an API-ready array.
- */
 function domag_format_product_data( $post ) {
-	$terms     = get_the_terms( $post->ID, 'domag_category' );
-	$cat_name  = '';
-	$cat_slug  = '';
-	$cat_icon  = 'bottle';
+	$terms    = get_the_terms( $post->ID, 'domag_category' );
+	$cat_name = '';
+	$cat_slug = '';
+	$cat_icon = 'bottle';
 
 	if ( is_array( $terms ) && ! empty( $terms ) ) {
 		$term     = $terms[0];
@@ -26,11 +23,17 @@ function domag_format_product_data( $post ) {
 		$cat_icon = $icon_key ?: $term->slug;
 	}
 
+	$thumb_url = get_the_post_thumbnail_url( $post->ID, 'medium_large' );
+	if ( ! $thumb_url ) {
+		$thumb_url = domag_get_option( 'packshot_image_url' );
+	}
+
 	return array(
 		'id'                 => $post->ID,
 		'title'              => wp_specialchars_decode( get_the_title( $post ), ENT_QUOTES ),
 		'permalink'          => get_permalink( $post ),
 		'excerpt'            => wp_strip_all_tags( get_the_excerpt( $post ) ),
+		'thumb_url'          => $thumb_url,
 		'category_name'      => $cat_name,
 		'category_slug'      => $cat_slug,
 		'category_icon'      => $cat_icon,
@@ -39,15 +42,14 @@ function domag_format_product_data( $post ) {
 		'target_species'     => (string) get_post_meta( $post->ID, '_domag_target_species', true ),
 		'pack_sizes'         => (string) get_post_meta( $post->ID, '_domag_pack_sizes', true ),
 		'ref_code'           => (string) get_post_meta( $post->ID, '_domag_ref_code', true ),
+		'indications'        => (string) get_post_meta( $post->ID, '_domag_indications', true ),
+		'composition_rows'   => (string) get_post_meta( $post->ID, '_domag_composition_rows', true ),
 		'withdrawal_storage' => (string) get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
 		'sheet_pdf_url'      => (string) get_post_meta( $post->ID, '_domag_sheet_pdf_url', true ),
 		'featured'           => '1' === get_post_meta( $post->ID, '_domag_featured_home', true ),
 	);
 }
 
-/**
- * Query DOMAG products cleanly (supports trade name + active ingredients + category).
- */
 function domag_query_products( $args = array() ) {
 	$q        = isset( $args['q'] ) ? trim( (string) $args['q'] ) : '';
 	$category = isset( $args['category'] ) ? sanitize_title( (string) $args['category'] ) : '';
@@ -96,7 +98,8 @@ function domag_query_products( $args = array() ) {
 				$item['dosage_form'] . ' ' .
 				$item['category_name'] . ' ' .
 				$item['target_species'] . ' ' .
-				$item['ref_code']
+				$item['ref_code'] . ' ' .
+				$item['excerpt']
 			);
 			if ( false === strpos( $haystack, strtolower( $q ) ) ) {
 				continue;
@@ -108,9 +111,6 @@ function domag_query_products( $args = array() ) {
 	return $results;
 }
 
-/**
- * Register custom REST routes.
- */
 function domag_register_rest_routes() {
 	register_rest_route(
 		'domag/v1',
@@ -151,9 +151,6 @@ function domag_register_rest_routes() {
 }
 add_action( 'rest_api_init', 'domag_register_rest_routes' );
 
-/**
- * Validate and store a product sheet / ingredient enquiry in WordPress Admin.
- */
 function domag_handle_enquiry_submission( WP_REST_Request $request ) {
 	$params = $request->get_json_params();
 	if ( empty( $params ) ) {
@@ -161,32 +158,33 @@ function domag_handle_enquiry_submission( WP_REST_Request $request ) {
 	}
 
 	$name    = sanitize_text_field( (string) ( $params['name'] ?? '' ) );
+	$phone   = sanitize_text_field( (string) ( $params['phone'] ?? '' ) );
 	$company = sanitize_text_field( (string) ( $params['company'] ?? '' ) );
 	$email   = sanitize_email( (string) ( $params['email'] ?? '' ) );
 	$country = sanitize_text_field( (string) ( $params['country'] ?? '' ) );
-	$type    = sanitize_text_field( (string) ( $params['type'] ?? 'Product sheets' ) );
+	$type    = sanitize_text_field( (string) ( $params['type'] ?? 'General / Estimate' ) );
 	$product = sanitize_text_field( (string) ( $params['product'] ?? '' ) );
 	$message = sanitize_textarea_field( (string) ( $params['message'] ?? '' ) );
 	$hp      = trim( (string) ( $params['website'] ?? '' ) );
 
-	// Silent honeypot check
 	if ( '' !== $hp ) {
 		return rest_ensure_response( array( 'ok' => true, 'message' => __( 'Request received.', 'domag-holland' ) ) );
 	}
 
-	if ( '' === $name || ! is_email( $email ) ) {
+	if ( ! is_email( $email ) ) {
 		return new WP_Error(
 			'domag_invalid_enquiry',
-			__( 'Please provide your full name and a valid email address.', 'domag-holland' ),
+			__( 'Please enter a valid email address.', 'domag-holland' ),
 			array( 'status' => 422 )
 		);
 	}
 
+	$display_name = $name ?: ( $company ?: $email );
 	$post_id = wp_insert_post(
 		array(
 			'post_type'   => 'domag_enquiry',
 			'post_status' => 'publish',
-			'post_title'  => sprintf( '%s — %s (%s)', $type, $name, $company ?: $email ),
+			'post_title'  => sprintf( '%s — %s (%s)', $type, $display_name, $phone ?: $email ),
 		),
 		true
 	);
@@ -195,7 +193,8 @@ function domag_handle_enquiry_submission( WP_REST_Request $request ) {
 		return new WP_Error( 'domag_save_failed', __( 'Could not save your request.', 'domag-holland' ), array( 'status' => 500 ) );
 	}
 
-	update_post_meta( $post_id, '_domag_req_name', $name );
+	update_post_meta( $post_id, '_domag_req_name', $display_name );
+	update_post_meta( $post_id, '_domag_req_phone', $phone );
 	update_post_meta( $post_id, '_domag_req_company', $company );
 	update_post_meta( $post_id, '_domag_req_email', $email );
 	update_post_meta( $post_id, '_domag_req_country', $country );
@@ -204,15 +203,15 @@ function domag_handle_enquiry_submission( WP_REST_Request $request ) {
 	update_post_meta( $post_id, '_domag_req_message', $message );
 
 	$admin_email = domag_get_option( 'footer_email' ) ?: get_option( 'admin_email' );
-	$subject     = sprintf( '[DOMAG Portal] New %s request from %s', $type, $name );
-	$body        = "Name: {$name}\nCompany: {$company}\nEmail: {$email}\nCountry: {$country}\nType: {$type}\nProduct/Ingredient: {$product}\n\nMessage:\n{$message}";
+	$subject     = sprintf( '[DOMAG Portal] New %s from %s', $type, $display_name );
+	$body        = "Name: {$display_name}\nPhone: {$phone}\nCompany: {$company}\nEmail: {$email}\nCountry: {$country}\nType: {$type}\nProduct/Ingredient: {$product}\n\nMessage:\n{$message}";
 	@wp_mail( $admin_email, $subject, $body );
 
 	return rest_ensure_response(
 		array(
 			'ok'      => true,
 			'id'      => $post_id,
-			'message' => __( 'Thank you. Your product sheet request has been logged for our Amsterdam regulatory team.', 'domag-holland' ),
+			'message' => __( 'Thank you. Your inquiry has been logged for our Amsterdam team.', 'domag-holland' ),
 		)
 	);
 }
