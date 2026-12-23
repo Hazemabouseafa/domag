@@ -25,28 +25,53 @@ function domag_format_product_data( $post ) {
 
 	$thumb_url = get_the_post_thumbnail_url( $post->ID, 'medium_large' );
 	if ( ! $thumb_url ) {
-		$thumb_url = domag_get_option( 'packshot_image_url' );
+		$packshot_file = (string) get_post_meta( $post->ID, '_domag_packshot_file', true );
+		if ( $packshot_file ) {
+			$thumb_url = get_template_directory_uri() . '/assets/catalog/images/' . ltrim( $packshot_file, '/' );
+		} else {
+			$thumb_url = domag_get_option( 'packshot_image_url' );
+		}
+	}
+
+	$pdf_url = (string) get_post_meta( $post->ID, '_domag_sheet_pdf_url', true );
+	if ( ! $pdf_url ) {
+		$pdf_file = (string) get_post_meta( $post->ID, '_domag_pdf_file', true );
+		if ( $pdf_file ) {
+			$pdf_url = get_template_directory_uri() . '/assets/catalog/pdfs/' . ltrim( $pdf_file, '/' );
+		}
 	}
 
 	return array(
-		'id'                 => $post->ID,
-		'title'              => wp_specialchars_decode( get_the_title( $post ), ENT_QUOTES ),
-		'permalink'          => get_permalink( $post ),
-		'excerpt'            => wp_strip_all_tags( get_the_excerpt( $post ) ),
-		'thumb_url'          => $thumb_url,
-		'category_name'      => $cat_name,
-		'category_slug'      => $cat_slug,
-		'category_icon'      => $cat_icon,
-		'active_ingredients' => (string) get_post_meta( $post->ID, '_domag_active_ingredients', true ),
-		'dosage_form'        => (string) get_post_meta( $post->ID, '_domag_dosage_form', true ),
-		'target_species'     => (string) get_post_meta( $post->ID, '_domag_target_species', true ),
-		'pack_sizes'         => (string) get_post_meta( $post->ID, '_domag_pack_sizes', true ),
-		'ref_code'           => (string) get_post_meta( $post->ID, '_domag_ref_code', true ),
-		'indications'        => (string) get_post_meta( $post->ID, '_domag_indications', true ),
-		'composition_rows'   => (string) get_post_meta( $post->ID, '_domag_composition_rows', true ),
-		'withdrawal_storage' => (string) get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
-		'sheet_pdf_url'      => (string) get_post_meta( $post->ID, '_domag_sheet_pdf_url', true ),
-		'featured'           => '1' === get_post_meta( $post->ID, '_domag_featured_home', true ),
+		'id'                  => $post->ID,
+		'title'               => wp_specialchars_decode( get_the_title( $post ), ENT_QUOTES ),
+		'permalink'           => get_permalink( $post ),
+		'excerpt'             => wp_strip_all_tags( get_the_excerpt( $post ) ),
+		'thumb_url'           => $thumb_url,
+		'has_real_packshot'   => (bool) ( get_the_post_thumbnail_url( $post->ID, 'medium_large' ) || get_post_meta( $post->ID, '_domag_packshot_file', true ) ),
+		'category_name'       => $cat_name,
+		'category_slug'       => $cat_slug,
+		'category_icon'       => $cat_icon,
+		'active_ingredients'  => (string) get_post_meta( $post->ID, '_domag_active_ingredients', true ),
+		'active_pill'         => (string) get_post_meta( $post->ID, '_domag_active_pill', true ),
+		'dosage_form'         => (string) get_post_meta( $post->ID, '_domag_dosage_form', true ),
+		'target_species'      => (string) get_post_meta( $post->ID, '_domag_target_species', true ),
+		'pack_sizes'          => (string) get_post_meta( $post->ID, '_domag_pack_sizes', true ),
+		'ref_code'            => (string) get_post_meta( $post->ID, '_domag_ref_code', true ),
+		'clinical_tags'       => (string) get_post_meta( $post->ID, '_domag_clinical_tags', true ),
+		'indications_title'   => (string) ( get_post_meta( $post->ID, '_domag_indications_title', true ) ?: 'Indications' ),
+		'indications'         => (string) get_post_meta( $post->ID, '_domag_indications', true ),
+		'what_ingredients_do' => (string) get_post_meta( $post->ID, '_domag_what_ingredients_do', true ),
+		'key_benefits'        => (string) get_post_meta( $post->ID, '_domag_key_benefits', true ),
+		'composition_rows'    => (string) get_post_meta( $post->ID, '_domag_composition_rows', true ),
+		'composition_other'   => (string) get_post_meta( $post->ID, '_domag_composition_other', true ),
+		'dosage_title'        => (string) ( get_post_meta( $post->ID, '_domag_dosage_title', true ) ?: 'Dosage and administration' ),
+		'dosage_list'         => (string) get_post_meta( $post->ID, '_domag_dosage_list', true ),
+		'withdrawal'          => (string) get_post_meta( $post->ID, '_domag_withdrawal', true ),
+		'storage'             => (string) get_post_meta( $post->ID, '_domag_storage', true ),
+		'withdrawal_storage'  => (string) get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
+		'precautions'         => (string) get_post_meta( $post->ID, '_domag_precautions', true ),
+		'sheet_pdf_url'       => $pdf_url,
+		'featured'            => '1' === get_post_meta( $post->ID, '_domag_featured_home', true ),
 	);
 }
 
@@ -54,12 +79,12 @@ function domag_query_products( $args = array() ) {
 	$q        = isset( $args['q'] ) ? trim( (string) $args['q'] ) : '';
 	$category = isset( $args['category'] ) ? sanitize_title( (string) $args['category'] ) : '';
 	$featured = ! empty( $args['featured'] );
-	$per_page = isset( $args['per_page'] ) ? intval( $args['per_page'] ) : 50;
+	$per_page = isset( $args['per_page'] ) ? intval( $args['per_page'] ) : 200;
 
 	$query_args = array(
 		'post_type'      => 'domag_product',
 		'post_status'    => 'publish',
-		'posts_per_page' => $per_page,
+		'posts_per_page' => ( '' !== $q ) ? -1 : $per_page,
 		'meta_key'       => '_domag_display_order',
 		'orderby'        => array(
 			'meta_value_num' => 'ASC',
@@ -95,9 +120,13 @@ function domag_query_products( $args = array() ) {
 			$haystack = strtolower(
 				$item['title'] . ' ' .
 				$item['active_ingredients'] . ' ' .
+				$item['active_pill'] . ' ' .
 				$item['dosage_form'] . ' ' .
 				$item['category_name'] . ' ' .
 				$item['target_species'] . ' ' .
+				$item['clinical_tags'] . ' ' .
+				$item['composition_rows'] . ' ' .
+				$item['indications'] . ' ' .
 				$item['ref_code'] . ' ' .
 				$item['excerpt']
 			);

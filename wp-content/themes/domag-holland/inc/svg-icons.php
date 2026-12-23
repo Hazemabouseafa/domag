@@ -13,14 +13,21 @@ function domag_get_icon_svg( $name, $class = 'domag-icon' ) {
 	$c = esc_attr( $class );
 	switch ( $name ) {
 		case 'injectable-antibiotics':
+		case 'single-antibiotic-injectables':
 		case 'syringe':
 			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27.5 7.5l5 5"/><path d="M30 10l-3.5 3.5"/><path d="M21 8l11 11"/><path d="M23.5 10.5l-12 12a2 2 0 0 0-.4.7l-1.3 4.3 4.3-1.3a2 2 0 0 0 .7-.4l12-12"/><path d="M18 16l2.5 2.5"/><path d="M15.5 18.5l2.5 2.5"/><path d="M9.8 27.5L5 32.3"/></svg>';
 
+		case 'injectable-antibiotic-combinations':
 		case 'anti-inflammatory':
 		case 'flask':
 			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h10"/><path d="M17 7v8.2l-7.2 12.1A2.8 2.8 0 0 0 12.2 31.5h15.6a2.8 2.8 0 0 0 2.4-4.2L23 15.2V7"/><path d="M11.8 24.5h16.4"/></svg>';
 
+		case 'intramammary-tubes':
+		case 'tube':
+			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20h14v7H10z"/><path d="M24 22.2h9.5v2.6H24"/><path d="M10 23.5H5.5M5.5 20.5v6"/><path d="M14 20v7"/></svg>';
+
 		case 'antiparasitics':
+		case 'anti-inflammatories-antiparasitics':
 		case 'spiral':
 			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2.2 2.2 0 1 0 2.2-2.2 4.6 4.6 0 0 0-4.6 4.6 7 7 0 0 0 7 7 9.5 9.5 0 0 0 9.5-9.5A12 12 0 0 0 22 8 13.5 13.5 0 0 0 8.5 21.5c0 6.5 4.8 11.5 10.5 12"/><circle cx="20" cy="20" r="1" fill="currentColor"/></svg>';
 
@@ -33,8 +40,15 @@ function domag_get_icon_svg( $name, $class = 'domag-icon' ) {
 			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 16.5h13.5a1.5 1.5 0 0 1 1.4 2c-1 3.4-4 5.5-7.8 5.5-3.9 0-7-2.2-7.8-5.5a1.5 1.5 0 0 1 .7-2z"/><path d="M25.5 17.5l8-4"/><circle cx="9.5" cy="26" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="28.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="27.5" r="1" fill="currentColor" stroke="none"/></svg>';
 
 		case 'vitamins-supplements':
+		case 'feed-additives-supplements':
 		case 'leaves':
 			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 32V17"/><path d="M20 22c-6.5 0-11-4.5-11-11 6.5 0 11 4.5 11 11z"/><path d="M20 19c0-6.5 4.5-11 11-11 0 6.5-4.5 11-11 11z"/></svg>';
+
+		case 'disinfectants-wound-care':
+			return '<svg class="' . $c . '" viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6l12 5v8.5c0 8-5.2 14.5-12 16.5-6.8-2-12-8.5-12-16.5V11l12-5z"/><path d="M15 20l3.5 3.5L26 16"/></svg>';
+
+		case 'pdf':
+			return '<svg class="' . $c . '" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9.5 15.5L12 18l2.5-2.5"/></svg>';
 
 		case 'trophy':
 			return '<svg class="' . $c . '" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>';

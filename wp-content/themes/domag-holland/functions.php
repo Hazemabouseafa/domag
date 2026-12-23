@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOMAG_THEME_VERSION', '2.0.2' );
+define( 'DOMAG_THEME_VERSION', '3.0.1' );
 
 require_once get_template_directory() . '/inc/svg-icons.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
@@ -124,26 +124,32 @@ function domag_get_ordered_categories() {
  * Shared IDESEN-style Product Card (used in homepage carousel, /products/, category filter, search).
  */
 function domag_render_product_card( $item, $show_more = true ) {
-	$logo_url = domag_get_option( 'site_logo_url' );
+	$subtitle_prefix = ! empty( $item['active_pill'] ) ? $item['active_pill'] : ( $item['active_ingredients'] ?: $item['category_name'] );
+	$summary_text    = ! empty( $item['excerpt'] ) ? $item['excerpt'] : $item['dosage_form'];
 	?>
 	<article class="ids-product-card">
 		<a class="ids-product-thumb" href="<?php echo esc_url( $item['permalink'] ); ?>">
-			<img class="ids-card-brand-mark" src="<?php echo esc_url( $logo_url ); ?>" alt="" width="110" height="26" loading="lazy">
-			<img class="ids-card-packshot" src="<?php echo esc_url( $item['thumb_url'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" width="320" height="320" loading="lazy">
-			<span class="ids-card-bottle-label" aria-hidden="true">
-				<strong><?php echo esc_html( $item['title'] ); ?></strong>
-				<span><?php echo esc_html( $item['ref_code'] ?: 'DOMAG HOLLAND' ); ?></span>
-			</span>
+			<img class="ids-card-packshot <?php echo ! empty( $item['has_real_packshot'] ) ? 'is-real-packshot' : ''; ?>" src="<?php echo esc_url( $item['thumb_url'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" width="360" height="310" decoding="async">
+			<?php if ( empty( $item['has_real_packshot'] ) ) : ?>
+				<span class="ids-card-bottle-label" aria-hidden="true">
+					<strong><?php echo esc_html( $item['title'] ); ?></strong>
+					<span><?php echo esc_html( $item['ref_code'] ?: 'DOMAG HOLLAND' ); ?></span>
+				</span>
+			<?php endif; ?>
 		</a>
 		<div class="ids-product-info">
-			<?php if ( ! empty( $item['category_name'] ) ) : ?>
-				<span class="ids-cat-chip"><?php echo esc_html( $item['category_name'] ); ?></span>
-			<?php endif; ?>
 			<h3 class="ids-product-title">
 				<a href="<?php echo esc_url( $item['permalink'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
 			</h3>
-			<?php if ( ! empty( $item['active_ingredients'] ) ) : ?>
-				<p class="ids-product-ing">[<?php echo esc_html( $item['active_ingredients'] ); ?>]</p>
+			<?php if ( $subtitle_prefix || $summary_text ) : ?>
+				<p class="ids-product-ing">
+					<?php
+					if ( $subtitle_prefix ) {
+						echo '<strong>【' . esc_html( $subtitle_prefix ) . '】</strong> ';
+					}
+					echo esc_html( wp_trim_words( $summary_text, 14 ) );
+					?>
+				</p>
 			<?php endif; ?>
 			<?php if ( $show_more ) : ?>
 				<a class="ids-more-pill" href="<?php echo esc_url( $item['permalink'] ); ?>">

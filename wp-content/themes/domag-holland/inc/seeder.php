@@ -13,20 +13,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function domag_seed_initial_content() {
-	if ( get_option( 'domag_seeded_v2' ) ) {
+	if ( get_option( 'domag_seeded_v3' ) ) {
 		return;
 	}
 
-	// 1. Seed 6 Product Categories
-	$categories = array(
-		array( 'name' => 'Injectable antibiotics', 'slug' => 'injectable-antibiotics', 'icon' => 'injectable-antibiotics', 'order' => 1 ),
-		array( 'name' => 'Anti-inflammatory', 'slug' => 'anti-inflammatory', 'icon' => 'anti-inflammatory', 'order' => 2 ),
-		array( 'name' => 'Antiparasitics', 'slug' => 'antiparasitics', 'icon' => 'antiparasitics', 'order' => 3 ),
-		array( 'name' => 'Oral solutions', 'slug' => 'oral-solutions', 'icon' => 'oral-solutions', 'order' => 4 ),
-		array( 'name' => 'Water-soluble powders', 'slug' => 'water-soluble-powders', 'icon' => 'water-soluble-powders', 'order' => 5 ),
-		array( 'name' => 'Vitamins & supplements', 'slug' => 'vitamins-supplements', 'icon' => 'vitamins-supplements', 'order' => 6 ),
-	);
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 );
+	}
 
+	$catalog_path = __DIR__ . '/catalog-data.json';
+	$catalog_data = file_exists( $catalog_path ) ? wp_json_file_decode( $catalog_path, array( 'associative' => true ) ) : array();
+	$categories   = ! empty( $catalog_data['categories'] ) ? $catalog_data['categories'] : array();
+	$products     = ! empty( $catalog_data['products'] ) ? $catalog_data['products'] : array();
+
+	wp_defer_term_counting( true );
+
+	// 1. Seed / Upsert the 8 Real Brochure Product Categories
 	$cat_term_ids = array();
 	foreach ( $categories as $cat ) {
 		$existing = term_exists( $cat['slug'], 'domag_category' );
@@ -38,239 +40,127 @@ function domag_seed_initial_content() {
 			$term_id = (int) $inserted['term_id'];
 		} else {
 			$term_id = is_array( $existing ) ? (int) $existing['term_id'] : (int) $existing;
+			wp_update_term( $term_id, 'domag_category', array( 'name' => $cat['name'] ) );
 		}
 		update_term_meta( $term_id, 'domag_icon_key', $cat['icon'] );
 		update_term_meta( $term_id, 'domag_cat_order', $cat['order'] );
 		$cat_term_ids[ $cat['slug'] ] = $term_id;
 	}
 
-	// 2. Seed 12 Veterinary Products
-	$products = array(
-		array(
-			'title'       => 'AMOXICOL FN',
-			'slug'        => 'amoxicol-fn',
-			'category'    => 'injectable-antibiotics',
-			'ingredients' => 'Amoxicillin · Colistin · Flunixin',
-			'dosage'      => '150 mg/ml + 500,000 IU/ml + 20 mg/ml Suspension for Injection',
-			'species'     => 'Cattle, Sheep, Goats, Camels',
-			'packs'       => '100 ml multi-dose amber glass vial, 250 ml vial',
-			'ref'         => 'DMG-INJ-001',
-			'indications' => 'Indicated for acute respiratory tract infections, shipping fever, septicemia, mastitis-metritis-agalactia, and enteric bacterial diseases accompanied by fever and inflammation.',
-			'comp'        => "Amoxicillin trihydrate | 150 mg/ml\nColistin sulfate | 500,000 IU/ml\nFlunixin meglumine | 20 mg/ml\nSterile oily vehicle | q.s. 1 ml",
-			'withdrawal'  => 'Meat & offal: 18 days. Milk: 72 hours. Shake well before use; store below 25°C.',
-			'content'     => 'Broad-spectrum bactericidal injectable suspension combining amoxicillin trihydrate and colistin sulfate with the potent non-steroidal anti-inflammatory analgesic flunixin meglumine for rapid clinical recovery.',
-			'featured'    => '1',
-			'order'       => 1,
-		),
-		array(
-			'title'       => 'DOMAG TILMICOSIN 300',
-			'slug'        => 'domag-tilmicosin-300',
-			'category'    => 'oral-solutions',
-			'ingredients' => 'Tilmicosin phosphate',
-			'dosage'      => '300 mg/ml Oral Concentrate Solution',
-			'species'     => 'Poultry (Broilers, Turkeys), Calves',
-			'packs'       => '100 ml, 500 ml, 1 L HDPE bottle',
-			'ref'         => 'DMG-ORL-002',
-			'indications' => 'Treatment and metaphylaxis of respiratory infections associated with Mycoplasma gallisepticum, Mycoplasma synoviae, Ornithobacterium rhinotracheale, and Pasteurella multocida.',
-			'comp'        => "Tilmicosin (as phosphate) | 300 mg/ml\nPurified aqueous stabilizer | q.s. 1 ml",
-			'withdrawal'  => 'Poultry meat: 12 days. Calves: 42 days. Not authorized for birds producing eggs for human consumption.',
-			'content'     => 'Macrolide antimicrobial oral solution formulated for targeted lung tissue penetration and respiratory tract therapy in commercial poultry flocks and pre-ruminant calves.',
-			'featured'    => '1',
-			'order'       => 2,
-		),
-		array(
-			'title'       => 'DOMAG VITAL',
-			'slug'        => 'domag-vital',
-			'category'    => 'vitamins-supplements',
-			'ingredients' => 'Vitamins · Minerals',
-			'dosage'      => 'Balanced Liquid Vitamin & Trace Mineral Complex',
-			'species'     => 'Cattle, Camelids, Sheep, Poultry',
-			'packs'       => '1 L, 5 L jerrycan',
-			'ref'         => 'DMG-VIT-003',
-			'indications' => 'Supports immune defense, feed conversion, hatchability, fertility, and metabolic recovery during vaccination, transport, weaning, or summer heat stress.',
-			'comp'        => "Vitamin A | 50,000,000 IU / 1000 ml\nVitamin D3 | 10,000,000 IU / 1000 ml\nVitamin E | 20,000 mg / 1000 ml\nDL-Methionine | 10,000 mg / 1000 ml\nChelated Zinc & Selenium | 4,500 mg / 1000 ml",
-			'withdrawal'  => 'Zero withdrawal period for meat, milk, and eggs. Store in cool dry place.',
-			'content'     => 'High-bioavailability liquid nutritional concentrate combining fat- and water-soluble vitamins with amino acids and chelated trace minerals.',
-			'featured'    => '1',
-			'order'       => 3,
-		),
-		array(
-			'title'       => 'DOMAG FLORFENICOL 300',
-			'slug'        => 'domag-florfenicol-300',
-			'category'    => 'injectable-antibiotics',
-			'ingredients' => 'Florfenicol',
-			'dosage'      => '300 mg/ml Solution for Injection',
-			'species'     => 'Cattle, Sheep, Camels',
-			'packs'       => '100 ml, 250 ml vial',
-			'ref'         => 'DMG-INJ-004',
-			'indications' => 'Treatment of bovine respiratory disease (BRD) associated with Mannheimia haemolytica, Pasteurella multocida, and Histophilus somni.',
-			'comp'        => "Florfenicol (Ph. Eur.) | 300 mg/ml\nOrganic solvent system | q.s. 1 ml",
-			'withdrawal'  => 'Meat: 30 days (IM). Not for use in lactating dairy cows.',
-			'content'     => 'Long-acting synthetic broad-spectrum phenicol antibiotic delivering therapeutic plasma levels for 48 hours per intramuscular dose.',
-			'featured'    => '1',
-			'order'       => 4,
-		),
-		array(
-			'title'       => 'DOMAG MELOXICAM 20',
-			'slug'        => 'domag-meloxicam-20',
-			'category'    => 'anti-inflammatory',
-			'ingredients' => 'Meloxicam',
-			'dosage'      => '20 mg/ml Solution for Injection',
-			'species'     => 'Cattle, Horses, Camels',
-			'packs'       => '50 ml, 100 ml glass vial',
-			'ref'         => 'DMG-INF-005',
-			'indications' => 'Adjunctive therapy in acute respiratory infection, diarrhea in calves, acute mastitis, and post-operative analgesia.',
-			'comp'        => "Meloxicam | 20 mg/ml\nEthanol & buffer excipient | q.s. 1 ml",
-			'withdrawal'  => 'Cattle meat: 15 days. Milk: 5 days.',
-			'content'     => 'Selective COX-2 inhibitor NSAID providing sustained anti-inflammatory, anti-endotoxic, and analgesic relief.',
-			'featured'    => '1',
-			'order'       => 5,
-		),
-		array(
-			'title'       => 'DOMAG FLUNIXIN 50',
-			'slug'        => 'domag-flunixin-50',
-			'category'    => 'anti-inflammatory',
-			'ingredients' => 'Flunixin meglumine',
-			'dosage'      => '50 mg/ml Injectable Solution',
-			'species'     => 'Cattle, Horses, Sheep',
-			'packs'       => '100 ml vial',
-			'ref'         => 'DMG-INF-006',
-			'indications' => 'Control of acute inflammation, endotoxic shock, bovine mastitis pyrexia, and equine visceral colic pain.',
-			'comp'        => "Flunixin (as meglumine) | 50 mg/ml\nSterile aqueous base | q.s. 1 ml",
-			'withdrawal'  => 'Meat: 7 days (IV). Milk: 36 hours.',
-			'content'     => 'Rapid-onset non-steroidal anti-inflammatory, antipyretic, and visceral analgesic agent.',
-			'featured'    => '0',
-			'order'       => 6,
-		),
-		array(
-			'title'       => 'DOMAG IVERMECTIN 1%',
-			'slug'        => 'domag-ivermectin-1',
-			'category'    => 'antiparasitics',
-			'ingredients' => 'Ivermectin',
-			'dosage'      => '10 mg/ml Sterile Injectable Solution',
-			'species'     => 'Cattle, Sheep, Goats, Camels',
-			'packs'       => '50 ml, 100 ml, 500 ml bottle',
-			'ref'         => 'DMG-PAR-007',
-			'indications' => 'Treatment and control of gastrointestinal roundworms, lungworms, eyeworms, warbles, mange mites, and sucking lice.',
-			'comp'        => "Ivermectin | 10 mg/ml\nPropylene glycol / glycerol formal | q.s. 1 ml",
-			'withdrawal'  => 'Meat: 35 days (cattle), 28 days (sheep). Not for lactating dairy animals.',
-			'content'     => 'Broad-spectrum macrocyclic lactone endectocide engineered for clean subcutaneous administration.',
-			'featured'    => '1',
-			'order'       => 7,
-		),
-		array(
-			'title'       => 'DOMAG ALBENDAZOL 10%',
-			'slug'        => 'domag-albendazol-10',
-			'category'    => 'antiparasitics',
-			'ingredients' => 'Albendazole',
-			'dosage'      => '100 mg/ml Oral Drench Suspension',
-			'species'     => 'Cattle, Sheep, Goats',
-			'packs'       => '1 L, 2.5 L backpack container',
-			'ref'         => 'DMG-PAR-008',
-			'indications' => 'Control of mature and larval gastrointestinal nematodes, lungworms, tapeworms (Moniezia spp.), and adult liver flukes (Fasciola hepatica).',
-			'comp'        => "Albendazole | 100 mg/ml\nMicronized oral suspension | q.s. 1 ml",
-			'withdrawal'  => 'Meat: 14 days. Milk: 4 days.',
-			'content'     => 'Micronized broad-spectrum benzimidazole anthelmintic drench with uniform suspension stability.',
-			'featured'    => '0',
-			'order'       => 8,
-		),
-		array(
-			'title'       => 'DOMAG ENROFLOX 10%',
-			'slug'        => 'domag-enroflox-10',
-			'category'    => 'oral-solutions',
-			'ingredients' => 'Enrofloxacin',
-			'dosage'      => '100 mg/ml Oral Solution',
-			'species'     => 'Poultry (Chickens, Turkeys)',
-			'packs'       => '1 L, 5 L bottle',
-			'ref'         => 'DMG-ORL-009',
-			'indications' => 'Treatment of chronic respiratory disease (CRD), colibacillosis, pasteurellosis, and salmonellosis in poultry.',
-			'comp'        => "Enrofloxacin | 100 mg/ml\nAlkaline oral solution base | q.s. 1 ml",
-			'withdrawal'  => 'Meat: 7 days. Not for layers producing eggs for human consumption.',
-			'content'     => 'Fluoroquinolone oral concentrate with rapid drinking-water dispersion and high intestinal absorption.',
-			'featured'    => '0',
-			'order'       => 9,
-		),
-		array(
-			'title'       => 'DOMAG DOXY-50 WSP',
-			'slug'        => 'domag-doxy-50-wsp',
-			'category'    => 'water-soluble-powders',
-			'ingredients' => 'Doxycycline hyclate',
-			'dosage'      => '500 mg/g Water-Soluble Powder',
-			'species'     => 'Poultry, Calves',
-			'packs'       => '100 g, 500 g, 1 kg foil pouch / jar',
-			'ref'         => 'DMG-WSP-010',
-			'indications' => 'Systemic treatment of respiratory and digestive infections caused by Mycoplasma, Chlamydia, Pasteurella, and Bordetella.',
-			'comp'        => "Doxycycline hyclate | 500 mg/g\nSoluble carrier | q.s. 1 g",
-			'withdrawal'  => 'Poultry meat: 5 days. Calves: 14 days.',
-			'content'     => 'Highly soluble second-generation tetracycline powder formulated for automated drinking-water dosing lines.',
-			'featured'    => '1',
-			'order'       => 10,
-		),
-		array(
-			'title'       => 'DOMAG AMPROLIUM 20% WSP',
-			'slug'        => 'domag-amprolium-20-wsp',
-			'category'    => 'water-soluble-powders',
-			'ingredients' => 'Amprolium HCl',
-			'dosage'      => '200 mg/g Water-Soluble Powder',
-			'species'     => 'Poultry, Calves, Lambs',
-			'packs'       => '100 g, 1 kg jar',
-			'ref'         => 'DMG-WSP-011',
-			'indications' => 'Prevention and treatment of intestinal and caecal coccidiosis caused by Eimeria tenella, E. necatrix, and E. acervulina.',
-			'comp'        => "Amprolium hydrochloride | 200 mg/g\nSoluble dextrose carrier | q.s. 1 g",
-			'withdrawal'  => 'Meat: 0 days. Eggs: 0 days.',
-			'content'     => 'Fast-dissolving anticoccidial water-soluble powder safe for broilers, replacement pullets, and young ruminants.',
-			'featured'    => '0',
-			'order'       => 11,
-		),
-		array(
-			'title'       => 'DOMAG AD3E + SELENIUM',
-			'slug'        => 'domag-ad3e-selenium',
-			'category'    => 'vitamins-supplements',
-			'ingredients' => 'Vitamin A · Vitamin D3 · Vitamin E · Selenium',
-			'dosage'      => 'Oral Nutritional Solution',
-			'species'     => 'Cattle, Sheep, Camels, Poultry',
-			'packs'       => '1 L, 5 L bottle',
-			'ref'         => 'DMG-VIT-012',
-			'indications' => 'Correction of vitamin E/selenium deficiency, white muscle disease prevention, reproductive efficiency, and neonatal vitality.',
-			'comp'        => "Vitamin A | 100,000 IU/ml\nVitamin D3 | 20,000 IU/ml\nVitamin E | 40 mg/ml\nSodium selenite | 0.5 mg/ml",
-			'withdrawal'  => 'Zero withdrawal period.',
-			'content'     => 'Synergistic antioxidant and reproductive support formula combining essential fat-soluble vitamins with selenium and DL-methionine cofactors.',
-			'featured'    => '1',
-			'order'       => 12,
-		),
+	// Remove retired v1/v2 placeholder products that are not in the official DOMAG brochure
+	$legacy_dummy_slugs = array(
+		'domag-tilmicosin-300',
+		'domag-vital',
+		'domag-florfenicol-300',
+		'domag-meloxicam-20',
+		'domag-flunixin-50',
+		'domag-ivermectin-1',
+		'domag-albendazol-10',
+		'domag-enroflox-10',
+		'domag-doxy-50-wsp',
+		'domag-amprolium-20-wsp',
+		'domag-ad3e-selenium',
 	);
+	foreach ( $legacy_dummy_slugs as $old_slug ) {
+		$old_post = get_page_by_path( $old_slug, OBJECT, 'domag_product' );
+		if ( $old_post ) {
+			wp_delete_post( $old_post->ID, true );
+		}
+	}
 
+	// Clean up retired v1/v2 placeholder category slugs once products are detached
+	foreach ( array( 'injectable-antibiotics', 'anti-inflammatory', 'antiparasitics', 'vitamins-supplements' ) as $old_cat ) {
+		$old_term = get_term_by( 'slug', $old_cat, 'domag_category' );
+		if ( $old_term && ! is_wp_error( $old_term ) ) {
+			wp_delete_term( $old_term->term_id, 'domag_category' );
+		}
+	}
+
+	// 2. Seed / Upsert all 81 Veterinary Products from DOMAG-Product-Brochures-EN-v3.pdf
 	foreach ( $products as $p ) {
 		$existing_prod = get_page_by_path( $p['slug'], OBJECT, 'domag_product' );
+		$post_args     = array(
+			'post_type'    => 'domag_product',
+			'post_status'  => 'publish',
+			'post_title'   => $p['title'],
+			'post_name'    => $p['slug'],
+			'post_content' => $p['tagline'],
+			'post_excerpt' => $p['tagline'],
+		);
 		if ( $existing_prod ) {
-			$pid = $existing_prod->ID;
+			$post_args['ID'] = $existing_prod->ID;
+			$pid             = wp_update_post( $post_args );
 		} else {
-			$pid = wp_insert_post(
-				array(
-					'post_type'    => 'domag_product',
-					'post_status'  => 'publish',
-					'post_title'   => $p['title'],
-					'post_name'    => $p['slug'],
-					'post_content' => $p['content'],
-					'post_excerpt' => $p['content'],
-				)
-			);
+			$pid = wp_insert_post( $post_args );
 		}
+
 		if ( $pid && ! is_wp_error( $pid ) ) {
 			if ( isset( $cat_term_ids[ $p['category'] ] ) ) {
 				wp_set_object_terms( $pid, array( $cat_term_ids[ $p['category'] ] ), 'domag_category' );
 			}
-			update_post_meta( $pid, '_domag_active_ingredients', $p['ingredients'] );
-			update_post_meta( $pid, '_domag_dosage_form', $p['dosage'] );
-			update_post_meta( $pid, '_domag_target_species', $p['species'] );
-			update_post_meta( $pid, '_domag_pack_sizes', $p['packs'] );
+
+			$comp_lines = array();
+			if ( ! empty( $p['composition'] ) && is_array( $p['composition'] ) ) {
+				foreach ( $p['composition'] as $row ) {
+					$parts = array( $row['name'] ?? '', $row['amount'] ?? '' );
+					if ( ! empty( $row['note'] ) ) {
+						$parts[] = $row['note'];
+					}
+					$comp_lines[] = implode( ' | ', $parts );
+				}
+			}
+
+			$packs_str      = ! empty( $p['packs'] ) ? implode( ', ', $p['packs'] ) : '';
+			$species_str    = ! empty( $p['species'] ) ? implode( ', ', $p['species'] ) : '';
+			$tags_str       = ! empty( $p['clinical_tags'] ) ? implode( ', ', $p['clinical_tags'] ) : '';
+			$ind_str        = ! empty( $p['indications'] ) ? implode( "\n", $p['indications'] ) : '';
+			$what_do_str    = ! empty( $p['what_ingredients_do'] ) ? implode( "\n", $p['what_ingredients_do'] ) : '';
+			$benefits_str   = ! empty( $p['key_benefits'] ) ? implode( "\n", $p['key_benefits'] ) : '';
+			$dosage_str     = ! empty( $p['dosage'] ) ? implode( "\n", $p['dosage'] ) : '';
+			$pre_str        = ! empty( $p['precautions'] ) ? implode( "\n", $p['precautions'] ) : '';
+			$withdraw_store = trim( ( ! empty( $p['withdrawal'] ) ? 'Withdrawal period: ' . $p['withdrawal'] . "\n" : '' ) . ( ! empty( $p['storage'] ) ? 'Storage & shelf life: ' . $p['storage'] : '' ) );
+
+			update_post_meta( $pid, '_domag_active_ingredients', $p['active_ingredients'] );
+			update_post_meta( $pid, '_domag_active_pill', $p['active_pill'] );
+			update_post_meta( $pid, '_domag_dosage_form', $p['category_name'] . ' — ' . $p['active_pill'] );
+			update_post_meta( $pid, '_domag_target_species', $species_str );
+			update_post_meta( $pid, '_domag_pack_sizes', $packs_str );
 			update_post_meta( $pid, '_domag_ref_code', $p['ref'] );
-			update_post_meta( $pid, '_domag_indications', $p['indications'] );
-			update_post_meta( $pid, '_domag_composition_rows', $p['comp'] );
-			update_post_meta( $pid, '_domag_withdrawal_storage', $p['withdrawal'] );
+			update_post_meta( $pid, '_domag_clinical_tags', $tags_str );
+			update_post_meta( $pid, '_domag_indications_title', $p['indications_title'] );
+			update_post_meta( $pid, '_domag_indications', $ind_str );
+			update_post_meta( $pid, '_domag_what_ingredients_do', $what_do_str );
+			update_post_meta( $pid, '_domag_key_benefits', $benefits_str );
+			update_post_meta( $pid, '_domag_composition_rows', implode( "\n", $comp_lines ) );
+			update_post_meta( $pid, '_domag_composition_other', $p['composition_other'] ?? '' );
+			update_post_meta( $pid, '_domag_dosage_title', $p['dosage_title'] );
+			update_post_meta( $pid, '_domag_dosage_list', $dosage_str );
+			update_post_meta( $pid, '_domag_withdrawal', $p['withdrawal'] ?? '' );
+			update_post_meta( $pid, '_domag_storage', $p['storage'] ?? '' );
+			update_post_meta( $pid, '_domag_withdrawal_storage', $withdraw_store );
+			update_post_meta( $pid, '_domag_precautions', $pre_str );
+			update_post_meta( $pid, '_domag_packshot_file', $p['image_file'] );
+			update_post_meta( $pid, '_domag_pdf_file', $p['pdf_file'] );
 			update_post_meta( $pid, '_domag_featured_home', $p['featured'] );
-			update_post_meta( $pid, '_domag_display_order', $p['order'] );
+			update_post_meta( $pid, '_domag_display_order', (int) $p['page'] );
 		}
+	}
+
+	wp_defer_term_counting( false );
+
+	// Upgrade homepage stat counters if saved settings still show old v1/v2 numbers
+	$saved_settings = get_option( 'domag_site_settings', array() );
+	if ( is_array( $saved_settings ) ) {
+		if ( ! isset( $saved_settings['stat_1_num'] ) || '50' === (string) $saved_settings['stat_1_num'] ) {
+			$saved_settings['stat_1_num']   = '81';
+			$saved_settings['stat_1_plus']  = '+';
+			$saved_settings['stat_1_label'] = 'Veterinary Products & Data Sheets';
+		}
+		if ( ! isset( $saved_settings['stat_2_num'] ) || '6' === (string) $saved_settings['stat_2_num'] ) {
+			$saved_settings['stat_2_num']   = '8';
+			$saved_settings['stat_2_label'] = 'Therapeutic Dosage Categories';
+		}
+		update_option( 'domag_site_settings', $saved_settings );
 	}
 
 	// 3. Seed Certificates (for Homepage 3D Coverflow & Certificates / Honors pages)
@@ -562,6 +452,7 @@ function domag_seed_initial_content() {
 		set_theme_mod( 'nav_menu_locations', $locations );
 	}
 
+	update_option( 'domag_seeded_v3', 1 );
 	update_option( 'domag_seeded_v2', 1 );
 	update_option( 'domag_seeded_v1', 1 );
 	flush_rewrite_rules();

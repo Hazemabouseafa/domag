@@ -27,7 +27,7 @@ $all_items = domag_query_products(
 		'q'        => $q,
 		'category' => $cat_slug,
 		'featured' => $hot_only,
-		'per_page' => 200,
+		'per_page' => -1,
 	)
 );
 
@@ -36,7 +36,8 @@ $paged       = max( 1, get_query_var( 'paged' ) ? (int) get_query_var( 'paged' )
 $total_items = count( $all_items );
 $total_pages = max( 1, (int) ceil( $total_items / $per_page ) );
 $paged       = min( $paged, $total_pages );
-$items       = array_slice( $all_items, ( $paged - 1 ) * $per_page, $per_page );
+$offset      = ( $paged - 1 ) * $per_page;
+$items       = array_slice( $all_items, $offset, $per_page );
 
 $active_cat_name = '';
 if ( $cat_slug ) {
@@ -84,7 +85,7 @@ if ( $cat_slug ) {
 
 	<section class="subpage-main">
 		<div class="ids-container">
-			<!-- 7 Horizontal Filter Tabs (matching IDESEN) -->
+			<!-- Horizontal Category Filter Tabs (matching IDESEN PRODUCTS page) -->
 			<div class="cat-filter-tabs" role="navigation" aria-label="<?php esc_attr_e( 'Product Categories', 'domag-holland' ); ?>">
 				<a class="cat-tab-link <?php echo ( '' === $cat_slug && ! $hot_only && '' === $q ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">
 					<?php esc_html_e( 'All Products', 'domag-holland' ); ?>
@@ -99,8 +100,23 @@ if ( $cat_slug ) {
 				<?php endforeach; ?>
 			</div>
 
+			<div class="catalog-meta-bar">
+				<span>
+					<?php
+					if ( $total_items > 0 ) {
+						$from = $offset + 1;
+						$to   = $offset + count( $items );
+						echo esc_html( sprintf( __( 'Showing %1$d–%2$d of %3$d DOMAG products', 'domag-holland' ), $from, $to, $total_items ) );
+					}
+					?>
+				</span>
+				<?php if ( '' !== $q ) : ?>
+					<a class="catalog-reset-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'Clear search ×', 'domag-holland' ); ?></a>
+				<?php endif; ?>
+			</div>
+
 			<?php if ( empty( $items ) ) : ?>
-				<div style="text-align:center;padding:48px 20px;border:1px dashed var(--ids-border);border-radius:10px;">
+				<div style="text-align:center;padding:48px 20px;border:1px dashed var(--ids-border);border-radius:10px;background:#fff;">
 					<p style="margin:0 0 16px;font-size:16px;"><?php esc_html_e( 'No veterinary products matched your selection.', 'domag-holland' ); ?></p>
 					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'View All Products', 'domag-holland' ); ?></a>
 				</div>
@@ -113,6 +129,9 @@ if ( $cat_slug ) {
 
 				<?php if ( $total_pages > 1 ) : ?>
 					<nav class="ids-pagination" aria-label="<?php esc_attr_e( 'Pagination', 'domag-holland' ); ?>">
+						<?php if ( $paged > 1 ) : ?>
+							<a href="<?php echo esc_url( add_query_arg( 'pg', $paged - 1 ) ); ?>" aria-label="<?php esc_attr_e( 'Previous page', 'domag-holland' ); ?>">&lsaquo;</a>
+						<?php endif; ?>
 						<?php for ( $i = 1; $i <= $total_pages; $i++ ) : ?>
 							<?php if ( $i === $paged ) : ?>
 								<span class="current" aria-current="page"><?php echo esc_html( $i ); ?></span>
@@ -120,6 +139,9 @@ if ( $cat_slug ) {
 								<a href="<?php echo esc_url( add_query_arg( 'pg', $i ) ); ?>"><?php echo esc_html( $i ); ?></a>
 							<?php endif; ?>
 						<?php endfor; ?>
+						<?php if ( $paged < $total_pages ) : ?>
+							<a href="<?php echo esc_url( add_query_arg( 'pg', $paged + 1 ) ); ?>" aria-label="<?php esc_attr_e( 'Next page', 'domag-holland' ); ?>">&rsaquo;</a>
+						<?php endif; ?>
 					</nav>
 				<?php endif; ?>
 			<?php endif; ?>

@@ -175,17 +175,28 @@ function domag_render_product_meta_box( $post ) {
 	wp_nonce_field( 'domag_save_product_meta', 'domag_product_meta_nonce' );
 
 	$fields = array(
-		'active_ingredients' => get_post_meta( $post->ID, '_domag_active_ingredients', true ),
-		'dosage_form'        => get_post_meta( $post->ID, '_domag_dosage_form', true ),
-		'target_species'     => get_post_meta( $post->ID, '_domag_target_species', true ),
-		'pack_sizes'         => get_post_meta( $post->ID, '_domag_pack_sizes', true ),
-		'ref_code'           => get_post_meta( $post->ID, '_domag_ref_code', true ),
-		'indications'        => get_post_meta( $post->ID, '_domag_indications', true ),
-		'composition_rows'   => get_post_meta( $post->ID, '_domag_composition_rows', true ),
-		'withdrawal_storage' => get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
-		'sheet_pdf_url'      => get_post_meta( $post->ID, '_domag_sheet_pdf_url', true ),
-		'featured_home'      => get_post_meta( $post->ID, '_domag_featured_home', true ),
-		'display_order'      => get_post_meta( $post->ID, '_domag_display_order', true ),
+		'active_ingredients'   => get_post_meta( $post->ID, '_domag_active_ingredients', true ),
+		'active_pill'          => get_post_meta( $post->ID, '_domag_active_pill', true ),
+		'dosage_form'          => get_post_meta( $post->ID, '_domag_dosage_form', true ),
+		'target_species'       => get_post_meta( $post->ID, '_domag_target_species', true ),
+		'pack_sizes'           => get_post_meta( $post->ID, '_domag_pack_sizes', true ),
+		'ref_code'             => get_post_meta( $post->ID, '_domag_ref_code', true ),
+		'clinical_tags'        => get_post_meta( $post->ID, '_domag_clinical_tags', true ),
+		'indications_title'    => get_post_meta( $post->ID, '_domag_indications_title', true ) ?: 'Indications',
+		'indications'          => get_post_meta( $post->ID, '_domag_indications', true ),
+		'what_ingredients_do'  => get_post_meta( $post->ID, '_domag_what_ingredients_do', true ),
+		'key_benefits'         => get_post_meta( $post->ID, '_domag_key_benefits', true ),
+		'composition_rows'     => get_post_meta( $post->ID, '_domag_composition_rows', true ),
+		'composition_other'    => get_post_meta( $post->ID, '_domag_composition_other', true ),
+		'dosage_title'         => get_post_meta( $post->ID, '_domag_dosage_title', true ) ?: 'Dosage and administration',
+		'dosage_list'          => get_post_meta( $post->ID, '_domag_dosage_list', true ),
+		'withdrawal_storage'   => get_post_meta( $post->ID, '_domag_withdrawal_storage', true ),
+		'precautions'          => get_post_meta( $post->ID, '_domag_precautions', true ),
+		'sheet_pdf_url'        => get_post_meta( $post->ID, '_domag_sheet_pdf_url', true ),
+		'packshot_file'        => get_post_meta( $post->ID, '_domag_packshot_file', true ),
+		'pdf_file'             => get_post_meta( $post->ID, '_domag_pdf_file', true ),
+		'featured_home'        => get_post_meta( $post->ID, '_domag_featured_home', true ),
+		'display_order'        => get_post_meta( $post->ID, '_domag_display_order', true ),
 	);
 	if ( '' === $fields['display_order'] ) {
 		$fields['display_order'] = 10;
@@ -235,8 +246,43 @@ function domag_render_product_meta_box( $post ) {
 		</div>
 
 		<div class="domag-meta-field full">
-			<label for="domag_composition_rows"><?php esc_html_e( 'Composition Table Rows (one per line: Ingredient | Quantity)', 'domag-holland' ); ?></label>
-			<textarea id="domag_composition_rows" name="domag_composition_rows" rows="3" placeholder="Amoxicillin trihydrate | 150 mg/ml&#10;Colistin sulfate | 500,000 IU/ml"><?php echo esc_textarea( $fields['composition_rows'] ); ?></textarea>
+			<label for="domag_composition_rows"><?php esc_html_e( 'Composition Rows (one per line: Ingredient | Amount | Role/Note)', 'domag-holland' ); ?></label>
+			<textarea id="domag_composition_rows" name="domag_composition_rows" rows="4" placeholder="Tylosin | 100 mg/ml | Macrolide, active against Gram-positive bacteria and mycoplasma."><?php echo esc_textarea( $fields['composition_rows'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_composition_other"><?php esc_html_e( 'Other Composition Ingredients Note (Optional)', 'domag-holland' ); ?></label>
+			<input type="text" id="domag_composition_other" name="domag_composition_other" value="<?php echo esc_attr( $fields['composition_other'] ); ?>">
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_what_ingredients_do"><?php esc_html_e( 'What the Ingredients Do (one per line, optional)', 'domag-holland' ); ?></label>
+			<textarea id="domag_what_ingredients_do" name="domag_what_ingredients_do" rows="2"><?php echo esc_textarea( $fields['what_ingredients_do'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_key_benefits"><?php esc_html_e( 'Key Benefits (one bullet per line)', 'domag-holland' ); ?></label>
+			<textarea id="domag_key_benefits" name="domag_key_benefits" rows="3"><?php echo esc_textarea( $fields['key_benefits'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_dosage_list"><?php esc_html_e( 'Dosage & Administration / Dilution Steps (one bullet per line)', 'domag-holland' ); ?></label>
+			<textarea id="domag_dosage_list" name="domag_dosage_list" rows="3"><?php echo esc_textarea( $fields['dosage_list'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field full">
+			<label for="domag_precautions"><?php esc_html_e( 'Precautions (one bullet per line)', 'domag-holland' ); ?></label>
+			<textarea id="domag_precautions" name="domag_precautions" rows="3"><?php echo esc_textarea( $fields['precautions'] ); ?></textarea>
+		</div>
+
+		<div class="domag-meta-field">
+			<label for="domag_clinical_tags"><?php esc_html_e( 'Clinical Focus Tags (comma separated)', 'domag-holland' ); ?></label>
+			<input type="text" id="domag_clinical_tags" name="domag_clinical_tags" value="<?php echo esc_attr( $fields['clinical_tags'] ); ?>" placeholder="Respiratory, Udder health, Foot and hoof">
+		</div>
+
+		<div class="domag-meta-field">
+			<label for="domag_active_pill"><?php esc_html_e( 'Brochure Active Ingredient / Subtitle Pill', 'domag-holland' ); ?></label>
+			<input type="text" id="domag_active_pill" name="domag_active_pill" value="<?php echo esc_attr( $fields['active_pill'] ); ?>">
 		</div>
 
 		<div class="domag-meta-field full">
@@ -280,10 +326,13 @@ function domag_save_product_meta( $post_id ) {
 
 	$text_fields = array(
 		'domag_active_ingredients' => '_domag_active_ingredients',
+		'domag_active_pill'        => '_domag_active_pill',
 		'domag_dosage_form'        => '_domag_dosage_form',
 		'domag_target_species'     => '_domag_target_species',
 		'domag_pack_sizes'         => '_domag_pack_sizes',
 		'domag_ref_code'           => '_domag_ref_code',
+		'domag_clinical_tags'      => '_domag_clinical_tags',
+		'domag_composition_other'  => '_domag_composition_other',
 	);
 	foreach ( $text_fields as $input => $meta_key ) {
 		if ( isset( $_POST[ $input ] ) ) {
@@ -291,7 +340,16 @@ function domag_save_product_meta( $post_id ) {
 		}
 	}
 
-	foreach ( array( 'domag_indications' => '_domag_indications', 'domag_composition_rows' => '_domag_composition_rows', 'domag_withdrawal_storage' => '_domag_withdrawal_storage' ) as $input => $meta_key ) {
+	$textarea_fields = array(
+		'domag_indications'         => '_domag_indications',
+		'domag_what_ingredients_do' => '_domag_what_ingredients_do',
+		'domag_key_benefits'        => '_domag_key_benefits',
+		'domag_composition_rows'    => '_domag_composition_rows',
+		'domag_dosage_list'         => '_domag_dosage_list',
+		'domag_withdrawal_storage'  => '_domag_withdrawal_storage',
+		'domag_precautions'         => '_domag_precautions',
+	);
+	foreach ( $textarea_fields as $input => $meta_key ) {
 		if ( isset( $_POST[ $input ] ) ) {
 			update_post_meta( $post_id, $meta_key, sanitize_textarea_field( wp_unslash( $_POST[ $input ] ) ) );
 		}
@@ -433,12 +491,14 @@ function domag_render_enquiry_meta_box( $post ) {
  */
 function domag_category_icon_options() {
 	return array(
-		'injectable-antibiotics' => __( 'Syringe (Injectable antibiotics)', 'domag-holland' ),
-		'anti-inflammatory'      => __( 'Flask (Anti-inflammatory)', 'domag-holland' ),
-		'antiparasitics'         => __( 'Spiral (Antiparasitics)', 'domag-holland' ),
-		'oral-solutions'         => __( 'Bottle (Oral solutions)', 'domag-holland' ),
-		'water-soluble-powders'  => __( 'Scoop (Water-soluble powders)', 'domag-holland' ),
-		'vitamins-supplements'   => __( 'Leaves (Vitamins & supplements)', 'domag-holland' ),
+		'injectable-antibiotics'             => __( 'Syringe (Single-antibiotic injectables)', 'domag-holland' ),
+		'syringe'                            => __( 'Flask (Injectable combinations)', 'domag-holland' ),
+		'tube'                               => __( 'Syringe Tube (Intramammary tubes)', 'domag-holland' ),
+		'antiparasitics'                     => __( 'Spiral (Anti-inflammatories & antiparasitics)', 'domag-holland' ),
+		'oral-solutions'                     => __( 'Bottle (Oral solutions)', 'domag-holland' ),
+		'water-soluble-powders'              => __( 'Scoop (Water-soluble powders)', 'domag-holland' ),
+		'vitamins-supplements'               => __( 'Leaves (Feed additives & supplements)', 'domag-holland' ),
+		'shield-check'                       => __( 'Shield (Disinfectants & wound care)', 'domag-holland' ),
 	);
 }
 
