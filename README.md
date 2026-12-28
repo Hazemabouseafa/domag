@@ -20,7 +20,7 @@ docker compose up -d --build
 ```
 The container automatically:
 - Installs WordPress with the `domag-holland` theme active
-- Seeds all 6 product categories, 12 veterinary products, corporate pages (`Ingredients`, `Saudi Arabia`, `Contact`), and primary menu
+- Seeds all 8 product categories, 81 veterinary products, corporate pages (`Ingredients`, `Saudi Arabia`, `Contact`), and primary menu
 - Stores database state in persistent volume `/var/www/html/wp-content/database`
 
 ### Option B — Full MySQL 8 + WordPress Production Stack
@@ -35,7 +35,7 @@ DOMAG_DB_MODE=mysql WORDPRESS_DB_HOST=domag-db:3306 docker compose --profile mys
 | `DOMAG_DB_MODE` | `sqlite` | `sqlite` (zero-config) or `mysql` |
 | `DOMAG_ADMIN_USER` | `admin` | Initial WordPress admin username |
 | `DOMAG_ADMIN_PASSWORD` | `Domag@2026!` | Initial WordPress admin password (change after login) |
-| `DOMAG_ADMIN_EMAIL` | `info@domag.org` | Initial WordPress admin email |
+| `DOMAG_ADMIN_EMAIL` | `info@domag.site` | Initial WordPress admin email |
 
 ---
 

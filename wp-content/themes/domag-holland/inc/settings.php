@@ -58,8 +58,8 @@ function domag_default_options() {
 		'footer_address'        => 'Rokin 99, 1012 KM Amsterdam, The Netherlands',
 		'footer_phone'          => '+31 20 626 6749',
 		'footer_whatsapp'       => '+31206266749',
-		'footer_email'          => 'info@domag.org',
-		'facebook_url'          => 'https://domag.org',
+		'footer_email'          => 'info@domag.site',
+		'facebook_url'          => 'https://domag.site',
 	);
 }
 
@@ -182,7 +182,7 @@ function domag_render_settings_page() {
 					<tr>
 						<th scope="row"><?php echo esc_html( sprintf( __( 'Stat Counter %d', 'domag-holland' ), $i ) ); ?></th>
 						<td>
-							<input type="text" name="domag_site_settings[stat_<?php echo $i; ?>_num]" value="<?php echo esc_attr( $opts[ "stat_{$i}_num" ] ); ?>" class="small-text" placeholder="50">
+							<input type="text" name="domag_site_settings[stat_<?php echo $i; ?>_num]" value="<?php echo esc_attr( $opts[ "stat_{$i}_num" ] ); ?>" class="small-text" placeholder="81">
 							<input type="text" name="domag_site_settings[stat_<?php echo $i; ?>_plus]" value="<?php echo esc_attr( $opts[ "stat_{$i}_plus" ] ); ?>" class="small-text" placeholder="+">
 							<input type="text" name="domag_site_settings[stat_<?php echo $i; ?>_label]" value="<?php echo esc_attr( $opts[ "stat_{$i}_label" ] ); ?>" class="regular-text" placeholder="Label">
 						</td>

@@ -163,7 +163,7 @@ DOMAG_DB_MODE="$DB_MODE" php -r '
       $title = getenv("DOMAG_SITE_TITLE") ?: "DOMAG Holland B.V.";
       $user  = getenv("DOMAG_ADMIN_USER") ?: "admin";
       $pass  = getenv("DOMAG_ADMIN_PASSWORD") ?: "Domag@2026!";
-      $email = getenv("DOMAG_ADMIN_EMAIL") ?: "info@domag.org";
+      $email = getenv("DOMAG_ADMIN_EMAIL") ?: "info@domag.site";
       wp_install($title, $user, $email, true, "", $pass);
       echo "[domag] Fresh WordPress installed.\n";
   } else {
@@ -208,6 +208,9 @@ php -r '
   }
   if (function_exists("domag_seed_initial_content")) {
       domag_seed_initial_content();
+  }
+  if (function_exists("domag_sync_official_domain")) {
+      domag_sync_official_domain();
   }
   echo "[domag] Active theme: " . get_stylesheet() . " | Products: " . (wp_count_posts("domag_product")->publish ?? 0) . "\n";
 '

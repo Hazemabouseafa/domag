@@ -14,7 +14,7 @@ services:
       DOMAG_SITE_TITLE: "${DOMAG_SITE_TITLE:-DOMAG Holland B.V.}"
       DOMAG_ADMIN_USER: "${DOMAG_ADMIN_USER:-admin}"
       DOMAG_ADMIN_PASSWORD: "${DOMAG_ADMIN_PASSWORD:-Domag@2026!}"
-      DOMAG_ADMIN_EMAIL: "${DOMAG_ADMIN_EMAIL:-info@domag.org}"
+      DOMAG_ADMIN_EMAIL: "${DOMAG_ADMIN_EMAIL:-info@domag.site}"
       # To switch to MySQL, set DOMAG_DB_MODE=mysql and uncomment DB env vars below:
       # WORDPRESS_DB_HOST: domag-db:3306
       # WORDPRESS_DB_USER: domag

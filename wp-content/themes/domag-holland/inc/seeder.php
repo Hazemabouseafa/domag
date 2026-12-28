@@ -459,3 +459,78 @@ function domag_seed_initial_content() {
 }
 add_action( 'after_switch_theme', 'domag_seed_initial_content' );
 add_action( 'init', 'domag_seed_initial_content', 30 );
+
+/**
+ * Migrate any persisted domag.org domain/email references in DB options, users, posts, and meta to domag.site.
+ */
+function domag_sync_official_domain() {
+	if ( get_option( 'domag_domain_site_migrated_v1' ) ) {
+		return;
+	}
+
+	global $wpdb;
+
+	$admin_email = (string) get_option( 'admin_email', '' );
+	if ( false !== stripos( $admin_email, 'domag.org' ) ) {
+		update_option( 'admin_email', str_ireplace( 'domag.org', 'domag.site', $admin_email ) );
+	}
+
+	$settings = get_option( 'domag_site_settings', array() );
+	if ( is_array( $settings ) && ! empty( $settings ) ) {
+		$changed = false;
+		foreach ( $settings as $k => $v ) {
+			if ( is_string( $v ) && false !== stripos( $v, 'domag.org' ) ) {
+				$settings[ $k ] = str_ireplace( 'domag.org', 'domag.site', $v );
+				$changed        = true;
+			}
+		}
+		if ( $changed ) {
+			update_option( 'domag_site_settings', $settings );
+		}
+	}
+
+	$users = $wpdb->get_results( "SELECT ID, user_email, user_url FROM {$wpdb->users} WHERE user_email LIKE '%domag.org%' OR user_url LIKE '%domag.org%'" );
+	foreach ( (array) $users as $u ) {
+		$wpdb->update(
+			$wpdb->users,
+			array(
+				'user_email' => str_ireplace( 'domag.org', 'domag.site', (string) $u->user_email ),
+				'user_url'   => str_ireplace( 'domag.org', 'domag.site', (string) $u->user_url ),
+			),
+			array( 'ID' => (int) $u->ID ),
+			array( '%s', '%s' ),
+			array( '%d' )
+		);
+	}
+
+	$posts = $wpdb->get_results( "SELECT ID, post_title, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_title LIKE '%domag.org%' OR post_content LIKE '%domag.org%' OR post_excerpt LIKE '%domag.org%'" );
+	foreach ( (array) $posts as $p ) {
+		$wpdb->update(
+			$wpdb->posts,
+			array(
+				'post_title'   => str_ireplace( 'domag.org', 'domag.site', (string) $p->post_title ),
+				'post_content' => str_ireplace( 'domag.org', 'domag.site', (string) $p->post_content ),
+				'post_excerpt' => str_ireplace( 'domag.org', 'domag.site', (string) $p->post_excerpt ),
+			),
+			array( 'ID' => (int) $p->ID ),
+			array( '%s', '%s', '%s' ),
+			array( '%d' )
+		);
+	}
+
+	$metas = $wpdb->get_results( "SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE meta_value LIKE '%domag.org%'" );
+	foreach ( (array) $metas as $m ) {
+		if ( ! is_serialized( $m->meta_value ) ) {
+			$wpdb->update(
+				$wpdb->postmeta,
+				array( 'meta_value' => str_ireplace( 'domag.org', 'domag.site', (string) $m->meta_value ) ),
+				array( 'meta_id' => (int) $m->meta_id ),
+				array( '%s' ),
+				array( '%d' )
+			);
+		}
+	}
+
+	update_option( 'domag_domain_site_migrated_v1', 1 );
+}
+add_action( 'init', 'domag_sync_official_domain', 35 );
