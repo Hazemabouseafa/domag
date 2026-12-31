@@ -20,7 +20,7 @@ docker compose up -d --build
 ```
 The container automatically:
 - Installs WordPress with the `domag-holland` theme active
-- Seeds all 8 product categories, 81 veterinary products, corporate pages (`Ingredients`, `Saudi Arabia`, `Contact`), and primary menu
+- Seeds all 8 product categories, 81 veterinary products, corporate pages (`About Us`, `Certificates`, `Ingredients`, `Contact`), and primary menu
 - Stores database state in persistent volume `/var/www/html/wp-content/database`
 
 ### Option B — Full MySQL 8 + WordPress Production Stack

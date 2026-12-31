@@ -212,6 +212,9 @@ php -r '
   if (function_exists("domag_sync_official_domain")) {
       domag_sync_official_domain();
   }
+  if (function_exists("domag_cleanup_saudi_agency_v1")) {
+      domag_cleanup_saudi_agency_v1();
+  }
   echo "[domag] Active theme: " . get_stylesheet() . " | Products: " . (wp_count_posts("domag_product")->publish ?? 0) . "\n";
 '
 

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOMAG_THEME_VERSION', '3.0.2' );
+define( 'DOMAG_THEME_VERSION', '3.0.3' );
 
 require_once get_template_directory() . '/inc/svg-icons.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
@@ -162,12 +162,12 @@ function domag_render_product_card( $item, $show_more = true ) {
 }
 
 /**
- * Render an official DOMAG Certificate frame (for Homepage 3D coverflow & /certificates/ & /saudi-arabia/).
+ * Render an official DOMAG Certificate frame (for Homepage 3D coverflow & /certificates/).
  */
 function domag_render_certificate_card( $cert_post, $variant = 'cert' ) {
 	$code   = get_post_meta( $cert_post->ID, '_domag_cert_code', true ) ?: 'DOMAG-QA';
 	$issuer = get_post_meta( $cert_post->ID, '_domag_cert_issuer', true ) ?: 'DOMAG Holland B.V.';
-	$period = get_post_meta( $cert_post->ID, '_domag_cert_period', true ) ?: '2024–2034';
+	$period = get_post_meta( $cert_post->ID, '_domag_cert_period', true ) ?: 'Verified';
 	$thumb  = get_the_post_thumbnail_url( $cert_post->ID, 'medium_large' );
 	if ( $thumb ) {
 		?>

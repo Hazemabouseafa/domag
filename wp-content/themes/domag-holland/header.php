@@ -14,7 +14,7 @@ $dir        = ( 'ar' === $lang ) ? 'rtl' : 'ltr';
 $categories = domag_get_ordered_categories();
 $is_home    = is_front_page();
 $is_prod    = is_post_type_archive( 'domag_product' ) || is_singular( 'domag_product' ) || is_tax( 'domag_category' );
-$is_about   = is_page( array( 'about-us', 'certificates', 'saudi-arabia', 'ingredients' ) );
+$is_about   = is_page( array( 'about-us', 'certificates', 'ingredients' ) );
 $is_video   = is_post_type_archive( 'domag_video' ) || is_singular( 'domag_video' );
 $is_news    = is_page( 'news' ) || is_singular( 'post' ) || is_home() || is_category() || is_tag();
 $is_contact = is_page( 'contact' );
@@ -100,7 +100,6 @@ $is_contact = is_page( 'contact' );
 					<ul id="about-submenu" class="dropdown-list">
 						<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" <?php echo is_page( 'about-us' ) ? 'aria-current="page"' : ''; ?>>Company Profile</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>" <?php echo is_page( 'certificates' ) ? 'aria-current="page"' : ''; ?>>Quality & Certificates</a></li>
-						<li><a href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>" <?php echo is_page( 'saudi-arabia' ) ? 'aria-current="page"' : ''; ?>>Saudi Arabia Distribution</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>" <?php echo is_page( 'ingredients' ) ? 'aria-current="page"' : ''; ?>>Active Ingredients</a></li>
 					</ul>
 				</li>

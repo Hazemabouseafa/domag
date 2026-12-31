@@ -444,7 +444,7 @@ function domag_render_cert_meta_box( $post ) {
 		</tr>
 		<tr>
 			<th><label for="domag_cert_period"><?php esc_html_e( 'Validity Period', 'domag-holland' ); ?></label></th>
-			<td><input type="text" id="domag_cert_period" name="domag_cert_period" value="<?php echo esc_attr( $period ); ?>" class="regular-text" placeholder="e.g. 2024–2034"></td>
+			<td><input type="text" id="domag_cert_period" name="domag_cert_period" value="<?php echo esc_attr( $period ); ?>" class="regular-text" placeholder="e.g. 2024–2029"></td>
 		</tr>
 	</table>
 	<?php

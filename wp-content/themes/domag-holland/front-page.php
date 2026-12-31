@@ -71,7 +71,7 @@ $blog_posts = get_posts(
 				<div class="ids-container hero-slide-content">
 					<p class="hero-eyebrow"><?php echo esc_html( domag_get_option( 'hero_slide2_eyebrow' ) ); ?></p>
 					<h2 class="hero-headline"><?php echo esc_html( domag_get_option( 'hero_slide2_title' ) ); ?></h2>
-					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>"><?php esc_html_e( 'Saudi Distribution', 'domag-holland' ); ?></a>
+					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'About DOMAG', 'domag-holland' ); ?></a>
 				</div>
 			</div>
 		</div>
@@ -197,10 +197,10 @@ $blog_posts = get_posts(
 				<h3><?php esc_html_e( 'Production Lines', 'domag-holland' ); ?></h3>
 				<p><?php esc_html_e( 'Injectables, oral concentrates, water-soluble powders & nutrition.', 'domag-holland' ); ?></p>
 			</a>
-			<a class="rd-panel" href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>">
+			<a class="rd-panel" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
 				<span class="rd-panel-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'globe' ); ?></span>
-				<h3><?php esc_html_e( 'Global Distribution', 'domag-holland' ); ?></h3>
-				<p><?php echo esc_html( domag_get_option( 'sa_partner' ) ); ?></p>
+				<h3><?php esc_html_e( 'Global Export & Logistics', 'domag-holland' ); ?></h3>
+				<p><?php esc_html_e( 'International distributor coordination, export dossiers, and batch COA traceability.', 'domag-holland' ); ?></p>
 			</a>
 		</div>
 	</section>

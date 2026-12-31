@@ -21,7 +21,7 @@ get_header();
 			<p class="subpage-hero-sub"><?php echo esc_html( domag_get_option( 'hero_eyebrow' ) ); ?></p>
 			<div class="subpage-hero-pills">
 				<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>"><?php esc_html_e( 'Quality & Certificates', 'domag-holland' ); ?></a>
-				<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>"><?php esc_html_e( 'Saudi Arabia Distribution', 'domag-holland' ); ?></a>
+				<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients', 'domag-holland' ); ?></a>
 			</div>
 		</div>
 	</section>
@@ -82,7 +82,7 @@ get_header();
 						<img src="<?php echo esc_url( domag_get_option( 'hero_slide2_image_url' ) ); ?>" alt="Veterinary Herd Field Team" class="news-card-img" loading="lazy">
 						<div class="news-card-body">
 							<h3><?php esc_html_e( 'Veterinary Field & Partner Support', 'domag-holland' ); ?></h3>
-							<p><?php echo esc_html( domag_get_option( 'sa_partner' ) . ' (' . domag_get_option( 'sa_period' ) . ')' ); ?></p>
+							<p><?php esc_html_e( 'Dedicated veterinary technical support, batch traceability, and export partner coordination from our Amsterdam headquarters.', 'domag-holland' ); ?></p>
 						</div>
 					</div>
 				</div>

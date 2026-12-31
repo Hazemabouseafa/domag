@@ -2,7 +2,7 @@
 /**
  * Comprehensive Seeder for DOMAG Holland B.V.
  * Seeds 6 categories, 12 products (with composition tables), 4 videos, 8 certificates,
- * 4 news articles, all matching pages (About Us, Certificates, Saudi Arabia, Ingredients,
+ * 4 news articles, all matching pages (About Us, Certificates, Ingredients,
  * News, Contact, Privacy Policy), and nested Primary Menu.
  *
  * @package DomagHolland
@@ -165,12 +165,12 @@ function domag_seed_initial_content() {
 
 	// 3. Seed Certificates (for Homepage 3D Coverflow & Certificates / Honors pages)
 	$certs = array(
-		array( 'title' => 'Saudi Arabia Distribution Agency Certificate', 'slug' => 'cert-saudi-agency', 'group' => 'agency', 'code' => 'KSA-2024-2034', 'issuer' => 'Arabian Ebel Commercial Est. · Hafr Al Batin', 'period' => '2024–2034' ),
+		array( 'title' => 'European Free Sale & Veterinary Export Certificate', 'slug' => 'cert-eu-free-sale', 'group' => 'agency', 'code' => 'NL-FSE-2026', 'issuer' => 'Netherlands Veterinary Export Authority', 'period' => '2024–2029' ),
 		array( 'title' => 'EU-GMP Veterinary Manufacturing Compliance', 'slug' => 'cert-eu-gmp', 'group' => 'gmp', 'code' => 'NL-GMP-2026-088', 'issuer' => 'European Veterinary Inspectorate', 'period' => '2024–2029' ),
 		array( 'title' => 'ISO 9001:2015 Quality Management System', 'slug' => 'cert-iso-9001', 'group' => 'gmp', 'code' => 'ISO-NL-9001-412', 'issuer' => 'TÜV Nederland QA', 'period' => '2024–2027' ),
 		array( 'title' => 'Sterile Injectable Line Validation', 'slug' => 'cert-sterile-line', 'group' => 'gmp', 'code' => 'GMP-INJ-310', 'issuer' => 'DOMAG Amsterdam QA Lab', 'period' => '2025–2028' ),
 		array( 'title' => 'Certificate of Analysis (COA) Batch Protocol', 'slug' => 'cert-coa-protocol', 'group' => 'gmp', 'code' => 'QC-COA-2026', 'issuer' => 'Amsterdam Analytical Laboratory', 'period' => 'Continuous' ),
-		array( 'title' => 'Middle East Veterinary Export Registration', 'slug' => 'cert-gcc-export', 'group' => 'agency', 'code' => 'GCC-EXP-774', 'issuer' => 'Netherlands Chamber & Veterinary Export', 'period' => '2024–2030' ),
+		array( 'title' => 'International Veterinary Export Compliance', 'slug' => 'cert-intl-export', 'group' => 'agency', 'code' => 'NL-EXP-774', 'issuer' => 'Netherlands Chamber & Veterinary Export', 'period' => '2024–2030' ),
 		array( 'title' => 'European Animal Health Excellence Award', 'slug' => 'honor-animal-health', 'group' => 'honor', 'code' => 'HON-NL-2025', 'issuer' => 'Livestock Nutrition Forum Amsterdam', 'period' => '2025' ),
 		array( 'title' => 'Sustainable Dairy Herd Partner Recognition', 'slug' => 'honor-dairy-partner', 'group' => 'honor', 'code' => 'HON-DAIRY-2026', 'issuer' => 'Benelux Dairy Veterinary Association', 'period' => '2026' ),
 	);
@@ -199,7 +199,7 @@ function domag_seed_initial_content() {
 	$videos = array(
 		array( 'title' => 'DOMAG Amsterdam Quality Control & Analytical Laboratory Tour', 'slug' => 'video-amsterdam-qc-lab', 'topic' => 'Quality Control', 'duration' => '03:18', 'desc' => 'Inside DOMAG Holland B.V. analytical testing workflows verifying purity, potency, and stability for veterinary active ingredients and finished formulations.' ),
 		array( 'title' => 'Sterile Injectable Formulation & Batch Release Standards', 'slug' => 'video-sterile-injectables', 'topic' => 'Production Line', 'duration' => '02:42', 'desc' => 'Step-by-step overview of sterile vial filling, seal integrity checks, and batch Certificate of Analysis documentation.' ),
-		array( 'title' => 'Saudi Arabia Partnership Showcase — Arabian Ebel Commercial Est.', 'slug' => 'video-saudi-partnership', 'topic' => 'Global Distribution', 'duration' => '02:15', 'desc' => 'Supporting camelid, dairy, and poultry farms across Hafr Al Batin and the Kingdom of Saudi Arabia under the 2024–2034 agency certificate.' ),
+		array( 'title' => 'Global Veterinary Supply & Cold-Chain Distribution Tour', 'slug' => 'video-global-supply', 'topic' => 'Global Distribution', 'duration' => '02:15', 'desc' => 'Coordinating compliant EU veterinary medicines, COA batch documentation, and international livestock distribution from Amsterdam.' ),
 		array( 'title' => 'Dairy Herd Herd-Health & Vitamin Supplementation Field Review', 'slug' => 'video-dairy-nutrition', 'topic' => 'Livestock Nutrition', 'duration' => '04:05', 'desc' => 'Veterinary field nutrition protocols combining DOMAG VITAL and targeted antimicrobial stewardship on modern European dairy farms.' ),
 	);
 	foreach ( $videos as $v ) {
@@ -229,10 +229,10 @@ function domag_seed_initial_content() {
 	}
 	$news_posts = array(
 		array(
-			'title'   => 'DOMAG Holland Expands Veterinary Portfolio for Middle East & GCC Markets (2024–2034)',
+			'title'   => 'DOMAG Holland Expands Veterinary Portfolio for International Livestock Markets',
 			'slug'    => 'domag-expands-gcc-veterinary-portfolio',
-			'excerpt' => 'In partnership with Arabian Ebel Commercial Est. in Hafr Al Batin, DOMAG Holland B.V. strengthens registration dossiers and product supply across Saudi Arabia.',
-			'content' => '<p>DOMAG Holland B.V. continues to broaden availability of its core injectable antibiotics, oral concentrates, and chelated vitamin-mineral supplements across Saudi Arabia and regional Gulf markets.</p><p>Under our long-term agency certificate (2024–2034) with Arabian Ebel Commercial Est. in Hafr Al Batin, veterinary clinics, integrators, and livestock farms receive direct access to technical product sheets, COA batch verification, and market-specific registration support from our Amsterdam office.</p>',
+			'excerpt' => 'DOMAG Holland B.V. strengthens registration dossiers and veterinary pharmaceutical supply across global agricultural markets.',
+			'content' => '<p>DOMAG Holland B.V. continues to broaden availability of its core injectable antibiotics, oral concentrates, and chelated vitamin-mineral supplements for international livestock producers.</p><p>Veterinary clinics, integrators, and distributors receive direct access to technical product sheets, COA batch verification, and market-specific registration support from our Amsterdam office.</p>',
 		),
 		array(
 			'title'   => 'Stewardship & Precision Dosing with AMOXICOL FN and Tilmicosin Formulations',
@@ -269,7 +269,7 @@ function domag_seed_initial_content() {
 		);
 	}
 
-	// 6. Seed Corporate Pages (About Us, Certificates, Saudi Arabia, Ingredients, News, Contact, Privacy Policy)
+	// 6. Seed Corporate Pages (About Us, Certificates, Ingredients, News, Contact, Privacy Policy)
 	$pages = array(
 		'about-us' => array(
 			'title'   => 'About Us',
@@ -278,10 +278,6 @@ function domag_seed_initial_content() {
 		'certificates' => array(
 			'title'   => 'Quality & Certificates',
 			'content' => 'Strict EU-GMP manufacturing compliance, Certificate of Analysis (COA) batch validation, and official regional agency documentation.',
-		),
-		'saudi-arabia' => array(
-			'title'   => 'Saudi Arabia Distribution',
-			'content' => 'Official Distribution Partner in the Kingdom of Saudi Arabia: Arabian Ebel Commercial Est., Hafr Al Batin. Agency certificate period: 2024–2034.',
 		),
 		'ingredients' => array(
 			'title'   => 'Active Ingredients',
@@ -395,7 +391,7 @@ function domag_seed_initial_content() {
 			)
 		);
 		if ( ! is_wp_error( $about_parent ) ) {
-			foreach ( array( 'certificates' => 'Quality & Certificates', 'saudi-arabia' => 'Saudi Arabia Distribution', 'ingredients' => 'Active Ingredients' ) as $slug => $label ) {
+			foreach ( array( 'certificates' => 'Quality & Certificates', 'ingredients' => 'Active Ingredients' ) as $slug => $label ) {
 				if ( ! empty( $page_ids[ $slug ] ) ) {
 					wp_update_nav_menu_item(
 						$menu_id,
@@ -534,3 +530,108 @@ function domag_sync_official_domain() {
 	update_option( 'domag_domain_site_migrated_v1', 1 );
 }
 add_action( 'init', 'domag_sync_official_domain', 35 );
+
+/**
+ * Remove the Saudi Arabia agency page, nav menu link, and associated partner copy/items cleanly.
+ */
+function domag_cleanup_saudi_agency_v1() {
+	if ( get_option( 'domag_saudi_removed_v1' ) ) {
+		return;
+	}
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 );
+	}
+
+	// 1. Permanently delete Saudi Arabia page if it exists
+	$sa_page = get_page_by_path( 'saudi-arabia', OBJECT, 'page' );
+	if ( $sa_page ) {
+		wp_delete_post( $sa_page->ID, true );
+	}
+
+	// 2. Remove Saudi-specific seeded certificate & video, replacing with neutral international items
+	$old_cert = get_page_by_path( 'cert-saudi-agency', OBJECT, 'domag_certificate' );
+	if ( $old_cert ) {
+		wp_delete_post( $old_cert->ID, true );
+	}
+	if ( ! get_page_by_path( 'cert-eu-free-sale', OBJECT, 'domag_certificate' ) ) {
+		$cid = wp_insert_post(
+			array(
+				'post_type'    => 'domag_certificate',
+				'post_status'  => 'publish',
+				'post_title'   => 'European Free Sale & Veterinary Export Certificate',
+				'post_name'    => 'cert-eu-free-sale',
+				'post_excerpt' => 'Netherlands Veterinary Export Authority (2024–2029)',
+			)
+		);
+		if ( $cid && ! is_wp_error( $cid ) ) {
+			update_post_meta( $cid, '_domag_cert_group', 'agency' );
+			update_post_meta( $cid, '_domag_cert_code', 'NL-FSE-2026' );
+			update_post_meta( $cid, '_domag_cert_issuer', 'Netherlands Veterinary Export Authority' );
+			update_post_meta( $cid, '_domag_cert_period', '2024–2029' );
+		}
+	}
+
+	$old_vid = get_page_by_path( 'video-saudi-partnership', OBJECT, 'domag_video' );
+	if ( $old_vid ) {
+		wp_delete_post( $old_vid->ID, true );
+	}
+	if ( ! get_page_by_path( 'video-global-supply', OBJECT, 'domag_video' ) ) {
+		$vid = wp_insert_post(
+			array(
+				'post_type'    => 'domag_video',
+				'post_status'  => 'publish',
+				'post_title'   => 'Global Veterinary Supply & Cold-Chain Distribution Tour',
+				'post_name'    => 'video-global-supply',
+				'post_content' => 'Coordinating compliant EU veterinary medicines, COA batch documentation, and international livestock distribution from Amsterdam.',
+				'post_excerpt' => 'Coordinating compliant EU veterinary medicines, COA batch documentation, and international livestock distribution from Amsterdam.',
+			)
+		);
+		if ( $vid && ! is_wp_error( $vid ) ) {
+			update_post_meta( $vid, '_domag_video_duration', '02:15' );
+			update_post_meta( $vid, '_domag_video_topic', 'Global Distribution' );
+		}
+	}
+
+	// 3. Clean seeded blog post copy mentioning Saudi Arabia / Arabian Ebel
+	$news_post = get_page_by_path( 'domag-expands-gcc-veterinary-portfolio', OBJECT, 'post' );
+	if ( $news_post ) {
+		wp_update_post(
+			array(
+				'ID'           => $news_post->ID,
+				'post_title'   => 'DOMAG Holland Expands Veterinary Portfolio for International Livestock Markets',
+				'post_excerpt' => 'DOMAG Holland B.V. strengthens registration dossiers and veterinary pharmaceutical supply across global agricultural markets.',
+				'post_content' => '<p>DOMAG Holland B.V. continues to broaden availability of its core injectable antibiotics, oral concentrates, and chelated vitamin-mineral supplements for international livestock producers.</p><p>Veterinary clinics, integrators, and distributors receive direct access to technical product sheets, COA batch verification, and market-specific registration support from our Amsterdam office.</p>',
+			)
+		);
+	}
+
+	// 4. Remove Saudi Arabia link from Primary Nav Menu
+	$menu_obj = wp_get_nav_menu_object( 'DOMAG Primary Menu' );
+	if ( $menu_obj ) {
+		$menu_items = wp_get_nav_menu_items( $menu_obj->term_id );
+		foreach ( (array) $menu_items as $mi ) {
+			$u = (string) ( $mi->url ?? '' );
+			$t = (string) ( $mi->title ?? '' );
+			if ( false !== stripos( $u, 'saudi-arabia' ) || false !== stripos( $t, 'Saudi Arabia' ) || ( $sa_page && (int) $mi->object_id === (int) $sa_page->ID ) ) {
+				wp_delete_post( $mi->ID, true );
+			}
+		}
+	}
+
+	// 5. Clean saved site settings
+	$settings = get_option( 'domag_site_settings', array() );
+	if ( is_array( $settings ) && ! empty( $settings ) ) {
+		unset( $settings['sa_title'], $settings['sa_partner'], $settings['sa_period'] );
+		if ( ! isset( $settings['stat_3_label'] ) || false !== stripos( (string) $settings['stat_3_label'], 'Saudi' ) ) {
+			$settings['stat_3_num']   = '25';
+			$settings['stat_3_plus']  = '+';
+			$settings['stat_3_label'] = 'Global Livestock & Export Markets';
+		}
+		update_option( 'domag_site_settings', $settings );
+	}
+
+	update_option( 'domag_saudi_removed_v1', 1 );
+	flush_rewrite_rules( false );
+}
+add_action( 'init', 'domag_cleanup_saudi_agency_v1', 36 );

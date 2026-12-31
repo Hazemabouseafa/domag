@@ -33,9 +33,9 @@ function domag_default_options() {
 		'stat_2_num'            => '8',
 		'stat_2_plus'           => '',
 		'stat_2_label'          => 'Therapeutic Dosage Categories',
-		'stat_3_num'            => '10',
-		'stat_3_plus'           => 'yr',
-		'stat_3_label'          => 'Saudi Agency Period (2024–2034)',
+		'stat_3_num'            => '25',
+		'stat_3_plus'           => '+',
+		'stat_3_label'          => 'Global Livestock & Export Markets',
 		'stat_4_num'            => '100',
 		'stat_4_plus'           => '%',
 		'stat_4_label'          => 'Batch Quality & COA Verification',
@@ -47,12 +47,9 @@ function domag_default_options() {
 		'pillar_2_desc'         => 'High-bioavailability veterinary medicines and chelated nutritional blends engineered for modern farms.',
 		'pillar_3_title'        => 'Quality Assurance',
 		'pillar_3_desc'         => 'Produced under strict EU-GMP standards with complete raw-material and finished-batch COA traceability.',
-		// Ingredient & Saudi Arabia details
+		// Ingredient details
 		'ingredient_title'      => 'Ingredient enquiries',
 		'ingredient_list'       => 'Florfenicol · Ivermectin · Vitamin E · DL-methionine',
-		'sa_title'              => 'Distribution in Saudi Arabia',
-		'sa_partner'            => 'Arabian Ebel Commercial Est. · Hafr Al Batin',
-		'sa_period'             => 'Agency certificate period: 2024–2034',
 		// Footer & Quick Contact Channels
 		'footer_company'        => 'DOMAG HOLLAND B.V.',
 		'footer_address'        => 'Rokin 99, 1012 KM Amsterdam, The Netherlands',
@@ -189,18 +186,10 @@ function domag_render_settings_page() {
 					</tr>
 				<?php endfor; ?>
 
-				<tr><th colspan="2"><h2><?php esc_html_e( 'Ingredients & Saudi Arabia Partner', 'domag-holland' ); ?></h2></th></tr>
+				<tr><th colspan="2"><h2><?php esc_html_e( 'Active Ingredients Highlights', 'domag-holland' ); ?></h2></th></tr>
 				<tr>
 					<th scope="row"><label for="ingredient_list"><?php esc_html_e( 'Key Active Ingredients', 'domag-holland' ); ?></label></th>
 					<td><input type="text" id="ingredient_list" name="domag_site_settings[ingredient_list]" value="<?php echo esc_attr( $opts['ingredient_list'] ); ?>" class="large-text"></td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="sa_partner"><?php esc_html_e( 'Saudi Distributor', 'domag-holland' ); ?></label></th>
-					<td><input type="text" id="sa_partner" name="domag_site_settings[sa_partner]" value="<?php echo esc_attr( $opts['sa_partner'] ); ?>" class="large-text"></td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="sa_period"><?php esc_html_e( 'Agency Certificate Period', 'domag-holland' ); ?></label></th>
-					<td><input type="text" id="sa_period" name="domag_site_settings[sa_period]" value="<?php echo esc_attr( $opts['sa_period'] ); ?>" class="regular-text"></td>
 				</tr>
 
 				<tr><th colspan="2"><h2><?php esc_html_e( 'Amsterdam HQ & Contact Channels', 'domag-holland' ); ?></h2></th></tr>

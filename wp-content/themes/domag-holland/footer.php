@@ -71,10 +71,10 @@ $categories = domag_get_ordered_categories();
 					</ul>
 
 					<ul class="footer-rep-list">
-						<li><strong><?php esc_html_e( 'Saudi Arabia Agency', 'domag-holland' ); ?></strong></li>
-						<li><span><?php echo esc_html( domag_get_option( 'sa_partner' ) ); ?></span></li>
-						<li><span><?php echo esc_html( domag_get_option( 'sa_period' ) ); ?></span></li>
-						<li><a href="<?php echo esc_url( home_url( '/saudi-arabia/' ) ); ?>" style="text-decoration:underline;"><?php esc_html_e( 'Distribution Details', 'domag-holland' ); ?></a></li>
+						<li><strong><?php esc_html_e( 'Export & Quality Desk', 'domag-holland' ); ?></strong></li>
+						<li><span><?php esc_html_e( 'EU-GMP Formulations & Dossiers', 'domag-holland' ); ?></span></li>
+						<li><span><?php esc_html_e( 'Worldwide Veterinary Supply', 'domag-holland' ); ?></span></li>
+						<li><a href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>" style="text-decoration:underline;"><?php esc_html_e( 'Quality & Certificates', 'domag-holland' ); ?></a></li>
 					</ul>
 				</div>
 
