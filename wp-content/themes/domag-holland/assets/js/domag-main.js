@@ -18,7 +18,7 @@
     }, delay);
   };
 
-  // Sticky Header scroll shading & Back-to-top dock control
+  // Sticky Header scroll shading
   const siteHeader = document.getElementById('site-header');
   const updateHeaderScroll = () => {
     if (!siteHeader) return;
@@ -26,13 +26,6 @@
   };
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   updateHeaderScroll();
-
-  const scrollTopBtn = document.getElementById('scroll-top-btn');
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  }
 
   // Responsive Navbar & Nested Submenu Popovers (modern-web-guidance navbar pattern)
   const headerInner = siteHeader?.querySelector('.header-inner');
@@ -394,4 +387,214 @@
       }
     });
   });
+
+  // Active Ingredients (96) Filter & Search Controller (/ingredients/)
+  const ingRoot = document.querySelector('[data-ing-root]');
+  if (ingRoot) {
+    const groupTabs = [...ingRoot.querySelectorAll('[data-ing-group]')];
+    const subButtons = [...ingRoot.querySelectorAll('[data-ing-sub]')];
+    const qInput = document.getElementById('ing-filter-q');
+    const cards = [...ingRoot.querySelectorAll('.ing-card')];
+    const countEl = document.getElementById('ing-result-count');
+    const resetBtn = document.getElementById('ing-reset-btn');
+    const emptyEl = document.getElementById('ing-empty-state');
+    const emptyResetBtn = document.getElementById('ing-empty-reset');
+
+    let state = {
+      group: ingRoot.dataset.initialGroup || '',
+      sub: ingRoot.dataset.initialSub || '',
+      q: (ingRoot.dataset.initialQ || '').trim().toLowerCase(),
+    };
+
+    const applyIngredientFilters = () => {
+      groupTabs.forEach((tab) => {
+        const selected = tab.dataset.ingGroup === state.group;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+
+      subButtons.forEach((btn) => {
+        const subGroup = btn.dataset.subGroup || '';
+        const visibleForGroup = !state.group || !subGroup || subGroup === state.group;
+        btn.hidden = !visibleForGroup;
+        btn.classList.toggle('is-active', btn.dataset.ingSub === state.sub);
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchGroup = !state.group || card.dataset.group === state.group;
+        const matchSub = !state.sub || card.dataset.sub === state.sub;
+        const matchQ = !state.q || (card.dataset.search || '').includes(state.q);
+        const show = matchGroup && matchSub && matchQ;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = visible === cards.length
+          ? `Showing all ${cards.length} DOMAG ingredients`
+          : `Showing ${visible} of ${cards.length} DOMAG ingredients`;
+      }
+      const isFiltered = Boolean(state.group || state.sub || state.q);
+      if (resetBtn) resetBtn.hidden = !isFiltered;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+
+    groupTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        state.group = tab.dataset.ingGroup || '';
+        if (state.sub) {
+          const activeSubBtn = subButtons.find((b) => b.dataset.ingSub === state.sub);
+          if (activeSubBtn && state.group && activeSubBtn.dataset.subGroup !== state.group) {
+            state.sub = '';
+          }
+        }
+        applyIngredientFilters();
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+        const delta = e.key === 'ArrowRight' ? dir : -dir;
+        const nextTab = groupTabs[(idx + delta + groupTabs.length) % groupTabs.length];
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
+
+    subButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.sub = btn.dataset.ingSub || '';
+        applyIngredientFilters();
+      });
+    });
+
+    if (qInput) {
+      qInput.addEventListener('input', () => {
+        state.q = qInput.value.trim().toLowerCase();
+        applyIngredientFilters();
+      });
+    }
+
+    const resetAllIng = () => {
+      state = { group: '', sub: '', q: '' };
+      if (qInput) qInput.value = '';
+      applyIngredientFilters();
+    };
+    if (resetBtn) resetBtn.addEventListener('click', resetAllIng);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllIng);
+
+    applyIngredientFilters();
+  }
+
+  // Interactive Distribution Map & Region Tabs Controller (/distribution/)
+  const distRoot = document.querySelector('[data-dist-root]');
+  if (distRoot) {
+    const regionTabs = [...distRoot.querySelectorAll('[data-dist-region]')];
+    const mapPins = [...distRoot.querySelectorAll('[data-country-pin]')];
+    const countryBtns = [...distRoot.querySelectorAll('[data-country-item]')];
+    const regionCards = [...distRoot.querySelectorAll('[data-region-card]')];
+    const badgeEl = document.getElementById('dist-spotlight-badge');
+    const titleEl = document.getElementById('dist-spotlight-title');
+    const distReqBtn = document.getElementById('dist-request-btn');
+
+    let activeRegion = 'all';
+    let activeCountry = '';
+
+    const renderDistributionState = () => {
+      regionTabs.forEach((tab) => {
+        const selected = tab.dataset.distRegion === activeRegion;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+
+      regionCards.forEach((card) => {
+        const reg = card.dataset.regionCard;
+        const dim = activeRegion !== 'all' && reg !== activeRegion;
+        card.classList.toggle('is-dimmed', dim);
+        card.classList.toggle('is-highlighted', activeRegion !== 'all' && reg === activeRegion);
+      });
+
+      mapPins.forEach((pin) => {
+        const inReg = activeRegion === 'all' || pin.dataset.region === activeRegion;
+        const isCurrent = pin.dataset.countryPin === activeCountry;
+        pin.classList.toggle('is-dimmed', !inReg);
+        pin.classList.toggle('is-selected', isCurrent);
+        pin.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      countryBtns.forEach((btn) => {
+        const isCurrent = btn.dataset.countryItem === activeCountry;
+        btn.classList.toggle('is-selected', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      const currentPin = activeCountry ? mapPins.find((p) => p.dataset.countryPin === activeCountry) : null;
+      if (currentPin && badgeEl && titleEl) {
+        badgeEl.textContent = currentPin.dataset.regionName || 'Export Market';
+        badgeEl.style.backgroundColor = currentPin.dataset.regionColor || '#005CAC';
+        titleEl.textContent = `The Netherlands (DOMAG factory) → ${currentPin.dataset.countryName}`;
+        if (distReqBtn) {
+          distReqBtn.dataset.requestProduct = `Distribution Inquiry — ${currentPin.dataset.countryName}`;
+        }
+      } else if (badgeEl && titleEl) {
+        const tab = regionTabs.find((t) => t.dataset.distRegion === activeRegion);
+        badgeEl.textContent = 'DOMAG factory · The Netherlands';
+        badgeEl.style.backgroundColor = '';
+        titleEl.textContent = activeRegion === 'all'
+          ? 'All 25 export destinations active — click any country pin or name to highlight route'
+          : `${tab ? tab.textContent.trim() : activeRegion} — select any country for export inquiry`;
+        if (distReqBtn) {
+          distReqBtn.dataset.requestProduct = activeRegion === 'all' ? '' : (tab ? tab.textContent.trim() : '');
+        }
+      }
+    };
+
+    regionTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        activeRegion = tab.dataset.distRegion || 'all';
+        if (activeCountry) {
+          const pin = mapPins.find((p) => p.dataset.countryPin === activeCountry);
+          if (pin && activeRegion !== 'all' && pin.dataset.region !== activeRegion) {
+            activeCountry = '';
+          }
+        }
+        renderDistributionState();
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+        const delta = e.key === 'ArrowRight' ? dir : -dir;
+        const nextTab = regionTabs[(idx + delta + regionTabs.length) % regionTabs.length];
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
+
+    const selectCountry = (slug, region) => {
+      if (activeCountry === slug) {
+        activeCountry = '';
+      } else {
+        activeCountry = slug;
+        if (activeRegion !== 'all' && region && region !== activeRegion) {
+          activeRegion = region;
+        }
+      }
+      renderDistributionState();
+    };
+
+    mapPins.forEach((pin) => {
+      pin.addEventListener('click', () => selectCountry(pin.dataset.countryPin, pin.dataset.region));
+    });
+    countryBtns.forEach((btn) => {
+      btn.addEventListener('click', () => selectCountry(btn.dataset.countryItem, btn.dataset.region));
+    });
+
+    renderDistributionState();
+  }
 })();

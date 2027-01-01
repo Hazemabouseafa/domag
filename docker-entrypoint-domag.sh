@@ -160,7 +160,7 @@ DOMAG_DB_MODE="$DB_MODE" php -r '
 
   if (!is_blog_installed()) {
       add_filter("pre_wp_mail", "__return_false");
-      $title = getenv("DOMAG_SITE_TITLE") ?: "DOMAG Holland B.V.";
+      $title = getenv("DOMAG_SITE_TITLE") ?: "DOMAG";
       $user  = getenv("DOMAG_ADMIN_USER") ?: "admin";
       $pass  = getenv("DOMAG_ADMIN_PASSWORD") ?: "Domag@2026!";
       $email = getenv("DOMAG_ADMIN_EMAIL") ?: "info@domag.site";
@@ -214,6 +214,9 @@ php -r '
   }
   if (function_exists("domag_cleanup_saudi_agency_v1")) {
       domag_cleanup_saudi_agency_v1();
+  }
+  if (function_exists("domag_migrate_v4_catalogue_distribution")) {
+      domag_migrate_v4_catalogue_distribution();
   }
   echo "[domag] Active theme: " . get_stylesheet() . " | Products: " . (wp_count_posts("domag_product")->publish ?? 0) . "\n";
 '

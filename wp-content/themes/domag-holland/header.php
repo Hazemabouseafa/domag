@@ -13,8 +13,9 @@ $lang       = domag_get_current_lang();
 $dir        = ( 'ar' === $lang ) ? 'rtl' : 'ltr';
 $categories = domag_get_ordered_categories();
 $is_home    = is_front_page();
-$is_prod    = is_post_type_archive( 'domag_product' ) || is_singular( 'domag_product' ) || is_tax( 'domag_category' );
-$is_about   = is_page( array( 'about-us', 'certificates', 'ingredients' ) );
+$is_prod    = is_post_type_archive( 'domag_product' ) || is_singular( 'domag_product' ) || is_tax( 'domag_category' ) || is_page( 'ingredients' );
+$is_about   = is_page( array( 'about-us', 'certificates' ) );
+$is_dist    = is_page( 'distribution' );
 $is_video   = is_post_type_archive( 'domag_video' ) || is_singular( 'domag_video' );
 $is_news    = is_page( 'news' ) || is_singular( 'post' ) || is_home() || is_category() || is_tag();
 $is_contact = is_page( 'contact' );
@@ -74,8 +75,9 @@ $is_contact = is_page( 'contact' );
 						<?php echo domag_get_icon_svg( 'chevron-down' ); ?>
 					</button>
 					<ul id="products-submenu" class="dropdown-list">
-						<li><a href="<?php echo esc_url( home_url( '/products/' ) ); ?>" <?php echo ( is_post_type_archive( 'domag_product' ) && empty( $_GET['cat'] ) && empty( $_GET['hot'] ) ) ? 'aria-current="page"' : ''; ?>>All Products</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/products/' ) ); ?>" <?php echo ( is_post_type_archive( 'domag_product' ) && empty( $_GET['cat'] ) && empty( $_GET['hot'] ) ) ? 'aria-current="page"' : ''; ?>>All Products (81)</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/products/?hot=1' ) ); ?>" <?php echo ! empty( $_GET['hot'] ) ? 'aria-current="page"' : ''; ?>>Hot Products</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>" <?php echo is_page( 'ingredients' ) ? 'aria-current="page"' : ''; ?>><strong>Active Ingredients &amp; APIs (96)</strong></a></li>
 						<?php foreach ( $categories as $cat ) : ?>
 							<li>
 								<a href="<?php echo esc_url( home_url( '/products/?cat=' . $cat->slug ) ); ?>" <?php echo ( isset( $_GET['cat'] ) && $_GET['cat'] === $cat->slug ) ? 'aria-current="page"' : ''; ?>>
@@ -100,8 +102,11 @@ $is_contact = is_page( 'contact' );
 					<ul id="about-submenu" class="dropdown-list">
 						<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" <?php echo is_page( 'about-us' ) ? 'aria-current="page"' : ''; ?>>Company Profile</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>" <?php echo is_page( 'certificates' ) ? 'aria-current="page"' : ''; ?>>Quality & Certificates</a></li>
-						<li><a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>" <?php echo is_page( 'ingredients' ) ? 'aria-current="page"' : ''; ?>>Active Ingredients</a></li>
 					</ul>
+				</li>
+
+				<li class="nav-item <?php echo $is_dist ? 'is-active' : ''; ?>">
+					<a href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>" <?php echo $is_dist ? 'aria-current="page"' : ''; ?>>DISTRIBUTION</a>
 				</li>
 
 				<li class="nav-item <?php echo $is_video ? 'is-active' : ''; ?>">

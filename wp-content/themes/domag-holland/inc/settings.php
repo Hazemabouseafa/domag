@@ -14,47 +14,45 @@ function domag_default_options() {
 	return array(
 		'site_logo_url'         => $img . '/domag-logo.png',
 		'site_logo_white_url'   => $img . '/domag-logo-white.png',
-		'hero_eyebrow'          => 'DOMAG HOLLAND B.V. · AMSTERDAM',
+		'hero_eyebrow'          => 'DOMAG HOLLAND B.V. · THE NETHERLANDS SINCE 1993',
 		'hero_title'            => 'INNOVATIVE VETERINARY MEDICINES TO BUILD A HEALTHY FUTURE',
-		'hero_slide2_eyebrow'   => 'EUROPEAN GMP FORMULATIONS · GLOBAL ANIMAL HEALTH',
+		'hero_slide2_eyebrow'   => '81 FINISHED PRODUCTS · 96 INGREDIENTS · 25 EXPORT DESTINATIONS',
 		'hero_slide2_title'     => 'INTEGRATING SCIENCE AND NUTRITION FOR MODERN LIVESTOCK CARE',
-		'hero_subtitle'         => 'Explore the DOMAG portfolio by product, active ingredient or dosage form. Contact our Amsterdam office for information specific to your market.',
+		'hero_subtitle'         => 'The DOMAG factory has operated in the Netherlands since 1993, supplying veterinary medicines, feed additives and raw materials to 25 global destinations.',
 		'hero_image_url'        => $img . '/hero-lab.jpg',
 		'hero_slide2_image_url' => $img . '/hero-veterinarian.jpg',
 		'facility_image_url'    => $img . '/facility-aerial.jpg',
 		'pasture_image_url'     => $img . '/pasture-cattle.jpg',
 		'packshot_image_url'    => $img . '/packshot-vet.jpg',
-		// About Us & 4 Stat Counters
-		'about_p1'              => 'DOMAG Holland B.V. is a Dutch veterinary pharmaceutical and animal nutrition company headquartered in Amsterdam, integrating active ingredient sourcing, formulation development, regulatory documentation, and global livestock distribution.',
-		'about_p2'              => 'Our portfolio spans sterile injectable antibiotics, non-steroidal anti-inflammatories, broad-spectrum antiparasitics, oral solutions, water-soluble powders, and vitamin-mineral concentrates — serving dairy, beef, camelid, sheep, goat, and poultry producers across Europe and the Middle East.',
-		'stat_1_num'            => '81',
-		'stat_1_plus'           => '+',
-		'stat_1_label'          => 'Veterinary Products & Data Sheets',
-		'stat_2_num'            => '8',
+		// About Us & 4 Stat Counters (Catalogue Page 2)
+		'about_p1'              => 'The DOMAG factory has operated in the Netherlands since 1993. It is an important producer of high-quality veterinary medicines and feed additives, serving every part of the livestock sector.',
+		'about_p2'              => 'This portfolio presents 81 finished products and 96 feed and pharmaceutical ingredients backed by people and expertise, advanced production lines, European raw materials, and certified experience — exported from the Netherlands to 25 destinations across the Middle East, Asia, Africa, and the Americas.',
+		'stat_1_num'            => '1993',
+		'stat_1_plus'           => '',
+		'stat_1_label'          => 'Manufacturing in the Netherlands since',
+		'stat_2_num'            => '81',
 		'stat_2_plus'           => '',
-		'stat_2_label'          => 'Therapeutic Dosage Categories',
-		'stat_3_num'            => '25',
-		'stat_3_plus'           => '+',
-		'stat_3_label'          => 'Global Livestock & Export Markets',
-		'stat_4_num'            => '100',
-		'stat_4_plus'           => '%',
-		'stat_4_label'          => 'Batch Quality & COA Verification',
+		'stat_2_label'          => 'Finished products',
+		'stat_3_num'            => '96',
+		'stat_3_plus'           => '',
+		'stat_3_label'          => 'Feed and pharmaceutical ingredients',
+		'stat_4_num'            => '25',
+		'stat_4_plus'           => '',
+		'stat_4_label'          => 'Export destinations',
 		// 3-Pillar Campus Banner
-		'pillar_banner_title'   => 'DOMAG Holland B.V. — Amsterdam Veterinary Science',
-		'pillar_1_title'        => 'Efficient Service',
-		'pillar_1_desc'         => 'Dedicated regulatory dossiers, fast technical sheets, and responsive export support from Amsterdam.',
-		'pillar_2_title'        => 'Technological Innovation',
-		'pillar_2_desc'         => 'High-bioavailability veterinary medicines and chelated nutritional blends engineered for modern farms.',
-		'pillar_3_title'        => 'Quality Assurance',
-		'pillar_3_desc'         => 'Produced under strict EU-GMP standards with complete raw-material and finished-batch COA traceability.',
+		'pillar_banner_title'   => 'DOMAG Holland B.V. — Veterinary Medicines Since 1993',
+		'pillar_1_title'        => 'People & Expertise',
+		'pillar_1_desc'         => 'Skilled teams with long experience. We regularly bring in experts from the pharmaceutical industry.',
+		'pillar_2_title'        => 'Advanced Production Lines',
+		'pillar_2_desc'         => 'Several lines with advanced machinery, upgraded continuously to raise output and quality using the best European raw materials.',
+		'pillar_3_title'        => 'Certified Experience',
+		'pillar_3_desc'         => 'The factory holds a range of certificates in its field with complete raw-material and batch COA traceability.',
 		// Ingredient details
-		'ingredient_title'      => 'Ingredient enquiries',
-		'ingredient_list'       => 'Florfenicol · Ivermectin · Vitamin E · DL-methionine',
-		// Footer & Quick Contact Channels
+		'ingredient_title'      => 'Feed additive ingredients & veterinary raw materials',
+		'ingredient_list'       => '96 Feed Additive Ingredients & Veterinary Raw Materials — Vitamins, Minerals, Amino Acids, APIs & Excipients',
+		// Footer & Official Desk Contact
 		'footer_company'        => 'DOMAG HOLLAND B.V.',
 		'footer_address'        => 'Rokin 99, 1012 KM Amsterdam, The Netherlands',
-		'footer_phone'          => '+31 20 626 6749',
-		'footer_whatsapp'       => '+31206266749',
 		'footer_email'          => 'info@domag.site',
 		'facebook_url'          => 'https://domag.site',
 	);
@@ -200,14 +198,6 @@ function domag_render_settings_page() {
 				<tr>
 					<th scope="row"><label for="footer_address"><?php esc_html_e( 'Address', 'domag-holland' ); ?></label></th>
 					<td><input type="text" id="footer_address" name="domag_site_settings[footer_address]" value="<?php echo esc_attr( $opts['footer_address'] ); ?>" class="large-text"></td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="footer_phone"><?php esc_html_e( 'Telephone', 'domag-holland' ); ?></label></th>
-					<td><input type="text" id="footer_phone" name="domag_site_settings[footer_phone]" value="<?php echo esc_attr( $opts['footer_phone'] ); ?>" class="regular-text"></td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="footer_whatsapp"><?php esc_html_e( 'WhatsApp Number (digits with country code)', 'domag-holland' ); ?></label></th>
-					<td><input type="text" id="footer_whatsapp" name="domag_site_settings[footer_whatsapp]" value="<?php echo esc_attr( $opts['footer_whatsapp'] ); ?>" class="regular-text"></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="footer_email"><?php esc_html_e( 'Email', 'domag-holland' ); ?></label></th>

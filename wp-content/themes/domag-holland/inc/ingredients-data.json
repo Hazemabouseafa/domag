@@ -1,0 +1,1123 @@
+{
+  "total": 96,
+  "groups": [
+    {
+      "slug": "feed-additives",
+      "name": "Feed Additive Ingredients"
+    },
+    {
+      "slug": "raw-materials",
+      "name": "Veterinary Raw Materials"
+    }
+  ],
+  "subcategories": [
+    {
+      "group": "feed-additives",
+      "slug": "vitamins",
+      "name": "Vitamins"
+    },
+    {
+      "group": "feed-additives",
+      "slug": "minerals-amino-acids-and-feed-additives",
+      "name": "Minerals, amino acids and feed additives"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "beta-lactams-and-cephalosporins",
+      "name": "Beta-lactams and cephalosporins"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "tetracyclines-and-amphenicols",
+      "name": "Tetracyclines and amphenicols"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "macrolides-lincosamides-and-pleuromutilins",
+      "name": "Macrolides, lincosamides and pleuromutilins"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "aminoglycosides-polymyxins-and-others",
+      "name": "Aminoglycosides, polymyxins and others"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "quinolones-sulphonamides-and-anticoccidials",
+      "name": "Quinolones, sulphonamides and anticoccidials"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "antiparasitics",
+      "name": "Antiparasitics"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "nsaids-steroids-and-supportive-ingredients",
+      "name": "NSAIDs, steroids and supportive ingredients"
+    },
+    {
+      "group": "raw-materials",
+      "slug": "pharmaceutical-excipients",
+      "name": "Pharmaceutical excipients"
+    }
+  ],
+  "ingredients": [
+    {
+      "name": "Vitamin A acetate",
+      "slug": "vitamin-a-acetate",
+      "type": "Fat-soluble vitamin",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-a-acetate.jpg"
+    },
+    {
+      "name": "Vitamin D3",
+      "slug": "vitamin-d3",
+      "type": "Fat-soluble vitamin",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-d3.jpg"
+    },
+    {
+      "name": "Vitamin E acetate",
+      "slug": "vitamin-e-acetate",
+      "type": "Fat-soluble vitamin and antioxidant",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-e-acetate.jpg"
+    },
+    {
+      "name": "Vitamin K3 (MSB)",
+      "slug": "vitamin-k3-msb",
+      "type": "Menadione sodium bisulphite",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-k3-msb.jpg"
+    },
+    {
+      "name": "Vitamin C",
+      "slug": "vitamin-c",
+      "type": "Ascorbic acid",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-c.jpg"
+    },
+    {
+      "name": "Vitamin B1",
+      "slug": "vitamin-b1",
+      "type": "Thiamine",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-b1.jpg"
+    },
+    {
+      "name": "Vitamin B2",
+      "slug": "vitamin-b2",
+      "type": "Riboflavin",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-b2.jpg"
+    },
+    {
+      "name": "Vitamin B6",
+      "slug": "vitamin-b6",
+      "type": "Pyridoxine",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-b6.jpg"
+    },
+    {
+      "name": "Vitamin B12",
+      "slug": "vitamin-b12",
+      "type": "Cobalamin",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "vitamin-b12.jpg"
+    },
+    {
+      "name": "Nicotinamide",
+      "slug": "nicotinamide",
+      "type": "B-group vitamin (B3)",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "nicotinamide.jpg"
+    },
+    {
+      "name": "D-Calcium pantothenate",
+      "slug": "d-calcium-pantothenate",
+      "type": "B-group vitamin (B5)",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "d-calcium-pantothenate.jpg"
+    },
+    {
+      "name": "Folic acid",
+      "slug": "folic-acid",
+      "type": "B-group vitamin (B9)",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Vitamins",
+      "subcategory_slug": "vitamins",
+      "page": 39,
+      "image_file": "folic-acid.jpg"
+    },
+    {
+      "name": "Sodium selenite",
+      "slug": "sodium-selenite",
+      "type": "Selenium source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "sodium-selenite.jpg"
+    },
+    {
+      "name": "Calcium gluconate",
+      "slug": "calcium-gluconate",
+      "type": "Calcium source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "calcium-gluconate.jpg"
+    },
+    {
+      "name": "Zinc sulphate",
+      "slug": "zinc-sulphate",
+      "type": "Zinc source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "zinc-sulphate.jpg"
+    },
+    {
+      "name": "Copper sulphate",
+      "slug": "copper-sulphate",
+      "type": "Copper source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "copper-sulphate.jpg"
+    },
+    {
+      "name": "Cobalt chloride",
+      "slug": "cobalt-chloride",
+      "type": "Cobalt source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "cobalt-chloride.jpg"
+    },
+    {
+      "name": "Manganese sulphate",
+      "slug": "manganese-sulphate",
+      "type": "Manganese source",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "manganese-sulphate.jpg"
+    },
+    {
+      "name": "DL-Methionine",
+      "slug": "dl-methionine",
+      "type": "Essential amino acid",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "dl-methionine.jpg"
+    },
+    {
+      "name": "L-Lysine HCl",
+      "slug": "l-lysine-hcl",
+      "type": "Essential amino acid",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "l-lysine-hcl.jpg"
+    },
+    {
+      "name": "Live yeast (S. cerevisiae)",
+      "slug": "live-yeast-s-cerevisiae",
+      "type": "Microbial feed ingredient",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "live-yeast-s-cerevisiae.jpg"
+    },
+    {
+      "name": "Bacillus subtilis",
+      "slug": "bacillus-subtilis",
+      "type": "Microbial feed ingredient",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "bacillus-subtilis.jpg"
+    },
+    {
+      "name": "Citric acid",
+      "slug": "citric-acid",
+      "type": "Acidulant",
+      "group": "Feed additive ingredients",
+      "group_slug": "feed-additives",
+      "subcategory": "Minerals, amino acids and feed additives",
+      "subcategory_slug": "minerals-amino-acids-and-feed-additives",
+      "page": 40,
+      "image_file": "citric-acid.jpg"
+    },
+    {
+      "name": "Amoxicillin trihydrate",
+      "slug": "amoxicillin-trihydrate",
+      "type": "Aminopenicillin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "amoxicillin-trihydrate.jpg"
+    },
+    {
+      "name": "Ampicillin trihydrate",
+      "slug": "ampicillin-trihydrate",
+      "type": "Aminopenicillin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "ampicillin-trihydrate.jpg"
+    },
+    {
+      "name": "Clavulanate potassium",
+      "slug": "clavulanate-potassium",
+      "type": "Beta-lactamase inhibitor",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "clavulanate-potassium.jpg"
+    },
+    {
+      "name": "Penicillin G procaine",
+      "slug": "penicillin-g-procaine",
+      "type": "Natural penicillin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "penicillin-g-procaine.jpg"
+    },
+    {
+      "name": "Ceftiofur HCl",
+      "slug": "ceftiofur-hcl",
+      "type": "Cephalosporin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "ceftiofur-hcl.jpg"
+    },
+    {
+      "name": "Ceftiofur sodium",
+      "slug": "ceftiofur-sodium",
+      "type": "Cephalosporin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "ceftiofur-sodium.jpg"
+    },
+    {
+      "name": "Cefquinome sulphate",
+      "slug": "cefquinome-sulphate",
+      "type": "Cephalosporin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Beta-lactams and cephalosporins",
+      "subcategory_slug": "beta-lactams-and-cephalosporins",
+      "page": 42,
+      "image_file": "cefquinome-sulphate.jpg"
+    },
+    {
+      "name": "Oxytetracycline HCl",
+      "slug": "oxytetracycline-hcl",
+      "type": "Tetracycline",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "oxytetracycline-hcl.jpg"
+    },
+    {
+      "name": "Oxytetracycline dihydrate",
+      "slug": "oxytetracycline-dihydrate",
+      "type": "Tetracycline",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "oxytetracycline-dihydrate.jpg"
+    },
+    {
+      "name": "Doxycycline hyclate",
+      "slug": "doxycycline-hyclate",
+      "type": "Tetracycline",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "doxycycline-hyclate.jpg"
+    },
+    {
+      "name": "Chlortetracycline",
+      "slug": "chlortetracycline",
+      "type": "Tetracycline",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "chlortetracycline.jpg"
+    },
+    {
+      "name": "Florfenicol",
+      "slug": "florfenicol",
+      "type": "Amphenicol",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "florfenicol.jpg"
+    },
+    {
+      "name": "Thiamphenicol",
+      "slug": "thiamphenicol",
+      "type": "Amphenicol",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Tetracyclines and amphenicols",
+      "subcategory_slug": "tetracyclines-and-amphenicols",
+      "page": 42,
+      "image_file": "thiamphenicol.jpg"
+    },
+    {
+      "name": "Tylosin tartrate",
+      "slug": "tylosin-tartrate",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "tylosin-tartrate.jpg"
+    },
+    {
+      "name": "Tylosin phosphate",
+      "slug": "tylosin-phosphate",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "tylosin-phosphate.jpg"
+    },
+    {
+      "name": "Tilmicosin phosphate",
+      "slug": "tilmicosin-phosphate",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "tilmicosin-phosphate.jpg"
+    },
+    {
+      "name": "Tilmicosin base",
+      "slug": "tilmicosin-base",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "tilmicosin-base.jpg"
+    },
+    {
+      "name": "Spiramycin adipate",
+      "slug": "spiramycin-adipate",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "spiramycin-adipate.jpg"
+    },
+    {
+      "name": "Erythromycin thiocyanate",
+      "slug": "erythromycin-thiocyanate",
+      "type": "Macrolide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "erythromycin-thiocyanate.jpg"
+    },
+    {
+      "name": "Tiamulin fumarate",
+      "slug": "tiamulin-fumarate",
+      "type": "Pleuromutilin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "tiamulin-fumarate.jpg"
+    },
+    {
+      "name": "Lincomycin HCl",
+      "slug": "lincomycin-hcl",
+      "type": "Lincosamide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Macrolides, lincosamides and pleuromutilins",
+      "subcategory_slug": "macrolides-lincosamides-and-pleuromutilins",
+      "page": 43,
+      "image_file": "lincomycin-hcl.jpg"
+    },
+    {
+      "name": "Gentamicin sulphate",
+      "slug": "gentamicin-sulphate",
+      "type": "Aminoglycoside",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "gentamicin-sulphate.jpg"
+    },
+    {
+      "name": "Neomycin sulphate",
+      "slug": "neomycin-sulphate",
+      "type": "Aminoglycoside",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "neomycin-sulphate.jpg"
+    },
+    {
+      "name": "Spectinomycin",
+      "slug": "spectinomycin",
+      "type": "Aminocyclitol",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "spectinomycin.jpg"
+    },
+    {
+      "name": "Dihydrostreptomycin",
+      "slug": "dihydrostreptomycin",
+      "type": "Aminoglycoside",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "dihydrostreptomycin.jpg"
+    },
+    {
+      "name": "Colistin sulphate",
+      "slug": "colistin-sulphate",
+      "type": "Polymyxin",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "colistin-sulphate.jpg"
+    },
+    {
+      "name": "Fosfomycin calcium",
+      "slug": "fosfomycin-calcium",
+      "type": "Phosphonic antibacterial",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "fosfomycin-calcium.jpg"
+    },
+    {
+      "name": "Fosfomycin sodium",
+      "slug": "fosfomycin-sodium",
+      "type": "Phosphonic antibacterial",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Aminoglycosides, polymyxins and others",
+      "subcategory_slug": "aminoglycosides-polymyxins-and-others",
+      "page": 43,
+      "image_file": "fosfomycin-sodium.jpg"
+    },
+    {
+      "name": "Enrofloxacin base",
+      "slug": "enrofloxacin-base",
+      "type": "Fluoroquinolone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "enrofloxacin-base.jpg"
+    },
+    {
+      "name": "Enrofloxacin HCl",
+      "slug": "enrofloxacin-hcl",
+      "type": "Fluoroquinolone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "enrofloxacin-hcl.jpg"
+    },
+    {
+      "name": "Ciprofloxacin",
+      "slug": "ciprofloxacin",
+      "type": "Fluoroquinolone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "ciprofloxacin.jpg"
+    },
+    {
+      "name": "Norfloxacin",
+      "slug": "norfloxacin",
+      "type": "Fluoroquinolone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "norfloxacin.jpg"
+    },
+    {
+      "name": "Sulfadiazine",
+      "slug": "sulfadiazine",
+      "type": "Sulphonamide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "sulfadiazine.jpg"
+    },
+    {
+      "name": "Sulfadimidine",
+      "slug": "sulfadimidine",
+      "type": "Sulphonamide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "sulfadimidine.jpg"
+    },
+    {
+      "name": "Sulfamethoxazole",
+      "slug": "sulfamethoxazole",
+      "type": "Sulphonamide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "sulfamethoxazole.jpg"
+    },
+    {
+      "name": "Trimethoprim",
+      "slug": "trimethoprim",
+      "type": "Diaminopyrimidine",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "trimethoprim.jpg"
+    },
+    {
+      "name": "Amprolium HCl",
+      "slug": "amprolium-hcl",
+      "type": "Anticoccidial",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "amprolium-hcl.jpg"
+    },
+    {
+      "name": "Toltrazuril",
+      "slug": "toltrazuril",
+      "type": "Anticoccidial",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "toltrazuril.jpg"
+    },
+    {
+      "name": "Diclazuril",
+      "slug": "diclazuril",
+      "type": "Anticoccidial",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Quinolones, sulphonamides and anticoccidials",
+      "subcategory_slug": "quinolones-sulphonamides-and-anticoccidials",
+      "page": 44,
+      "image_file": "diclazuril.jpg"
+    },
+    {
+      "name": "Ivermectin",
+      "slug": "ivermectin",
+      "type": "Macrocyclic lactone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "ivermectin.jpg"
+    },
+    {
+      "name": "Doramectin",
+      "slug": "doramectin",
+      "type": "Macrocyclic lactone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "doramectin.jpg"
+    },
+    {
+      "name": "Abamectin",
+      "slug": "abamectin",
+      "type": "Macrocyclic lactone",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "abamectin.jpg"
+    },
+    {
+      "name": "Clorsulon",
+      "slug": "clorsulon",
+      "type": "Flukicide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "clorsulon.jpg"
+    },
+    {
+      "name": "Albendazole",
+      "slug": "albendazole",
+      "type": "Benzimidazole",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "albendazole.jpg"
+    },
+    {
+      "name": "Fenbendazole",
+      "slug": "fenbendazole",
+      "type": "Benzimidazole",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "fenbendazole.jpg"
+    },
+    {
+      "name": "Triclabendazole",
+      "slug": "triclabendazole",
+      "type": "Benzimidazole flukicide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "triclabendazole.jpg"
+    },
+    {
+      "name": "Oxyclozanide",
+      "slug": "oxyclozanide",
+      "type": "Salicylanilide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "oxyclozanide.jpg"
+    },
+    {
+      "name": "Rafoxanide",
+      "slug": "rafoxanide",
+      "type": "Salicylanilide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "rafoxanide.jpg"
+    },
+    {
+      "name": "Closantel sodium",
+      "slug": "closantel-sodium",
+      "type": "Salicylanilide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "closantel-sodium.jpg"
+    },
+    {
+      "name": "Levamisole HCl",
+      "slug": "levamisole-hcl",
+      "type": "Imidazothiazole",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "levamisole-hcl.jpg"
+    },
+    {
+      "name": "Praziquantel",
+      "slug": "praziquantel",
+      "type": "Cestocide",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Antiparasitics",
+      "subcategory_slug": "antiparasitics",
+      "page": 45,
+      "image_file": "praziquantel.jpg"
+    },
+    {
+      "name": "Flunixin meglumine",
+      "slug": "flunixin-meglumine",
+      "type": "NSAID",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "flunixin-meglumine.jpg"
+    },
+    {
+      "name": "Ketoprofen",
+      "slug": "ketoprofen",
+      "type": "NSAID",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "ketoprofen.jpg"
+    },
+    {
+      "name": "Meloxicam",
+      "slug": "meloxicam",
+      "type": "NSAID",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "meloxicam.jpg"
+    },
+    {
+      "name": "Diclofenac sodium",
+      "slug": "diclofenac-sodium",
+      "type": "NSAID",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "diclofenac-sodium.jpg"
+    },
+    {
+      "name": "Paracetamol",
+      "slug": "paracetamol",
+      "type": "Analgesic and antipyretic",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "paracetamol.jpg"
+    },
+    {
+      "name": "Metamizole (Dipyrone)",
+      "slug": "metamizole-dipyrone",
+      "type": "Analgesic and antipyretic",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "metamizole-dipyrone.jpg"
+    },
+    {
+      "name": "Dexamethasone sodium phosphate",
+      "slug": "dexamethasone-sodium-phosphate",
+      "type": "Corticosteroid",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "dexamethasone-sodium-phosphate.jpg"
+    },
+    {
+      "name": "Prednisolone",
+      "slug": "prednisolone",
+      "type": "Corticosteroid",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "prednisolone.jpg"
+    },
+    {
+      "name": "Betamethasone",
+      "slug": "betamethasone",
+      "type": "Corticosteroid",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "betamethasone.jpg"
+    },
+    {
+      "name": "Bromhexine HCl",
+      "slug": "bromhexine-hcl",
+      "type": "Mucolytic",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "bromhexine-hcl.jpg"
+    },
+    {
+      "name": "Chlorpheniramine maleate",
+      "slug": "chlorpheniramine-maleate",
+      "type": "Antihistamine",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "chlorpheniramine-maleate.jpg"
+    },
+    {
+      "name": "Lidocaine HCl",
+      "slug": "lidocaine-hcl",
+      "type": "Local anaesthetic",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "NSAIDs, steroids and supportive ingredients",
+      "subcategory_slug": "nsaids-steroids-and-supportive-ingredients",
+      "page": 46,
+      "image_file": "lidocaine-hcl.jpg"
+    },
+    {
+      "name": "Propylene glycol",
+      "slug": "propylene-glycol",
+      "type": "Solvent",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "propylene-glycol.jpg"
+    },
+    {
+      "name": "Glycerol",
+      "slug": "glycerol",
+      "type": "Solvent and humectant",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "glycerol.jpg"
+    },
+    {
+      "name": "Polysorbate 80",
+      "slug": "polysorbate-80",
+      "type": "Surfactant and solubiliser",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "polysorbate-80.jpg"
+    },
+    {
+      "name": "Sorbitol",
+      "slug": "sorbitol",
+      "type": "Sweetener and stabiliser",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "sorbitol.jpg"
+    },
+    {
+      "name": "Dextrose",
+      "slug": "dextrose",
+      "type": "Carrier and energy source",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "dextrose.jpg"
+    },
+    {
+      "name": "Lactose",
+      "slug": "lactose",
+      "type": "Carrier and filler",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "lactose.jpg"
+    },
+    {
+      "name": "Povidone (PVP)",
+      "slug": "povidone-pvp",
+      "type": "Binder and solubiliser",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "povidone-pvp.jpg"
+    },
+    {
+      "name": "Benzyl alcohol",
+      "slug": "benzyl-alcohol",
+      "type": "Preservative",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "benzyl-alcohol.jpg"
+    },
+    {
+      "name": "Sodium metabisulphite",
+      "slug": "sodium-metabisulphite",
+      "type": "Antioxidant",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "sodium-metabisulphite.jpg"
+    },
+    {
+      "name": "EDTA disodium",
+      "slug": "edta-disodium",
+      "type": "Chelating agent",
+      "group": "Veterinary raw materials",
+      "group_slug": "raw-materials",
+      "subcategory": "Pharmaceutical excipients",
+      "subcategory_slug": "pharmaceutical-excipients",
+      "page": 47,
+      "image_file": "edta-disodium.jpg"
+    }
+  ]
+}

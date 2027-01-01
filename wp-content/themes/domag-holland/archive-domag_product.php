@@ -98,6 +98,9 @@ if ( $cat_slug ) {
 						<?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?>
 					</a>
 				<?php endforeach; ?>
+				<a class="cat-tab-link cat-tab-ing" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>">
+					<?php esc_html_e( 'Active Ingredients & APIs (96)', 'domag-holland' ); ?>
+				</a>
 			</div>
 
 			<div class="catalog-meta-bar">
@@ -143,6 +146,56 @@ if ( $cat_slug ) {
 							<a href="<?php echo esc_url( add_query_arg( 'pg', $paged + 1 ) ); ?>" aria-label="<?php esc_attr_e( 'Next page', 'domag-holland' ); ?>">&rsaquo;</a>
 						<?php endif; ?>
 					</nav>
+				<?php endif; ?>
+			<?php endif; ?>
+
+			<?php
+			if ( '' !== $q ) :
+				$ing_data = domag_get_ingredients_catalog();
+				$ing_hits = array_values(
+					array_filter(
+						$ing_data['ingredients'],
+						function ( $ing ) use ( $q ) {
+							$hay = strtolower( $ing['name'] . ' ' . $ing['type'] . ' ' . $ing['subcategory'] . ' ' . $ing['group'] );
+							return false !== strpos( $hay, strtolower( $q ) );
+						}
+					)
+				);
+				if ( ! empty( $ing_hits ) ) :
+					?>
+					<section style="margin-top:52px;" aria-labelledby="ing-search-matches">
+						<div class="section-header-split" style="margin-bottom:22px;">
+							<div>
+								<h2 id="ing-search-matches" class="section-heading">
+									<?php echo esc_html( sprintf( __( 'Matching Active Ingredients & Raw Materials (%d)', 'domag-holland' ), count( $ing_hits ) ) ); ?>
+								</h2>
+								<p class="section-sub-copy"><?php esc_html_e( 'Feed additive ingredients and pharmaceutical raw materials available with COA documentation.', 'domag-holland' ); ?></p>
+							</div>
+							<a class="ids-pill-cta" href="<?php echo esc_url( add_query_arg( 'q', $q, home_url( '/ingredients/' ) ) ); ?>"><?php esc_html_e( 'View in Ingredients', 'domag-holland' ); ?></a>
+						</div>
+						<div class="products-4col-grid">
+							<?php
+							foreach ( array_slice( $ing_hits, 0, 8 ) as $ing ) :
+								$img_url = ! empty( $ing['image_file'] ) ? get_template_directory_uri() . '/assets/catalog/ingredients/' . $ing['image_file'] : '';
+								?>
+								<article class="ids-product-card">
+									<?php if ( $img_url ) : ?>
+										<div class="ids-product-thumb">
+											<img class="ids-card-packshot is-real-packshot" src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $ing['name'] ); ?>" width="360" height="310" loading="lazy">
+										</div>
+									<?php endif; ?>
+									<div class="ids-product-info">
+										<span class="ids-cat-chip" style="align-self:flex-start;margin-bottom:6px;"><?php echo esc_html( $ing['subcategory'] ); ?></span>
+										<h3 class="ids-product-title"><?php echo esc_html( $ing['name'] ); ?></h3>
+										<p class="ids-product-ing"><?php echo esc_html( $ing['type'] ); ?></p>
+										<button type="button" class="ids-more-pill" style="cursor:pointer;background:#fff;" data-open-request data-request-type="Ingredient enquiry" data-request-product="<?php echo esc_attr( $ing['name'] ); ?>">
+											<?php esc_html_e( 'Request COA / Quote', 'domag-holland' ); ?>
+										</button>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+					</section>
 				<?php endif; ?>
 			<?php endif; ?>
 		</div>

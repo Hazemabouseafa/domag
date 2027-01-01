@@ -151,15 +151,22 @@ function domag_seed_initial_content() {
 	// Upgrade homepage stat counters if saved settings still show old v1/v2 numbers
 	$saved_settings = get_option( 'domag_site_settings', array() );
 	if ( is_array( $saved_settings ) ) {
-		if ( ! isset( $saved_settings['stat_1_num'] ) || '50' === (string) $saved_settings['stat_1_num'] ) {
-			$saved_settings['stat_1_num']   = '81';
-			$saved_settings['stat_1_plus']  = '+';
-			$saved_settings['stat_1_label'] = 'Veterinary Products & Data Sheets';
+		if ( ! isset( $saved_settings['stat_1_num'] ) || '50' === (string) $saved_settings['stat_1_num'] || '81' === (string) $saved_settings['stat_1_num'] ) {
+			$saved_settings['stat_1_num']   = '1993';
+			$saved_settings['stat_1_plus']  = '';
+			$saved_settings['stat_1_label'] = 'Manufacturing in the Netherlands since';
 		}
-		if ( ! isset( $saved_settings['stat_2_num'] ) || '6' === (string) $saved_settings['stat_2_num'] ) {
-			$saved_settings['stat_2_num']   = '8';
-			$saved_settings['stat_2_label'] = 'Therapeutic Dosage Categories';
+		if ( ! isset( $saved_settings['stat_2_num'] ) || '6' === (string) $saved_settings['stat_2_num'] || '8' === (string) $saved_settings['stat_2_num'] ) {
+			$saved_settings['stat_2_num']   = '81';
+			$saved_settings['stat_2_plus']  = '';
+			$saved_settings['stat_2_label'] = 'Finished products';
 		}
+		$saved_settings['stat_3_num']   = '96';
+		$saved_settings['stat_3_plus']  = '';
+		$saved_settings['stat_3_label'] = 'Feed and pharmaceutical ingredients';
+		$saved_settings['stat_4_num']   = '25';
+		$saved_settings['stat_4_plus']  = '';
+		$saved_settings['stat_4_label'] = 'Export destinations';
 		update_option( 'domag_site_settings', $saved_settings );
 	}
 
@@ -281,7 +288,11 @@ function domag_seed_initial_content() {
 		),
 		'ingredients' => array(
 			'title'   => 'Active Ingredients',
-			'content' => 'Pharmaceutical-grade veterinary active ingredients including Florfenicol, Ivermectin, Vitamin E, DL-methionine, Amoxicillin, Colistin, and Tilmicosin phosphate.',
+			'content' => '96 Feed Additive Ingredients and Veterinary Raw Materials supplied by DOMAG Holland B.V. with full Certificate of Analysis (COA) documentation.',
+		),
+		'distribution' => array(
+			'title'   => 'Distribution',
+			'content' => 'DOMAG products are exported from our factory in the Netherlands to 25 destinations in the Middle East, Asia, Caucasus, Africa and the Americas.',
 		),
 		'news' => array(
 			'title'   => 'News',
@@ -359,12 +370,36 @@ function domag_seed_initial_content() {
 				$menu_id,
 				0,
 				array(
+					'menu-item-title'     => 'All Products (81)',
+					'menu-item-url'       => home_url( '/products/' ),
+					'menu-item-parent-id' => $products_parent,
+					'menu-item-status'    => 'publish',
+				)
+			);
+			wp_update_nav_menu_item(
+				$menu_id,
+				0,
+				array(
 					'menu-item-title'     => 'Hot Products',
 					'menu-item-url'       => home_url( '/products/?hot=1' ),
 					'menu-item-parent-id' => $products_parent,
 					'menu-item-status'    => 'publish',
 				)
 			);
+			if ( ! empty( $page_ids['ingredients'] ) ) {
+				wp_update_nav_menu_item(
+					$menu_id,
+					0,
+					array(
+						'menu-item-title'     => 'Active Ingredients & APIs (96)',
+						'menu-item-object-id' => $page_ids['ingredients'],
+						'menu-item-object'    => 'page',
+						'menu-item-type'      => 'post_type',
+						'menu-item-parent-id' => $products_parent,
+						'menu-item-status'    => 'publish',
+					)
+				);
+			}
 			foreach ( $categories as $cat ) {
 				wp_update_nav_menu_item(
 					$menu_id,
@@ -391,22 +426,34 @@ function domag_seed_initial_content() {
 			)
 		);
 		if ( ! is_wp_error( $about_parent ) ) {
-			foreach ( array( 'certificates' => 'Quality & Certificates', 'ingredients' => 'Active Ingredients' ) as $slug => $label ) {
-				if ( ! empty( $page_ids[ $slug ] ) ) {
-					wp_update_nav_menu_item(
-						$menu_id,
-						0,
-						array(
-							'menu-item-title'     => $label,
-							'menu-item-object-id' => $page_ids[ $slug ],
-							'menu-item-object'    => 'page',
-							'menu-item-type'      => 'post_type',
-							'menu-item-parent-id' => $about_parent,
-							'menu-item-status'    => 'publish',
-						)
-					);
-				}
+			if ( ! empty( $page_ids['certificates'] ) ) {
+				wp_update_nav_menu_item(
+					$menu_id,
+					0,
+					array(
+						'menu-item-title'     => 'Quality & Certificates',
+						'menu-item-object-id' => $page_ids['certificates'],
+						'menu-item-object'    => 'page',
+						'menu-item-type'      => 'post_type',
+						'menu-item-parent-id' => $about_parent,
+						'menu-item-status'    => 'publish',
+					)
+				);
 			}
+		}
+
+		if ( ! empty( $page_ids['distribution'] ) ) {
+			wp_update_nav_menu_item(
+				$menu_id,
+				0,
+				array(
+					'menu-item-title'     => 'DISTRIBUTION',
+					'menu-item-object-id' => $page_ids['distribution'],
+					'menu-item-object'    => 'page',
+					'menu-item-type'      => 'post_type',
+					'menu-item-status'    => 'publish',
+				)
+			);
 		}
 
 		wp_update_nav_menu_item(
@@ -635,3 +682,160 @@ function domag_cleanup_saudi_agency_v1() {
 	flush_rewrite_rules( false );
 }
 add_action( 'init', 'domag_cleanup_saudi_agency_v1', 36 );
+
+/**
+ * Migrate live DB to v4: clean title to DOMAG, purge phone/WhatsApp settings & copy,
+ * sync Page 2 counters/narrative, ensure Distribution page exists, and rebuild Primary Menu.
+ */
+function domag_migrate_v4_catalogue_distribution() {
+	if ( get_option( 'domag_v4_migrated_v1' ) ) {
+		return;
+	}
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 );
+	}
+
+	// 1. Clean site title / tagline so no Saudi Arabia suffix ever renders
+	update_option( 'blogname', 'DOMAG' );
+	update_option( 'blogdescription', '' );
+
+	// 2. Scrub old phone/WhatsApp strings and upgrade Page 2 counters & narrative in settings
+	$settings = get_option( 'domag_site_settings', array() );
+	if ( ! is_array( $settings ) ) {
+		$settings = array();
+	}
+	unset( $settings['footer_phone'], $settings['footer_whatsapp'] );
+	$settings['hero_eyebrow']        = 'DOMAG HOLLAND B.V. · THE NETHERLANDS SINCE 1993';
+	$settings['hero_slide2_eyebrow'] = '81 FINISHED PRODUCTS · 96 INGREDIENTS · 25 EXPORT DESTINATIONS';
+	$settings['hero_subtitle']       = 'The DOMAG factory has operated in the Netherlands since 1993, supplying veterinary medicines, feed additives and raw materials to 25 global destinations.';
+	$settings['about_p1']            = 'The DOMAG factory has operated in the Netherlands since 1993. It is an important producer of high-quality veterinary medicines and feed additives, serving every part of the livestock sector.';
+	$settings['about_p2']            = 'This portfolio presents 81 finished products and 96 feed and pharmaceutical ingredients backed by people and expertise, advanced production lines, European raw materials, and certified experience — exported from the Netherlands to 25 destinations across the Middle East, Asia, Africa, and the Americas.';
+	$settings['stat_1_num']          = '1993';
+	$settings['stat_1_plus']         = '';
+	$settings['stat_1_label']        = 'Manufacturing in the Netherlands since';
+	$settings['stat_2_num']          = '81';
+	$settings['stat_2_plus']         = '';
+	$settings['stat_2_label']        = 'Finished products';
+	$settings['stat_3_num']          = '96';
+	$settings['stat_3_plus']         = '';
+	$settings['stat_3_label']        = 'Feed and pharmaceutical ingredients';
+	$settings['stat_4_num']          = '25';
+	$settings['stat_4_plus']         = '';
+	$settings['stat_4_label']        = 'Export destinations';
+	$settings['pillar_banner_title'] = 'DOMAG Holland B.V. — Veterinary Medicines Since 1993';
+	$settings['pillar_1_title']      = 'People & Expertise';
+	$settings['pillar_1_desc']       = 'Skilled teams with long experience. We regularly bring in experts from the pharmaceutical industry.';
+	$settings['pillar_2_title']      = 'Advanced Production Lines';
+	$settings['pillar_2_desc']       = 'Several lines with advanced machinery, upgraded continuously to raise output and quality using the best European raw materials.';
+	$settings['pillar_3_title']      = 'Certified Experience';
+	$settings['pillar_3_desc']       = 'The factory holds a range of certificates in its field with complete raw-material and batch COA traceability.';
+	$settings['ingredient_title']    = 'Feed additive ingredients & veterinary raw materials';
+	$settings['ingredient_list']     = '96 Feed Additive Ingredients & Veterinary Raw Materials — Vitamins, Minerals, Amino Acids, APIs & Excipients';
+	update_option( 'domag_site_settings', $settings );
+
+	// 3. Clean contact page copy (remove old Phone: +31 20 626 6749 | string)
+	$contact_page = get_page_by_path( 'contact', OBJECT, 'page' );
+	if ( $contact_page ) {
+		wp_update_post(
+			array(
+				'ID'           => $contact_page->ID,
+				'post_title'   => 'Contact',
+				'post_content' => 'DOMAG Holland B.V. — Rokin 99, 1012 KM Amsterdam, The Netherlands. Email: info@domag.site. Reach our Amsterdam regulatory and export desk for product sheets, distribution enquiries, and active ingredient specifications.',
+			)
+		);
+	}
+
+	// 4. Update Active Ingredients page summary & ensure standalone Distribution page exists
+	$ing_page = get_page_by_path( 'ingredients', OBJECT, 'page' );
+	$ing_id   = $ing_page ? (int) $ing_page->ID : 0;
+	if ( $ing_page ) {
+		wp_update_post(
+			array(
+				'ID'           => $ing_page->ID,
+				'post_title'   => 'Active Ingredients',
+				'post_content' => '96 Feed Additive Ingredients and Veterinary Raw Materials supplied by DOMAG Holland B.V. with full Certificate of Analysis (COA) documentation.',
+			)
+		);
+	} else {
+		$ing_id = (int) wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Active Ingredients',
+				'post_name'    => 'ingredients',
+				'post_content' => '96 Feed Additive Ingredients and Veterinary Raw Materials supplied by DOMAG Holland B.V. with full Certificate of Analysis (COA) documentation.',
+			)
+		);
+	}
+
+	$dist_page = get_page_by_path( 'distribution', OBJECT, 'page' );
+	$dist_id   = $dist_page ? (int) $dist_page->ID : 0;
+	if ( ! $dist_page ) {
+		$dist_id = (int) wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Distribution',
+				'post_name'    => 'distribution',
+				'post_content' => 'DOMAG products are exported from our factory in the Netherlands to 25 destinations in the Middle East, Asia, Caucasus, Africa and the Americas.',
+			)
+		);
+	} elseif ( 'publish' !== $dist_page->post_status ) {
+		wp_update_post( array( 'ID' => $dist_id, 'post_status' => 'publish' ) );
+	}
+
+	// 5. Rebuild Primary Nav Menu: move Active Ingredients under PRODUCTS and add top-level DISTRIBUTION
+	$menu_name = 'DOMAG Primary Menu';
+	$menu_obj  = wp_get_nav_menu_object( $menu_name );
+	if ( $menu_obj ) {
+		wp_delete_nav_menu( $menu_obj->term_id );
+	}
+	$about_page = get_page_by_path( 'about-us', OBJECT, 'page' );
+	$cert_page  = get_page_by_path( 'certificates', OBJECT, 'page' );
+	$news_page  = get_page_by_path( 'news', OBJECT, 'page' );
+	$categories = domag_get_ordered_categories();
+
+	$menu_id = wp_create_nav_menu( $menu_name );
+	if ( ! is_wp_error( $menu_id ) ) {
+		wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'HOME', 'menu-item-url' => home_url( '/' ), 'menu-item-status' => 'publish' ) );
+
+		$products_parent = wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'PRODUCTS', 'menu-item-url' => home_url( '/products/' ), 'menu-item-status' => 'publish' ) );
+		if ( ! is_wp_error( $products_parent ) ) {
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'All Products (81)', 'menu-item-url' => home_url( '/products/' ), 'menu-item-parent-id' => $products_parent, 'menu-item-status' => 'publish' ) );
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Hot Products', 'menu-item-url' => home_url( '/products/?hot=1' ), 'menu-item-parent-id' => $products_parent, 'menu-item-status' => 'publish' ) );
+			if ( $ing_id ) {
+				wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Active Ingredients & APIs (96)', 'menu-item-object-id' => $ing_id, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-parent-id' => $products_parent, 'menu-item-status' => 'publish' ) );
+			}
+			foreach ( $categories as $cat ) {
+				wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => $cat->name, 'menu-item-url' => home_url( '/products/?cat=' . $cat->slug ), 'menu-item-parent-id' => $products_parent, 'menu-item-status' => 'publish' ) );
+			}
+		}
+
+		if ( $about_page ) {
+			$about_parent = wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'ABOUT US', 'menu-item-object-id' => $about_page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+			if ( ! is_wp_error( $about_parent ) && $cert_page ) {
+				wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Quality & Certificates', 'menu-item-object-id' => $cert_page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-parent-id' => $about_parent, 'menu-item-status' => 'publish' ) );
+			}
+		}
+
+		if ( $dist_id ) {
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'DISTRIBUTION', 'menu-item-object-id' => $dist_id, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+		}
+		wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'VIDEO', 'menu-item-url' => home_url( '/video/' ), 'menu-item-status' => 'publish' ) );
+		if ( $news_page ) {
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'NEWS', 'menu-item-object-id' => $news_page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+		}
+		if ( $contact_page ) {
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'CONTACT US', 'menu-item-object-id' => $contact_page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+		}
+
+		$locations            = get_theme_mod( 'nav_menu_locations', array() );
+		$locations['primary'] = $menu_id;
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
+
+	update_option( 'domag_v4_migrated_v1', 1 );
+	flush_rewrite_rules( false );
+}
+add_action( 'init', 'domag_migrate_v4_catalogue_distribution', 37 );

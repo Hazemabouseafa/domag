@@ -106,7 +106,29 @@ $blog_posts = get_posts(
 				<div class="about-copy">
 					<p><?php echo esc_html( domag_get_option( 'about_p1' ) ); ?></p>
 					<p><?php echo esc_html( domag_get_option( 'about_p2' ) ); ?></p>
-					<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'Learn More', 'domag-holland' ); ?></a>
+					<div style="display:flex;flex-wrap:wrap;gap:12px;">
+						<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'Learn More', 'domag-holland' ); ?></a>
+						<a class="ids-btn-outline-blue" href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>"><?php esc_html_e( '25 Export Destinations', 'domag-holland' ); ?></a>
+					</div>
+				</div>
+			</div>
+
+			<div class="about-p2-strip" aria-label="<?php esc_attr_e( 'Factory capabilities since 1993', 'domag-holland' ); ?>">
+				<div class="about-p2-mini">
+					<h3><?php esc_html_e( 'People and expertise', 'domag-holland' ); ?></h3>
+					<p><?php esc_html_e( 'Skilled teams with long experience. We regularly bring in experts from the pharmaceutical industry.', 'domag-holland' ); ?></p>
+				</div>
+				<div class="about-p2-mini">
+					<h3><?php esc_html_e( 'Advanced production lines', 'domag-holland' ); ?></h3>
+					<p><?php esc_html_e( 'Several lines with advanced machinery, upgraded continuously to raise output and quality.', 'domag-holland' ); ?></p>
+				</div>
+				<div class="about-p2-mini">
+					<h3><?php esc_html_e( 'European raw materials', 'domag-holland' ); ?></h3>
+					<p><?php esc_html_e( 'The factory relies on the best European raw materials.', 'domag-holland' ); ?></p>
+				</div>
+				<div class="about-p2-mini">
+					<h3><?php esc_html_e( 'Certified experience', 'domag-holland' ); ?></h3>
+					<p><?php esc_html_e( 'The factory holds a range of certificates in its field.', 'domag-holland' ); ?></p>
 				</div>
 			</div>
 		</div>
@@ -197,10 +219,10 @@ $blog_posts = get_posts(
 				<h3><?php esc_html_e( 'Production Lines', 'domag-holland' ); ?></h3>
 				<p><?php esc_html_e( 'Injectables, oral concentrates, water-soluble powders & nutrition.', 'domag-holland' ); ?></p>
 			</a>
-			<a class="rd-panel" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
+			<a class="rd-panel" href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>">
 				<span class="rd-panel-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'globe' ); ?></span>
-				<h3><?php esc_html_e( 'Global Export & Logistics', 'domag-holland' ); ?></h3>
-				<p><?php esc_html_e( 'International distributor coordination, export dossiers, and batch COA traceability.', 'domag-holland' ); ?></p>
+				<h3><?php esc_html_e( '25 Global Export Destinations', 'domag-holland' ); ?></h3>
+				<p><?php esc_html_e( 'Supplied from our Netherlands factory to the Middle East, Asia, Africa & the Americas.', 'domag-holland' ); ?></p>
 			</a>
 		</div>
 	</section>

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOMAG_THEME_VERSION', '3.0.3' );
+define( 'DOMAG_THEME_VERSION', '3.1.0' );
 
 require_once get_template_directory() . '/inc/svg-icons.php';
 require_once get_template_directory() . '/inc/cpt-products.php';
@@ -31,6 +31,114 @@ function domag_theme_setup() {
 	);
 }
 add_action( 'after_setup_theme', 'domag_theme_setup' );
+
+/**
+ * Keep browser page titles strictly branded as DOMAG (homepage: "DOMAG", subpages: "<Page> – DOMAG").
+ */
+function domag_filter_document_title_parts( $parts ) {
+	if ( is_front_page() ) {
+		return array( 'title' => 'DOMAG' );
+	}
+	$parts['site'] = 'DOMAG';
+	unset( $parts['tagline'] );
+	return $parts;
+}
+add_filter( 'document_title_parts', 'domag_filter_document_title_parts', 20 );
+
+/**
+ * Return all 96 feed additive ingredients and veterinary raw materials from DOMAG-Holland-Product-Catalogue-EN-v24.pdf.
+ */
+function domag_get_ingredients_catalog() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$path = get_template_directory() . '/inc/ingredients-data.json';
+	if ( file_exists( $path ) ) {
+		$decoded = wp_json_file_decode( $path, array( 'associative' => true ) );
+		if ( is_array( $decoded ) && ! empty( $decoded['ingredients'] ) ) {
+			$cache = $decoded;
+			return $cache;
+		}
+	}
+	$cache = array(
+		'total'         => 0,
+		'groups'        => array(),
+		'subcategories' => array(),
+		'ingredients'   => array(),
+	);
+	return $cache;
+}
+
+/**
+ * Return the 25 official export destinations across 4 regions from Catalogue Page 5 (DOMAG-Holland-Product-Catalogue-EN-v24.pdf).
+ */
+function domag_get_export_markets() {
+	return array(
+		'origin'  => array(
+			'name'    => 'DOMAG factory',
+			'country' => 'The Netherlands',
+			'city'    => 'Rokin 99, 1012 KM Amsterdam',
+			'x'       => 47.7,
+			'y'       => 14.0,
+		),
+		'regions' => array(
+			'middle-east' => array(
+				'slug'      => 'middle-east',
+				'name'      => 'Middle East',
+				'color'     => '#E09F2D',
+				'countries' => array(
+					array( 'slug' => 'saudi-arabia', 'name' => 'Saudi Arabia', 'x' => 62.5, 'y' => 33.5 ),
+					array( 'slug' => 'bahrain', 'name' => 'Bahrain', 'x' => 65.8, 'y' => 31.8 ),
+					array( 'slug' => 'uae', 'name' => 'UAE', 'x' => 67.3, 'y' => 34.5 ),
+					array( 'slug' => 'oman', 'name' => 'Oman', 'x' => 68.5, 'y' => 37.0 ),
+					array( 'slug' => 'syria', 'name' => 'Syria', 'x' => 59.7, 'y' => 25.0 ),
+				),
+			),
+			'asia-caucasus' => array(
+				'slug'      => 'asia-caucasus',
+				'name'      => 'Asia, Caucasus',
+				'color'     => '#C85A42',
+				'countries' => array(
+					array( 'slug' => 'pakistan', 'name' => 'Pakistan', 'x' => 71.5, 'y' => 29.0 ),
+					array( 'slug' => 'dagestan', 'name' => 'Dagestan', 'x' => 62.6, 'y' => 20.5 ),
+					array( 'slug' => 'vietnam', 'name' => 'Vietnam', 'x' => 84.3, 'y' => 37.0 ),
+					array( 'slug' => 'india', 'name' => 'India', 'x' => 75.5, 'y' => 34.0 ),
+					array( 'slug' => 'indonesia', 'name' => 'Indonesia', 'x' => 89.5, 'y' => 52.0 ),
+				),
+			),
+			'africa' => array(
+				'slug'      => 'africa',
+				'name'      => 'Africa',
+				'color'     => '#66A142',
+				'countries' => array(
+					array( 'slug' => 'morocco', 'name' => 'Morocco', 'x' => 43.3, 'y' => 27.5 ),
+					array( 'slug' => 'libya', 'name' => 'Libya', 'x' => 52.8, 'y' => 31.0 ),
+					array( 'slug' => 'sudan', 'name' => 'Sudan', 'x' => 57.5, 'y' => 40.5 ),
+					array( 'slug' => 'burkina-faso', 'name' => 'Burkina Faso', 'x' => 44.7, 'y' => 40.0 ),
+					array( 'slug' => 'cote-divoire', 'name' => "Côte d'Ivoire", 'x' => 44.0, 'y' => 44.0 ),
+					array( 'slug' => 'ghana', 'name' => 'Ghana', 'x' => 45.7, 'y' => 44.0 ),
+					array( 'slug' => 'nigeria', 'name' => 'Nigeria', 'x' => 49.0, 'y' => 44.5 ),
+					array( 'slug' => 'kenya', 'name' => 'Kenya', 'x' => 61.0, 'y' => 50.0 ),
+					array( 'slug' => 'south-africa', 'name' => 'South Africa', 'x' => 55.5, 'y' => 71.5 ),
+				),
+			),
+			'the-americas' => array(
+				'slug'      => 'the-americas',
+				'name'      => 'The Americas',
+				'color'     => '#9E6CC3',
+				'countries' => array(
+					array( 'slug' => 'canada', 'name' => 'Canada', 'x' => 16.0, 'y' => 11.0 ),
+					array( 'slug' => 'mexico', 'name' => 'Mexico', 'x' => 7.5, 'y' => 35.0 ),
+					array( 'slug' => 'venezuela', 'name' => 'Venezuela', 'x' => 19.5, 'y' => 44.0 ),
+					array( 'slug' => 'brazil', 'name' => 'Brazil', 'x' => 26.5, 'y' => 56.0 ),
+					array( 'slug' => 'uruguay', 'name' => 'Uruguay', 'x' => 25.5, 'y' => 71.0 ),
+					array( 'slug' => 'argentina', 'name' => 'Argentina', 'x' => 22.2, 'y' => 75.0 ),
+				),
+			),
+		),
+	);
+}
 
 function domag_get_current_lang() {
 	$allowed = array( 'en', 'ar' );
@@ -216,9 +324,8 @@ function domag_render_sidebar() {
 					<input type="text" id="sb-name" name="name" placeholder="<?php esc_attr_e( 'Please enter your name', 'domag-holland' ); ?>" autocomplete="name">
 				</div>
 				<div class="form-field">
-					<label for="sb-phone" class="visually-hidden"><?php esc_html_e( 'Tel', 'domag-holland' ); ?></label>
-					<input type="tel" id="sb-phone" name="phone" required placeholder="<?php esc_attr_e( 'Tel *', 'domag-holland' ); ?>" autocomplete="tel" data-error="sb-phone-err">
-					<span id="sb-phone-err" class="error-msg"><?php esc_html_e( 'Please enter your phone number.', 'domag-holland' ); ?></span>
+					<label for="sb-company" class="visually-hidden"><?php esc_html_e( 'Company / Country', 'domag-holland' ); ?></label>
+					<input type="text" id="sb-company" name="company" placeholder="<?php esc_attr_e( 'Company / Country', 'domag-holland' ); ?>" autocomplete="organization">
 				</div>
 				<div class="form-field">
 					<label for="sb-email" class="visually-hidden"><?php esc_html_e( 'Email', 'domag-holland' ); ?></label>
@@ -243,6 +350,7 @@ function domag_render_sidebar() {
 						<?php echo esc_html( wp_specialchars_decode( $cat->name, ENT_QUOTES ) ); ?>
 					</a>
 				<?php endforeach; ?>
+				<a class="ids-class-pill" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients (96)', 'domag-holland' ); ?></a>
 			</div>
 		</div>
 	</aside>

@@ -11,10 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$address  = domag_get_option( 'footer_address' );
-$phone    = domag_get_option( 'footer_phone' );
-$whatsapp = preg_replace( '/[^0-9]/', '', domag_get_option( 'footer_whatsapp' ) );
-$email    = domag_get_option( 'footer_email' );
+$address = domag_get_option( 'footer_address' );
+$email   = domag_get_option( 'footer_email' );
 ?>
 
 <main id="main-content" tabindex="-1">
@@ -35,21 +33,11 @@ $email    = domag_get_option( 'footer_email' );
 
 	<section class="subpage-main">
 		<div class="ids-container">
-			<div class="contact-4cards">
+			<div class="contact-2cards">
 				<div class="contact-info-box">
 					<div class="contact-info-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'mail' ); ?></div>
 					<h2 style="margin:0 0 6px;font-size:17px;">Email</h2>
 					<a href="mailto:<?php echo esc_attr( $email ); ?>" style="color:var(--ids-blue);font-weight:600;"><?php echo esc_html( $email ); ?></a>
-				</div>
-				<div class="contact-info-box">
-					<div class="contact-info-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'whatsapp' ); ?></div>
-					<h2 style="margin:0 0 6px;font-size:17px;">WhatsApp</h2>
-					<a href="https://api.whatsapp.com/send?phone=<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener" style="color:var(--ids-blue);font-weight:600;">+<?php echo esc_html( $whatsapp ); ?></a>
-				</div>
-				<div class="contact-info-box">
-					<div class="contact-info-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'phone' ); ?></div>
-					<h2 style="margin:0 0 6px;font-size:17px;">Tel</h2>
-					<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" style="color:var(--ids-blue);font-weight:600;"><?php echo esc_html( $phone ); ?></a>
 				</div>
 				<div class="contact-info-box">
 					<div class="contact-info-icon" aria-hidden="true"><?php echo domag_get_icon_svg( 'pin' ); ?></div>
@@ -68,22 +56,22 @@ $email    = domag_get_option( 'footer_email' );
 
 						<div class="form-grid">
 							<div class="form-field">
-								<label for="ct-name"><?php esc_html_e( 'Name', 'domag-holland' ); ?></label>
-								<input type="text" id="ct-name" name="name" autocomplete="name">
+								<label for="ct-name"><?php esc_html_e( 'Name', 'domag-holland' ); ?> *</label>
+								<input type="text" id="ct-name" name="name" required autocomplete="name" data-error="ct-name-err">
+								<span id="ct-name-err" class="error-msg"><?php esc_html_e( 'Please enter your name.', 'domag-holland' ); ?></span>
 							</div>
 							<div class="form-field">
-								<label for="ct-phone"><?php esc_html_e( 'Phone / WhatsApp', 'domag-holland' ); ?> *</label>
-								<input type="tel" id="ct-phone" name="phone" required autocomplete="tel" data-error="ct-phone-err">
-								<span id="ct-phone-err" class="error-msg"><?php esc_html_e( 'Please enter a phone number.', 'domag-holland' ); ?></span>
+								<label for="ct-email"><?php esc_html_e( 'Email', 'domag-holland' ); ?> *</label>
+								<input type="email" id="ct-email" name="email" required autocomplete="email" data-error="ct-email-err">
+								<span id="ct-email-err" class="error-msg"><?php esc_html_e( 'Please enter a valid email.', 'domag-holland' ); ?></span>
 							</div>
 							<div class="form-field">
 								<label for="ct-company"><?php esc_html_e( 'Company / Est.', 'domag-holland' ); ?></label>
 								<input type="text" id="ct-company" name="company" autocomplete="organization">
 							</div>
 							<div class="form-field">
-								<label for="ct-email"><?php esc_html_e( 'Email', 'domag-holland' ); ?> *</label>
-								<input type="email" id="ct-email" name="email" required autocomplete="email" data-error="ct-email-err">
-								<span id="ct-email-err" class="error-msg"><?php esc_html_e( 'Please enter a valid email.', 'domag-holland' ); ?></span>
+								<label for="ct-country"><?php esc_html_e( 'Country / Target market', 'domag-holland' ); ?></label>
+								<input type="text" id="ct-country" name="country" autocomplete="country-name">
 							</div>
 							<div class="form-field form-field-full">
 								<label for="ct-msg"><?php esc_html_e( 'Message', 'domag-holland' ); ?></label>

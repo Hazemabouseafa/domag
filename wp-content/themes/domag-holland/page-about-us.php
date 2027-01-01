@@ -21,7 +21,7 @@ get_header();
 			<p class="subpage-hero-sub"><?php echo esc_html( domag_get_option( 'hero_eyebrow' ) ); ?></p>
 			<div class="subpage-hero-pills">
 				<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>"><?php esc_html_e( 'Quality & Certificates', 'domag-holland' ); ?></a>
-				<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients', 'domag-holland' ); ?></a>
+				<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>"><?php esc_html_e( 'Distribution · 25 Countries', 'domag-holland' ); ?></a>
 			</div>
 		</div>
 	</section>
@@ -55,8 +55,53 @@ get_header();
 					<p><?php echo esc_html( domag_get_option( 'about_p1' ) ); ?></p>
 					<p><?php echo esc_html( domag_get_option( 'about_p2' ) ); ?></p>
 					<div style="display:flex;flex-wrap:wrap;gap:12px;">
-						<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'Explore Products', 'domag-holland' ); ?></a>
-						<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients', 'domag-holland' ); ?></a>
+						<a class="ids-pill-cta" href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'Explore Products (81)', 'domag-holland' ); ?></a>
+						<a class="ids-btn-green-pill" href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients (96)', 'domag-holland' ); ?></a>
+						<a class="ids-btn-outline-blue" href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>"><?php esc_html_e( '25 Export Destinations', 'domag-holland' ); ?></a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Catalogue Page 2: Veterinary medicines from the Netherlands since 1993 -->
+			<?php
+			$factory_ext = get_template_directory_uri() . '/assets/images/domag-factory-exterior.jpg';
+			$factory_air = get_template_directory_uri() . '/assets/images/domag-factory-aerial.jpg';
+			?>
+			<div class="about-p2-showcase">
+				<div class="about-p2-photos">
+					<figure class="about-factory-fig">
+						<img src="<?php echo esc_url( $factory_ext ); ?>" alt="<?php esc_attr_e( 'DOMAG factory exterior in the Netherlands', 'domag-holland' ); ?>" width="1640" height="1240" loading="lazy">
+						<figcaption><?php esc_html_e( 'DOMAG factory — The Netherlands (Signage digitally added)', 'domag-holland' ); ?></figcaption>
+					</figure>
+					<figure class="about-factory-fig">
+						<img src="<?php echo esc_url( $factory_air ); ?>" alt="<?php esc_attr_e( 'DOMAG manufacturing facility aerial view', 'domag-holland' ); ?>" width="1370" height="1090" loading="lazy">
+						<figcaption><?php esc_html_e( 'DOMAG factory aerial view — Manufacturing since 1993', 'domag-holland' ); ?></figcaption>
+					</figure>
+				</div>
+
+				<div class="about-p2-copy">
+					<h2 class="section-heading" style="margin-bottom:10px;"><?php esc_html_e( 'Veterinary medicines from the Netherlands since 1993', 'domag-holland' ); ?></h2>
+					<p class="section-sub-copy" style="max-width:780px;margin-bottom:26px;">
+						<?php esc_html_e( 'The DOMAG factory has operated in the Netherlands since 1993. It is an important producer of high-quality veterinary medicines and feed additives, serving every part of the livestock sector.', 'domag-holland' ); ?>
+					</p>
+
+					<div class="about-p2-pillars-grid">
+						<div class="about-p2-pillar">
+							<h3><?php esc_html_e( 'People and expertise', 'domag-holland' ); ?></h3>
+							<p><?php esc_html_e( 'Skilled teams with long experience. We regularly bring in experts from the pharmaceutical industry.', 'domag-holland' ); ?></p>
+						</div>
+						<div class="about-p2-pillar">
+							<h3><?php esc_html_e( 'Advanced production lines', 'domag-holland' ); ?></h3>
+							<p><?php esc_html_e( 'Several lines with advanced machinery, upgraded continuously to raise output and quality.', 'domag-holland' ); ?></p>
+						</div>
+						<div class="about-p2-pillar">
+							<h3><?php esc_html_e( 'European raw materials', 'domag-holland' ); ?></h3>
+							<p><?php esc_html_e( 'The factory relies on the best European raw materials.', 'domag-holland' ); ?></p>
+						</div>
+						<div class="about-p2-pillar">
+							<h3><?php esc_html_e( 'Certified experience', 'domag-holland' ); ?></h3>
+							<p><?php esc_html_e( 'The factory holds a range of certificates in its field.', 'domag-holland' ); ?></p>
+						</div>
 					</div>
 				</div>
 			</div>

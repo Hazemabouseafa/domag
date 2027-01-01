@@ -11,9 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$phone    = domag_get_option( 'footer_phone' );
-$whatsapp = preg_replace( '/[^0-9]/', '', domag_get_option( 'footer_whatsapp' ) );
-$email    = domag_get_option( 'footer_email' );
+$email = domag_get_option( 'footer_email' );
 
 while ( have_posts() ) :
 	the_post();
@@ -157,16 +155,12 @@ while ( have_posts() ) :
 
 						<div class="product-contact-channels">
 							<div class="product-contact-line">
-								<span class="icon-circle-btn" aria-hidden="true"><?php echo domag_get_icon_svg( 'phone' ); ?></span>
-								<span><strong><?php esc_html_e( 'Phone:', 'domag-holland' ); ?></strong> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></span>
-							</div>
-							<div class="product-contact-line">
-								<span class="icon-circle-btn" aria-hidden="true"><?php echo domag_get_icon_svg( 'whatsapp' ); ?></span>
-								<span><strong><?php esc_html_e( 'WhatsApp:', 'domag-holland' ); ?></strong> <a href="https://api.whatsapp.com/send?phone=<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener">+<?php echo esc_html( $whatsapp ); ?></a></span>
-							</div>
-							<div class="product-contact-line">
 								<span class="icon-circle-btn" aria-hidden="true"><?php echo domag_get_icon_svg( 'mail' ); ?></span>
 								<span><strong><?php esc_html_e( 'E-mail:', 'domag-holland' ); ?></strong> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></span>
+							</div>
+							<div class="product-contact-line">
+								<span class="icon-circle-btn" aria-hidden="true"><?php echo domag_get_icon_svg( 'globe' ); ?></span>
+								<span><strong><?php esc_html_e( 'Export Markets:', 'domag-holland' ); ?></strong> <a href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>"><?php esc_html_e( 'Supplied from the Netherlands to 25 destinations', 'domag-holland' ); ?></a></span>
 							</div>
 						</div>
 
@@ -341,13 +335,9 @@ while ( have_posts() ) :
 
 						<div class="form-grid">
 							<div class="form-field">
-								<label for="pd-name"><?php esc_html_e( 'Name', 'domag-holland' ); ?></label>
-								<input type="text" id="pd-name" name="name" placeholder="<?php esc_attr_e( 'Name', 'domag-holland' ); ?>" autocomplete="name">
-							</div>
-							<div class="form-field">
-								<label for="pd-phone"><?php esc_html_e( 'Telephone / WhatsApp', 'domag-holland' ); ?> *</label>
-								<input type="tel" id="pd-phone" name="phone" required placeholder="<?php esc_attr_e( 'Telephone', 'domag-holland' ); ?>" autocomplete="tel" data-error="pd-phone-err">
-								<span id="pd-phone-err" class="error-msg"><?php esc_html_e( 'Please enter a phone number.', 'domag-holland' ); ?></span>
+								<label for="pd-name"><?php esc_html_e( 'Name', 'domag-holland' ); ?> *</label>
+								<input type="text" id="pd-name" name="name" required placeholder="<?php esc_attr_e( 'Name *', 'domag-holland' ); ?>" autocomplete="name" data-error="pd-name-err">
+								<span id="pd-name-err" class="error-msg"><?php esc_html_e( 'Please enter your name.', 'domag-holland' ); ?></span>
 							</div>
 							<div class="form-field">
 								<label for="pd-email"><?php esc_html_e( 'Email', 'domag-holland' ); ?> *</label>
@@ -357,6 +347,10 @@ while ( have_posts() ) :
 							<div class="form-field">
 								<label for="pd-company"><?php esc_html_e( 'Company / Est.', 'domag-holland' ); ?></label>
 								<input type="text" id="pd-company" name="company" placeholder="<?php esc_attr_e( 'Company', 'domag-holland' ); ?>" autocomplete="organization">
+							</div>
+							<div class="form-field">
+								<label for="pd-country"><?php esc_html_e( 'Country / Target market', 'domag-holland' ); ?></label>
+								<input type="text" id="pd-country" name="country" placeholder="<?php esc_attr_e( 'Country / Market', 'domag-holland' ); ?>" autocomplete="country-name">
 							</div>
 							<div class="form-field form-field-full">
 								<label for="pd-msg"><?php esc_html_e( 'Message', 'domag-holland' ); ?></label>

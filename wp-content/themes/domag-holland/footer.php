@@ -11,8 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $company    = domag_get_option( 'footer_company' );
 $address    = domag_get_option( 'footer_address' );
-$phone      = domag_get_option( 'footer_phone' );
-$whatsapp   = preg_replace( '/[^0-9]/', '', domag_get_option( 'footer_whatsapp' ) );
 $email      = domag_get_option( 'footer_email' );
 $categories = domag_get_ordered_categories();
 ?>
@@ -58,22 +56,22 @@ $categories = domag_get_ordered_categories();
 				<div class="footer-contacts-3col">
 					<ul class="footer-rep-list">
 						<li><strong><?php esc_html_e( 'Amsterdam HQ', 'domag-holland' ); ?></strong></li>
-						<li><?php echo domag_get_icon_svg( 'phone' ); ?> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></li>
-						<li><?php echo domag_get_icon_svg( 'whatsapp' ); ?> <a href="https://api.whatsapp.com/send?phone=<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener">+<?php echo esc_html( $whatsapp ); ?></a></li>
 						<li><?php echo domag_get_icon_svg( 'mail' ); ?> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
+						<li><?php echo domag_get_icon_svg( 'pin' ); ?> <span><?php esc_html_e( 'Amsterdam, The Netherlands', 'domag-holland' ); ?></span></li>
+						<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="text-decoration:underline;"><?php esc_html_e( 'Contact Amsterdam Desk', 'domag-holland' ); ?></a></li>
 					</ul>
 
 					<ul class="footer-rep-list">
 						<li><strong><?php esc_html_e( 'Ingredient Desk', 'domag-holland' ); ?></strong></li>
-						<li><?php echo domag_get_icon_svg( 'flask' ); ?> <span><?php esc_html_e( 'APIs & COA Dossiers', 'domag-holland' ); ?></span></li>
+						<li><?php echo domag_get_icon_svg( 'flask' ); ?> <span><?php esc_html_e( '96 Feed & API Ingredients', 'domag-holland' ); ?></span></li>
 						<li><?php echo domag_get_icon_svg( 'mail' ); ?> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
-						<li><?php echo domag_get_icon_svg( 'globe' ); ?> <a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Ingredient Portfolio', 'domag-holland' ); ?></a></li>
+						<li><?php echo domag_get_icon_svg( 'globe' ); ?> <a href="<?php echo esc_url( home_url( '/ingredients/' ) ); ?>"><?php esc_html_e( 'Active Ingredients Portfolio', 'domag-holland' ); ?></a></li>
 					</ul>
 
 					<ul class="footer-rep-list">
-						<li><strong><?php esc_html_e( 'Export & Quality Desk', 'domag-holland' ); ?></strong></li>
+						<li><strong><?php esc_html_e( 'Global Distribution', 'domag-holland' ); ?></strong></li>
 						<li><span><?php esc_html_e( 'EU-GMP Formulations & Dossiers', 'domag-holland' ); ?></span></li>
-						<li><span><?php esc_html_e( 'Worldwide Veterinary Supply', 'domag-holland' ); ?></span></li>
+						<li><a href="<?php echo esc_url( home_url( '/distribution/' ) ); ?>" style="text-decoration:underline;"><?php esc_html_e( '25 Export Destinations', 'domag-holland' ); ?></a></li>
 						<li><a href="<?php echo esc_url( home_url( '/certificates/' ) ); ?>" style="text-decoration:underline;"><?php esc_html_e( 'Quality & Certificates', 'domag-holland' ); ?></a></li>
 					</ul>
 				</div>
@@ -100,9 +98,8 @@ $categories = domag_get_ordered_categories();
 					</div>
 
 					<div class="form-field">
-						<label for="ft-phone" class="visually-hidden"><?php esc_html_e( 'Phone number', 'domag-holland' ); ?></label>
-						<input type="tel" id="ft-phone" name="phone" required placeholder="<?php esc_attr_e( 'Please enter your phone number *', 'domag-holland' ); ?>" autocomplete="tel" data-error="ft-phone-err">
-						<span id="ft-phone-err" class="error-msg"><?php esc_html_e( 'Please enter your phone number.', 'domag-holland' ); ?></span>
+						<label for="ft-company" class="visually-hidden"><?php esc_html_e( 'Company / Market', 'domag-holland' ); ?></label>
+						<input type="text" id="ft-company" name="company" placeholder="<?php esc_attr_e( 'Company / Country or Market', 'domag-holland' ); ?>" autocomplete="organization">
 					</div>
 
 					<div class="form-field">
@@ -130,26 +127,6 @@ $categories = domag_get_ordered_categories();
 	</div>
 </footer>
 
-<!-- Sticky Right Quick Contact Dock -->
-<nav class="floating-contact-dock" aria-label="<?php esc_attr_e( 'Quick contact channels', 'domag-holland' ); ?>">
-	<a class="dock-item" href="https://api.whatsapp.com/send?phone=<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener">
-		<?php echo domag_get_icon_svg( 'whatsapp' ); ?>
-		<span>WhatsApp</span>
-	</a>
-	<a class="dock-item" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>">
-		<?php echo domag_get_icon_svg( 'phone' ); ?>
-		<span>Tel</span>
-	</a>
-	<button type="button" class="dock-item" data-open-request data-request-type="Product sheets">
-		<?php echo domag_get_icon_svg( 'mail' ); ?>
-		<span>Email</span>
-	</button>
-	<button type="button" id="scroll-top-btn" class="dock-item" aria-label="<?php esc_attr_e( 'Back to top', 'domag-holland' ); ?>">
-		<?php echo domag_get_icon_svg( 'chevron-up' ); ?>
-		<span>Top</span>
-	</button>
-</nav>
-
 <!-- Request Product Sheets / Inquiry Modal -->
 <dialog id="request-modal" class="domag-dialog" closedby="any" aria-labelledby="request-modal-title">
 	<div class="dialog-header">
@@ -170,10 +147,6 @@ $categories = domag_get_ordered_categories();
 					<span id="req-name-err" class="error-msg"><?php esc_html_e( 'Please enter your full name.', 'domag-holland' ); ?></span>
 				</div>
 				<div class="form-field">
-					<label for="req-phone"><?php esc_html_e( 'Phone / WhatsApp', 'domag-holland' ); ?></label>
-					<input type="tel" id="req-phone" name="phone" autocomplete="tel">
-				</div>
-				<div class="form-field">
 					<label for="req-email"><?php esc_html_e( 'Work email', 'domag-holland' ); ?> *</label>
 					<input type="email" id="req-email" name="email" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="req-email-err">
 					<span id="req-email-err" class="error-msg"><?php esc_html_e( 'Enter a valid email address.', 'domag-holland' ); ?></span>
@@ -181,6 +154,10 @@ $categories = domag_get_ordered_categories();
 				<div class="form-field">
 					<label for="req-company"><?php esc_html_e( 'Company / Organization', 'domag-holland' ); ?></label>
 					<input type="text" id="req-company" name="company" autocomplete="organization">
+				</div>
+				<div class="form-field">
+					<label for="req-country"><?php esc_html_e( 'Country / Target market', 'domag-holland' ); ?></label>
+					<input type="text" id="req-country" name="country" autocomplete="country-name" placeholder="e.g. UAE, Brazil, Kenya">
 				</div>
 				<div class="form-field">
 					<label for="req-type"><?php esc_html_e( 'Enquiry type', 'domag-holland' ); ?></label>
